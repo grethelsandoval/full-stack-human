@@ -81,7 +81,6 @@ describe("Colores del calendario", () => {
 describe("Psicóloga 1. Entrar con Google", () => {
   it.todo("CP-M-02: entrar con Google");
   it.todo("CP-M-03: primer ingreso");
-  it.todo("CP-M-04: cada rol ve solo lo suyo");
 });
 
 describe("Psicóloga 2. Completar sus datos (onboarding)", () => {

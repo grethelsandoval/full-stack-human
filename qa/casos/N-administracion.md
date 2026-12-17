@@ -30,8 +30,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-03 · Quién no puede entrar
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/panel/Marco.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Administración 1. Acceso
 - Relacionado: CP-M-04

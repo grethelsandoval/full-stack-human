@@ -110,7 +110,6 @@ describe("Cálculo de las métricas", () => {
 
 describe("Administración 1. Acceso", () => {
   it.todo("CP-N-02: entrar como administrador");
-  it.todo("CP-N-03: quién no puede entrar");
 });
 
 describe("Administración 2. Psicólogas", () => {
