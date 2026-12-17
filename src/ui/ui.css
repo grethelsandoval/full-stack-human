@@ -242,7 +242,7 @@
   outline-offset: 2px;
   box-shadow: none;
 }
-.ui-campo [aria-invalid="true"] {
+.ui-campo :is(input, select, textarea)[aria-invalid="true"] {
   border-color: var(--ui-peligro);
 }
 .ui-campo-ayuda {
