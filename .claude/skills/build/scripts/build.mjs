@@ -68,6 +68,9 @@ function revisarPlan(plan) {
   const texto = (valor) => typeof valor === 'string' && valor.trim() !== ''
   if (!ID.test(plan.slug ?? '')) errores.push('slug: usa minúsculas, números y guiones.')
   const tareas = Array.isArray(plan.tareas) ? plan.tareas : []
+  if (plan.automerge !== undefined && typeof plan.automerge !== 'boolean') {
+    errores.push('automerge: usa true o false.')
+  }
   if (tareas.length === 0) errores.push('tareas: no hay ninguna.')
 
   const porClave = new Map()
@@ -166,6 +169,7 @@ function validar(ruta) {
       console.log(`- ${t.clave}: ${t.titulo} [${deps}]${avisos}`)
     }
   })
+  console.log(`\nAl terminar: ${plan.automerge === false ? 'deja abierto el PR a main' : 'se publica solo en main'}`)
   return { plan, oleadas }
 }
 
@@ -222,7 +226,7 @@ function asegurarEtiquetas(slug) {
   const etiquetas = [
     [etiquetaPlan(slug), '1d76db', `Tareas del build ${slug}`],
     [DECISION, 'd93f0b', 'Espera una decisión del usuario'],
-    [RIESGO_ALTO, 'b60205', 'Dos revisiones y visto bueno de una persona antes de main'],
+    [RIESGO_ALTO, 'b60205', 'Necesita dos revisiones independientes'],
     [EN_CURSO, 'fbca04', 'Un agente la está construyendo'],
   ]
   for (const [name, color, description] of etiquetas) {
@@ -428,15 +432,19 @@ function comprobarAntesDeIntegrar(slug, issue, rama, pr) {
     )
   }
   revisarPruebasDelIssue(issue, base)
+  comprobaciones()
+  return head
+}
+
+function comprobaciones() {
   for (const orden of ['npm test', 'npm run lint', 'npm run build']) {
     console.log(`\n> ${orden}`)
     try {
       execSync(orden, { stdio: 'inherit' })
     } catch {
-      fallar(`Falla «${orden}»: la tarea sigue abierta.`)
+      fallar(`Falla «${orden}»: no se integra nada.`)
     }
   }
-  return head
 }
 
 function integrar(slug, numero, pr) {
@@ -465,11 +473,55 @@ function integrar(slug, numero, pr) {
   console.log(`\n#${issue.number} integrada y completada.`)
 }
 
-function riesgos(slug) {
-  const altos = issuesDelPlan(slug).filter((i) => tieneEtiqueta(i, RIESGO_ALTO))
-  console.log('## Revisar antes de publicar\n')
-  if (altos.length === 0) console.log('Ninguna tarea de riesgo alto.')
-  for (const i of altos) console.log(`- [ ] #${i.number} ${i.title}`)
+// Lleva build/<slug> a main, es decir, a producción. Sin CI, lo que protege es
+// comprobar aquí el resultado final ya unido a main.
+function publicar(slug) {
+  process.chdir(git('rev-parse', '--show-toplevel'))
+  if (git('status', '--porcelain')) fallar('Hay archivos sin commitear.')
+  const issues = issuesDelPlan(slug)
+  if (issues.length === 0) fallar(`No hay issues del build «${slug}».`)
+  const abiertos = issues.filter((i) => i.state === 'open')
+  if (abiertos.length) fallar(`Faltan tareas: ${abiertos.map((i) => `#${i.number}`).join(', ')}.`)
+
+  const rama = `build/${slug}`
+  git('fetch', 'origin')
+  git('checkout', '--detach', `refs/remotes/origin/${rama}`)
+  if (git('rev-list', '--count', 'HEAD..refs/remotes/origin/main') !== '0') {
+    try {
+      git('merge', '--no-edit', 'refs/remotes/origin/main')
+    } catch {
+      git('merge', '--abort')
+      fallar(`main avanzó y choca con ${rama}. Une main en ${rama}, resuelve, súbela y repite.`)
+    }
+    git('push', 'origin', `HEAD:refs/heads/${rama}`)
+  }
+  const sha = git('rev-parse', 'HEAD')
+  if (git('rev-parse', 'HEAD^{tree}') === git('rev-parse', 'refs/remotes/origin/main^{tree}')) {
+    console.log('main ya tiene todo el build.')
+    return
+  }
+  if (existsSync('package-lock.json')) execSync('npm ci', { stdio: 'inherit' })
+  comprobaciones()
+
+  const altos = issues.filter((i) => tieneEtiqueta(i, RIESGO_ALTO))
+  const lista = (grupo) => grupo.map((i) => `- #${i.number} ${i.title}`).join('\n') || '- Ninguna'
+  const body = `## Tareas\n\n${lista(issues)}\n\n## Riesgo alto\n\n${lista(altos)}\n\nPruebas, lint y compilación en verde en ${sha}.`
+  const dueno = repo().split('/')[0]
+  const abierto = api('GET', `pulls?state=open&base=main&head=${dueno}:${encodeURIComponent(rama)}`)[0]
+  const pr = abierto ?? api('POST', 'pulls', { title: `Build ${slug}`, head: rama, base: 'main', body })
+
+  const ruta = `.claude/builds/${slug}.json`
+  if (existsSync(ruta) && leerPlan(ruta).automerge === false) {
+    console.log(`\nPR listo para el usuario: ${pr.html_url}`)
+    return
+  }
+  try {
+    api('PUT', `pulls/${pr.number}/merge`, { merge_method: 'merge', sha })
+  } catch (e) {
+    if (!/HTTP 40[59]/.test(String(e.stderr))) throw e
+    fallar(`GitHub no pudo integrar el PR #${pr.number}. Repite «publicar» para volver a comprobarlo.`)
+  }
+  console.log(`\nPublicado en main: ${pr.html_url}`)
 }
 
 function bloquear(slug, numero, motivo) {
@@ -484,12 +536,12 @@ function bloquear(slug, numero, motivo) {
   console.log(`#${issue.number} queda en decisión. Sigue con otra tarea.`)
 }
 
-const comandos = { validar, crear, estado, tomar, integrar, bloquear, riesgos }
+const comandos = { validar, crear, estado, tomar, integrar, bloquear, publicar }
 const [comando, ...args] = process.argv.slice(2)
 try {
   if (!Object.hasOwn(comandos, comando ?? '')) {
     fallar(
-      'Uso: build.mjs validar|crear <json> · estado|tomar|riesgos <slug> · integrar <slug> <issue> <pr> · bloquear <slug> <issue> "motivo"',
+      'Uso: build.mjs validar|crear <json> · estado|tomar|publicar <slug> · integrar <slug> <issue> <pr> · bloquear <slug> <issue> "motivo"',
     )
   }
   comandos[comando](...args)

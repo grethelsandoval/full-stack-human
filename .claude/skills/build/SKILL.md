@@ -25,9 +25,9 @@ Dos objetivos guían cada decisión:
 
 El estado vive en GitHub. Issue abierto es pendiente; con rama `claude/build-<slug>-<n>`, en curso; cerrado, completado. Un issue queda disponible en cuanto se cierran sus dependencias: nadie tiene que desbloquearlo.
 
-Los trabajadores integran en la rama `build/<slug>`, no en `main`, porque cada push a `main` se publica en producción. Al final hay un PR de `build/<slug>` a `main` que decide el usuario.
+Los trabajadores integran en la rama `build/<slug>`, no en `main`, porque cada push a `main` se publica en producción. Cuando se cierran todas las tareas, `build.mjs publicar` comprueba el resultado completo y **lo integra solo en `main`**, sin esperar a nadie. Para que se detenga en un PR abierto, pon `"automerge": false` en el JSON.
 
-El repositorio no usa CI para ahorrar cuota. En su lugar, `build.mjs integrar` ejecuta las pruebas, el lint y la compilación en la máquina del agente, y exige una revisión aprobada de ese mismo código. Los hooks de `.claude/settings.json` registran los veredictos y frenan los atajos: integrar por otra vía, subir a `main` desde la nube o forzar un push.
+El repositorio no usa CI para ahorrar cuota. En su lugar, `build.mjs integrar` ejecuta las pruebas, el lint y la compilación en la máquina del agente, y exige una revisión aprobada de ese mismo código. `publicar` repite las comprobaciones sobre el conjunto ya unido a `main`. Los hooks de `.claude/settings.json` registran los veredictos y frenan los atajos: integrar por otra vía, subir a `main` desde la nube o forzar un push.
 
 ## Según el argumento
 
@@ -48,7 +48,7 @@ Una buena tarea la termina un agente en una sesión, se comprueba con pruebas un
 - **Depende solo de lo que haga falta para programar o probar.** Si basta con un contrato o un simulacro, no es dependencia. El orden del plan tampoco lo es.
 - **Un archivo, una tarea a la vez.** Dos tareas sin dependencia entre sí no pueden tocar el mismo archivo; el script lo rechaza. Separa el archivo en la tarea base o, como último recurso, encadénalas.
 - **Cada tarea escribe sus pruebas en un archivo propio.** Si su caso ya figura como `it.fails` o `it.todo` en un archivo compartido, de esa línea se encarga la tarea de cierre.
-- **Termina con una tarea de cierre** que depende de todas las demás: actualiza los estados y tablas de `qa/casos/`, quita los `it.fails` e `it.todo` ya cubiertos, pasa todas las comprobaciones y abre el PR a `main`. Así las tareas paralelas no chocan en esos archivos.
+- **Termina con una tarea de cierre** que depende de todas las demás: actualiza los estados y tablas de `qa/casos/`, quita los `it.fails` e `it.todo` ya cubiertos, y pasa todas las comprobaciones. Así las tareas paralelas no chocan en esos archivos.
 
 ### Riesgo
 
@@ -57,7 +57,7 @@ Marca cada tarea con `riesgo`:
 - **`alto`**: pagos, datos personales o de salud, acceso y permisos, cambios en datos ya guardados, o cualquier cosa difícil de deshacer.
 - **`normal`**: el resto, incluidos textos y diseño.
 
-Todas pasan por un revisor. Las de riesgo alto necesitan dos revisores distintos y aparecen en una lista para que una persona las mire antes de `main`. Esa revisión es al final, así que no frena a los agentes. Si dudas, es alto. Separa lo delicado en su propia tarea para que lo demás avance ligero.
+Todas pasan por un revisor. Las de riesgo alto necesitan dos revisores distintos y salen destacadas en el PR final, para que el usuario sepa qué mirar primero. Si dudas, es alto. Separa lo delicado en su propia tarea para que lo demás avance ligero.
 
 ### Decisiones pendientes
 
@@ -81,7 +81,8 @@ El repositorio es público y los agentes gastan el uso de la cuenta. Antes de pu
 
 - las tareas por oleada, cuáles son de riesgo alto, cuántas son AFK y cuántos agentes arrancarían;
 - todas las preguntas pendientes juntas, con tu recomendación;
-- qué vas a publicar: la rama, los issues y los agentes.
+- qué vas a publicar: la rama, los issues y los agentes;
+- que al terminar se publica solo en producción, salvo que prefiera `automerge: false`, y qué tareas de riesgo alto incluye.
 
 Es la única pausa. Lo que quede sin responder se publica con `decision` y lo demás avanza.
 
@@ -115,7 +116,8 @@ En cada vuelta:
 
 - Si el usuario respondió una decisión, incorpórala a la descripción en el JSON, quita `decision` y repite `crear`.
 - Si un trabajador dejó una tarea en decisión, pregunta al usuario sin frenar el resto.
-- Detente cuando solo quede trabajo en decisión o el build haya terminado. Entrega el enlace del PR a `main`; no lo integres tú.
+- Si todas las tareas están cerradas y el último trabajador no publicó, ejecuta `build.mjs publicar <slug>`.
+- Detente cuando solo quede trabajo en decisión o el build esté publicado. Entrega el enlace del PR y las tareas de riesgo alto. Si algo salió mal en producción, se deshace revirtiendo ese PR.
 
 ## Antes del primer build
 

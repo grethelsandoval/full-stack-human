@@ -5,6 +5,7 @@ El script convierte cada tarea en un issue con cinco secciones: definición, dep
 ```json
 {
   "slug": "agenda",
+  "automerge": true,
   "tareas": [
     {
       "clave": "reprogramar-24h",
@@ -36,6 +37,7 @@ El script convierte cada tarea en un issue con cinco secciones: definición, dep
 | Campo | Reglas |
 | --- | --- |
 | `slug`, `clave` | Minúsculas, números y guiones. No los cambies después de publicar: identifican el issue |
+| `automerge` | Opcional, `true` por defecto: al terminar, el build se integra solo en `main`. Con `false` deja el PR abierto |
 | `definicion` | Una o dos frases con el resultado que se puede comprobar |
 | `riesgo` | `normal` o `alto`. Alto: pagos, datos personales, accesos o algo difícil de deshacer |
 | `dependencias` | Claves de otras tareas. `[]` se publica como **AFK**: no depende de nadie |

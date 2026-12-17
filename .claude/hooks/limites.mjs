@@ -16,7 +16,7 @@ function ramaActual() {
 function motivoDeBloqueo({ tool_name: herramienta = '', tool_input: entrada = {} }) {
   // Las sesiones cloud trabajan sin nadie delante; en local decide el usuario.
   const nube = process.env.CLAUDE_CODE_REMOTE === 'true'
-  const integrar = 'En la nube, integra con `build.mjs integrar`: comprueba pruebas y revisión. El PR a main lo integra el usuario.'
+  const integrar = 'En la nube se integra con `build.mjs integrar`, y en main con `build.mjs publicar`: ejecutan las comprobaciones antes.'
 
   if (herramienta.startsWith('mcp__')) {
     if (!nube) return null
@@ -42,7 +42,7 @@ function motivoDeBloqueo({ tool_name: herramienta = '', tool_input: entrada = {}
     }
     if (aMain && /\s(--force|--delete|-d\b|["']?:)/.test(push)) return 'No se reescribe ni se borra main.'
     if (nube && (aMain || ramaActual() === 'main')) {
-      return 'Un agente cloud no sube a main: se publica en producción. Trabaja en tu rama.'
+      return 'Un agente cloud no sube a main directamente. Trabaja en tu rama y usa `build.mjs publicar` al final.'
     }
   }
   return null
