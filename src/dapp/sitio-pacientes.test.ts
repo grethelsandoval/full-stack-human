@@ -25,7 +25,7 @@ describe("Pacientes 3. Carpeta del paciente", () => {
 });
 
 describe("Pacientes 4. Protección de los datos", () => {
-  it.todo("CP-Q-12: solo información del paciente");
+  // CP-Q-12 se prueba en pacientes/servidor/comun/esquema.test.ts.
   // CP-Q-13 se prueba en compartido/contrato.test.ts.
   it.todo("CP-Q-14: registro de accesos");
   it.todo("CP-Q-15: el sitio de pacientes no responde");

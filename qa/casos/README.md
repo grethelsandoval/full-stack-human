@@ -7,9 +7,9 @@ Hay un archivo por componente, con las mismas letras del doc. 01. La letra Q (si
 
 | Estado       | Qué significa                                                                                      | Casos |
 | ------------ | -------------------------------------------------------------------------------------------------- | ----- |
-| automático   | Lo comprueba un programa con `npm test`                                                            | 88    |
+| automático   | Lo comprueba un programa con `npm test`                                                            | 89    |
 | manual       | Lo prueba una persona siguiendo los pasos                                                          | 4     |
-| por escribir | Caso definido. Figura en `npm test` como pendiente (`it.todo`) y se escribe al empezar su pantalla | 56    |
+| por escribir | Caso definido. Figura en `npm test` como pendiente (`it.todo`) y se escribe al empezar su pantalla | 55    |
 | bloqueado    | Aún no se puede probar: falta una función o una decisión                                           | 14    |
 
 Las pruebas automáticas simulan Google y los pagos. Por eso CP-A-01 y CP-G-07 se prueban a mano antes de cada lanzamiento.
@@ -62,12 +62,12 @@ Usa la misma base de datos que la app del alumno y el panel de la psicóloga.
 
 Es un sitio aparte, solo para psicólogas, con una base de datos exclusiva para la información del paciente.
 
-| Sección                              | Automáticos      | Manuales | Por escribir                       | Bloqueados       |
-| ------------------------------------ | ---------------- | -------- | ---------------------------------- | ---------------- |
-| Pacientes 1. Acceso                  | —                | —        | CP-Q-01, CP-Q-02, CP-Q-03, CP-Q-04 | —                |
-| Pacientes 2. Pruebas psicológicas    | —                | —        | CP-Q-06, CP-Q-08                   | CP-Q-05, CP-Q-07 |
-| Pacientes 3. Carpeta del paciente    | —                | —        | CP-Q-09, CP-Q-10, CP-Q-11, CP-Q-17 | —                |
-| Pacientes 4. Protección de los datos | CP-Q-13, CP-Q-15 | —        | CP-Q-12, CP-Q-14                   | CP-Q-16          |
+| Sección                              | Automáticos               | Manuales | Por escribir                       | Bloqueados       |
+| ------------------------------------ | ------------------------- | -------- | ---------------------------------- | ---------------- |
+| Pacientes 1. Acceso                  | —                         | —        | CP-Q-01, CP-Q-02, CP-Q-03, CP-Q-04 | —                |
+| Pacientes 2. Pruebas psicológicas    | —                         | —        | CP-Q-06, CP-Q-08                   | CP-Q-05, CP-Q-07 |
+| Pacientes 3. Carpeta del paciente    | —                         | —        | CP-Q-09, CP-Q-10, CP-Q-11, CP-Q-17 | —                |
+| Pacientes 4. Protección de los datos | CP-Q-12, CP-Q-13, CP-Q-15 | —        | CP-Q-14                            | CP-Q-16          |
 
 ## Colores del calendario
 
