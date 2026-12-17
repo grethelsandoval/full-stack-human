@@ -1,6 +1,7 @@
 import { dbPostgres, type Db } from "../../servidor/comun/db.ts";
 import { ErrorApi } from "../../servidor/comun/errores.ts";
 import { crearEnrutador } from "../../servidor/comun/rutas.ts";
+import { RUTA_CHECK, consultaPreviaCheck } from "../servidor/check.rutas.ts";
 import type { Contexto } from "../servidor/comun/contexto.ts";
 import { rutas } from "../servidor/modulos.ts";
 
@@ -21,4 +22,11 @@ const atender = crearEnrutador<Contexto>(rutas, () => ({
   identidad: null,
 }));
 
-export default { fetch: atender };
+export default {
+  // El navegador consulta antes de enviar el check desde el origen de la app.
+  fetch: (solicitud: Request) =>
+    solicitud.method === "OPTIONS" &&
+    new URL(solicitud.url).pathname === RUTA_CHECK
+      ? consultaPreviaCheck(solicitud)
+      : atender(solicitud),
+};

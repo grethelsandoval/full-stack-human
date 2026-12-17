@@ -62,7 +62,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo/check.test.tsx`
+- Prueba: `flujo/check.test.tsx`, `pacientes/servidor/check.test.ts`
 - Prioridad: media
 - Sección del recorrido: 2. Cuestionario
 - Relacionado: R-B-05
@@ -88,8 +88,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-B-07 · Dónde se guardan las respuestas
 
-- Estado: bloqueado
-- Motivo: Falta el sistema externo para datos sensibles
+- Estado: automático
+- Resultado hoy: pasa en el servidor. La pantalla del check aún guarda en el navegador hasta conectarla con `src/cliente/check.ts`
+- Prueba: `pacientes/servidor/check.test.ts`
 - Prioridad: alta
 - Sección del recorrido: 2. Cuestionario
 - Relacionado: CP-M-36

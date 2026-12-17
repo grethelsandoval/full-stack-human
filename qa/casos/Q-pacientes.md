@@ -191,7 +191,7 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 - Estado: automático
 - Resultado hoy: pasa. Con el guardado del check caído se avisa y siguen el panel, los módulos y las sesiones
-- Prueba: `paginas/check.test.tsx`
+- Prueba: `paginas/check.test.tsx`, `src/cliente/check.test.ts`
 - Prioridad: media
 - Sección del recorrido: Pacientes 4. Protección de los datos
 - Relacionado: CP-B-07
