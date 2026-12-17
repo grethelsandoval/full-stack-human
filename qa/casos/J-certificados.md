@@ -32,7 +32,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `dapp.test.tsx`, `flujo-builder.test.tsx`
+- Prueba: `flujo/certificados.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 9. Recibir el certificado
 - Relacionado: CC-6, R-J-01, R-J-02
@@ -46,7 +46,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/certificados.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 9. Recibir el certificado
 - Relacionado: BD-04
@@ -60,7 +60,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/certificados.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 9. Recibir el certificado
 - Relacionado: R-J-04
@@ -99,8 +99,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-J-08 · Módulos con otro número de sesiones
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. La app siempre pide 5 sesiones
-- Prueba: `flujo-builder.test.tsx`
+- Resultado hoy: pasa
+- Prueba: `flujo/certificados.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 9. Recibir el certificado
 - Relacionado: CP-M-08, CP-J-04
@@ -114,7 +114,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/certificados.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 9. Recibir el certificado
 - Relacionado: CP-H-02, CP-M-30

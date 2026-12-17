@@ -9,12 +9,7 @@ import {
   Wallet,
 } from "lucide-react";
 import type { TrainingModule } from "../catalog";
-import {
-  NETWORK,
-  SESSION_PRICE_USD,
-  SESSIONS_PER_MODULE,
-  USDC,
-} from "../config";
+import { NETWORK, SESSION_PRICE_USD, USDC } from "../config";
 import { formatShort } from "../scheduling";
 import { formatAmount, hasEnoughUsdc } from "../stellar";
 import type { WalletState } from "../useWallet";
@@ -105,7 +100,7 @@ export default function Payment({
           <dl className="fa-card fa-card--list">
             <Kv k="Módulo">{module.skill}</Kv>
             <Kv k="Sesión">
-              {sessionNumber} de ~{SESSIONS_PER_MODULE}
+              {sessionNumber} de ~{module.sessions}
             </Kv>
             <Kv k="Fecha">{formatShort(sessionAt, timezone)}</Kv>
             <Kv k="Psicóloga">{module.psychologist.name}</Kv>
@@ -194,9 +189,12 @@ export default function Payment({
 
 export function TopUp({
   wallet,
+  sessions,
   onBack,
 }: {
   wallet: WalletState;
+  /** Sesiones del módulo que se va a pagar. */
+  sessions: number;
   onBack: () => void;
 }) {
   const [amount, setAmount] = useState(6);
@@ -223,8 +221,8 @@ export function TopUp({
             ))}
           </div>
           <p className="fa-xs fa-muted fa-mt-8">
-            {SESSION_PRICE_USD * SESSIONS_PER_MODULE} USDC cubre un módulo
-            completo (~{SESSIONS_PER_MODULE} sesiones).
+            {SESSION_PRICE_USD * sessions} USDC cubre un módulo completo (~
+            {sessions} sesiones).
           </p>
 
           <Label as="h2">

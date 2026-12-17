@@ -24,7 +24,6 @@ import {
   DEMO_MODE,
   MEET_OPENS_MINUTES,
   RESCHEDULE_NOTICE_HOURS,
-  SESSIONS_PER_MODULE,
   STELLAR_EXPERT,
 } from "../config";
 import { formatDay, formatShort, formatTime, offsetLabel } from "../scheduling";
@@ -150,7 +149,7 @@ export function Ticket({
             <Label color={info.color}>{layerLabel(module.layer)}</Label>
             <h1 className="fa-h2 fa-mt-10">{module.skill}</h1>
             <p className="fa-mono fa-sm fa-muted fa-mt-6">
-              Sesión {booking.sessionNumber} de ~{SESSIONS_PER_MODULE}
+              Sesión {booking.sessionNumber} de ~{module.sessions}
             </p>
           </div>
           <div className="fa-ticket-perf" aria-hidden="true" />
@@ -300,7 +299,7 @@ export function ConfirmSession({
   onDispute: () => void;
 }) {
   const [disputeOpen, setDisputeOpen] = useState(false);
-  const last = booking.sessionNumber >= SESSIONS_PER_MODULE;
+  const last = booking.sessionNumber >= module.sessions;
   const busy = state.step !== "idle";
   const psychologist = module.psychologist;
   const stepLabel =
@@ -319,7 +318,7 @@ export function ConfirmSession({
         <div className="fa-flow-body">
           <Label>
             {last
-              ? `Sesión ${booking.sessionNumber} de ${SESSIONS_PER_MODULE} · la última`
+              ? `Sesión ${booking.sessionNumber} de ${module.sessions} · la última`
               : `Sesión ${booking.sessionNumber} · ${module.skill}`}
           </Label>
           <h1 className="fa-h1 fa-mt-12">
@@ -333,8 +332,8 @@ export function ConfirmSession({
           {last && (
             <div className="fa-mt-20">
               <Segments
-                total={SESSIONS_PER_MODULE}
-                done={SESSIONS_PER_MODULE - 1}
+                total={module.sessions}
+                done={module.sessions - 1}
                 current
               />
             </div>
@@ -507,11 +506,11 @@ export function Released({
           <div className="fa-row fa-between fa-mt-24">
             <Label>Tu módulo</Label>
             <span className="fa-mono fa-xs fa-muted">
-              {progress.released} / {SESSIONS_PER_MODULE}
+              {progress.released} / {progress.total}
             </span>
           </div>
           <div className="fa-mt-10">
-            <Segments total={SESSIONS_PER_MODULE} done={progress.released} />
+            <Segments total={progress.total} done={progress.released} />
           </div>
         </div>
         <div className="fa-cta">

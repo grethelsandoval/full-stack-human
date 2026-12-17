@@ -6,7 +6,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa, con cobertura parcial. El pago se congela; falta el panel del equipo (N)
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/problemas.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 8. El builder confirma y se libera el pago
 - Relacionado: RN-07, N
@@ -20,7 +20,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: **falla (error conocido)**. La app no deja reprogramar después de la hora
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/problemas.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 8. El builder confirma y se libera el pago
 - Relacionado: CP-H-13, CP-M-27. Reemplaza la propuesta RN-04

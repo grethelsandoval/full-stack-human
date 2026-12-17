@@ -1,7 +1,6 @@
 import { Check, ChevronRight, FileText, Lock } from "lucide-react";
 import { catalog, LAYERS, layerLabel, type TrainingModule } from "../catalog";
 import { type Booking, moduleProgress } from "../bookings";
-import { SESSIONS_PER_MODULE } from "../config";
 import { formatShort } from "../scheduling";
 import { Label, Segments } from "../ui";
 
@@ -34,7 +33,7 @@ function ModuleTimeline({
   onSchedule: (module: TrainingModule) => void;
 }) {
   const progress = moduleProgress(bookings, module.id);
-  const rows = Array.from({ length: SESSIONS_PER_MODULE }, (_, index) => {
+  const rows = Array.from({ length: progress.total }, (_, index) => {
     const number = index + 1;
     return {
       number,
@@ -55,14 +54,14 @@ function ModuleTimeline({
       </h2>
       <div className="fa-row fa-between fa-mt-16">
         <span className="fa-sm fa-muted">
-          {progress.released} de {SESSIONS_PER_MODULE} sesiones confirmadas
+          {progress.released} de {progress.total} sesiones confirmadas
         </span>
         <span className="fa-mono fa-xs fa-muted">
-          {progress.released} / {SESSIONS_PER_MODULE}
+          {progress.released} / {progress.total}
         </span>
       </div>
       <div className="fa-mt-10">
-        <Segments total={SESSIONS_PER_MODULE} done={progress.released} />
+        <Segments total={progress.total} done={progress.released} />
       </div>
       <ol className="fa-timeline fa-mt-24">
         {rows.map(({ number, booking }) => {
@@ -145,17 +144,19 @@ function ModuleTimeline({
 }
 
 export default function Sessions({
+  modules: available = catalog,
   bookings,
   onOpenBooking,
   onSchedule,
   onCatalog,
 }: {
+  modules?: TrainingModule[];
   bookings: Booking[];
   onOpenBooking: (booking: Booking) => void;
   onSchedule: (module: TrainingModule) => void;
   onCatalog: () => void;
 }) {
-  const modules = catalog.filter(
+  const modules = available.filter(
     (module) => moduleProgress(bookings, module.id).sessions.length > 0,
   );
   return (

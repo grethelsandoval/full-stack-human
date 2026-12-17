@@ -1,3 +1,4 @@
+import { findModule } from "./catalog";
 import {
   DEMO_MODE,
   MEET_OPENS_MINUTES,
@@ -7,8 +8,8 @@ import {
 } from "./config";
 
 /**
- * Cada sesión es un escrow single-release propio. Un módulo tiene
- * SESSIONS_PER_MODULE sesiones; se agenda y paga una a la vez.
+ * Cada sesión es un escrow single-release propio. Cada módulo
+ * dice cuántas sesiones tiene; se agenda y paga una a la vez.
  */
 export type BookingStatus =
   | "created"
@@ -110,6 +111,8 @@ export function rescheduleBooking(booking: Booking, sessionAt: Date): Booking {
 export interface ModuleProgress {
   sessions: Booking[];
   released: number;
+  /** Sesiones que tiene el módulo. */
+  total: number;
   /** Sesión agendada que aún no terminó su ciclo de escrow. */
   active: Booking | null;
   disputed: Booking | null;
@@ -127,6 +130,7 @@ export function moduleProgress(
     .sort((a, b) => a.sessionNumber - b.sessionNumber);
   const releasedSessions = sessions.filter((b) => b.status === "released");
   const released = releasedSessions.length;
+  const total = findModule(moduleId)?.sessions ?? SESSIONS_PER_MODULE;
   const active =
     sessions.find((b) =>
       ["created", "funded", "approved"].includes(b.status),
@@ -135,10 +139,11 @@ export function moduleProgress(
   return {
     sessions,
     released,
+    total,
     active,
     disputed,
     nextSessionNumber: released + 1,
-    completed: released >= SESSIONS_PER_MODULE,
+    completed: released >= total,
     lastReleased: releasedSessions.at(-1) ?? null,
   };
 }
@@ -148,9 +153,9 @@ export function sessionStart(booking: Booking) {
 }
 
 export function sessionEnd(booking: Booking) {
-  return new Date(
-    new Date(booking.sessionAt).getTime() + SESSION_MINUTES * 60_000,
-  );
+  const minutes =
+    findModule(booking.moduleId)?.sessionMinutes ?? SESSION_MINUTES;
+  return new Date(sessionStart(booking).getTime() + minutes * 60_000);
 }
 
 export function sessionHasPassed(booking: Booking, now = new Date()) {

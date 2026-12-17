@@ -7,7 +7,7 @@ import {
   moduleProgress,
   sessionHasPassed,
 } from "../bookings";
-import { DEMO_MODE, NETWORK_LABEL, SESSIONS_PER_MODULE } from "../config";
+import { DEMO_MODE, NETWORK_LABEL } from "../config";
 import type { CheckResult } from "../humanStackCheck";
 import { formatDay, formatTime } from "../scheduling";
 import { Alert, BrandSymbol, Label, RowLink, Segments } from "../ui";
@@ -98,6 +98,7 @@ function NextSession({
 
 export default function Home({
   name,
+  modules = catalog,
   bookings,
   check,
   onOpenBooking,
@@ -108,6 +109,7 @@ export default function Home({
   now = new Date(),
 }: {
   name: string;
+  modules?: TrainingModule[];
   bookings: Booking[];
   check: CheckResult | null;
   onOpenBooking: (booking: Booking) => void;
@@ -117,7 +119,7 @@ export default function Home({
   onProfile: () => void;
   now?: Date;
 }) {
-  const inProgress = catalog
+  const inProgress = modules
     .map((module) => ({
       module,
       progress: moduleProgress(bookings, module.id),
@@ -206,15 +208,12 @@ export default function Home({
                   {progress.completed ? "Módulo completado" : "Tu módulo"}
                 </Label>
                 <span className="fa-mono fa-xs fa-muted">
-                  {progress.released} / {SESSIONS_PER_MODULE}
+                  {progress.released} / {progress.total}
                 </span>
               </span>
               <b className="fa-mt-8 fa-block">{module.skill}</b>
               <span className="fa-block fa-mt-10">
-                <Segments
-                  total={SESSIONS_PER_MODULE}
-                  done={progress.released}
-                />
+                <Segments total={progress.total} done={progress.released} />
               </span>
             </RowLink>
           ))}
