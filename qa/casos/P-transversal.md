@@ -6,7 +6,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: **falla (error conocido)**. Panel, módulos, detalle, sesión y perfil todavía usan esas palabras
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/textos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: ninguna
 - Relacionado: R-P-02, R-P-09

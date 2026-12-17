@@ -158,14 +158,8 @@ export default function DApp({
     );
   }
 
-  // Sin check y sin haberlo pospuesto, cualquier ruta lleva a hacerlo. Los
-  // textos legales se leen siempre.
   const faltaCheck =
-    !check.resultado &&
-    !check.pospuesto &&
-    !route.name.startsWith("check") &&
-    route.name !== "privacidad" &&
-    route.name !== "terminos";
+    !check.resultado && !check.pospuesto && !route.name.startsWith("check");
   const effective: Route = faltaCheck ? { name: "check" } : route;
   const tab = TAB_FOR[effective.name] ?? null;
 

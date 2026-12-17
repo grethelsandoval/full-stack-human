@@ -6,7 +6,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: **falla (error conocido)**. La función no existe. Falta definir el registro y qué pasa al borrar con sesiones pagadas
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/perfil.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 10. Perfil
 - Relacionado: R-K-02, R-P-05, R-P-06
@@ -20,7 +20,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/perfil.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 10. Perfil
 - Relacionado: R-K-01
@@ -34,7 +34,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/certificados.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 10. Perfil
 - Relacionado: R-A-03
@@ -48,7 +48,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/perfil.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 10. Perfil
 - Relacionado: R-K-01
@@ -62,7 +62,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: **falla (error conocido)**. El perfil solo pide el nombre
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/perfil.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 10. Perfil
 - Relacionado: CP-M-33

@@ -19,7 +19,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `dapp.test.tsx`, `flujo-builder.test.tsx`
+- Prueba: `flujo/agenda.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
 - Relacionado: RN-01
@@ -33,7 +33,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: **falla (error conocido)**. La app no deja reprogramar con menos de 24 h ni registra faltas
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/agenda.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
 - Relacionado: CP-F-08, CP-H-14. Reemplaza la propuesta RN-02
@@ -47,7 +47,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa, con cobertura parcial. Probado el lado del builder. El de la psicóloga espera su panel (M)
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/agenda.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
 - Relacionado: Tablero F
@@ -61,7 +61,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `dapp.test.tsx`, `flujo-builder.test.tsx`
+- Prueba: `flujo/agenda.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
 - Relacionado: CC-2
@@ -75,7 +75,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa, con cobertura parcial. Los horarios son fijos: falta la disponibilidad real de la psicóloga (R-F-02)
-- Prueba: `dapp.test.tsx`, `flujo-builder.test.tsx`
+- Prueba: `flujo/agenda.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
 - Relacionado: R-F-01
@@ -89,7 +89,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: **falla (error conocido)**. Vuelve a aparecer el horario viejo: el cambio solo se guarda en el primer navegador
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/agenda.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
 - Relacionado: R-H-06, R-P-01
@@ -103,7 +103,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `dapp.test.tsx`, `flujo-builder.test.tsx`
+- Prueba: `flujo/agenda.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
 - Relacionado: CP-F-03, CP-H-15, CP-H-16
@@ -117,7 +117,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: **falla (error conocido)**. La app deja agendar y reprogramar dos módulos a la misma hora
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/agenda.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
 - Relacionado: R-F-03
@@ -143,8 +143,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-F-11 · Duración de cada módulo
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. La app usa siempre 45 min
-- Prueba: `flujo-builder.test.tsx`
+- Resultado hoy: pasa
+- Prueba: `flujo/agenda.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
 - Relacionado: CP-M-08

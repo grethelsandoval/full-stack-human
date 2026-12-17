@@ -23,12 +23,12 @@ Las secciones 4 a 8 se prueban en las 5 sesiones del módulo, de la primera a la
 | 1. Crear cuenta / entrar                   | CP-A-02, CP-A-03, CP-A-04, CP-A-05, CP-A-06                                                                            | CP-A-01  | —                         | —                         |
 | 2. Cuestionario                            | CP-B-01 ⚠, CP-B-02 ⚠, CP-B-03, CP-B-04, CP-B-05, CP-B-06                                                             | —        | —                         | CP-B-07                   |
 | 3. Inscribirse a un programa (módulo)      | CP-D-01, CP-D-02, CP-D-03, CP-D-04, CP-D-05, CP-D-06 ⚠, CP-D-07 ⚠                                                    | —        | CP-D-08                   | —                         |
-| 4. Elegir horario                          | CP-F-02, CP-F-03 ⚠, CP-F-04, CP-F-05, CP-F-06, CP-F-07 ⚠, CP-F-08, CP-F-09 ⚠, CP-F-11 ⚠                            | —        | CP-F-10                   | CP-F-01                   |
+| 4. Elegir horario                          | CP-F-02, CP-F-03 ⚠, CP-F-04, CP-F-05, CP-F-06, CP-F-07 ⚠, CP-F-08, CP-F-09 ⚠, CP-F-11                               | —        | CP-F-10                   | CP-F-01                   |
 | 5. Pagar la sesión                         | CP-G-01, CP-G-02, CP-G-03, CP-G-04, CP-G-05, CP-G-06, CP-G-10                                                          | CP-G-07  | CP-G-08, CP-G-09, CP-G-11 | —                         |
 | 6. Ingresar a la sesión                    | CP-C-01, CP-H-03, CP-H-05, CP-H-13 ⚠                                                                                  | CP-H-04  | —                         | —                         |
 | 7. La psicóloga marca la sesión            | CP-H-06 ⚠                                                                                                             | —        | —                         | —                         |
 | 8. El builder confirma y se libera el pago | CP-H-02 ⚠, CP-H-07, CP-H-08, CP-H-09 ⚠, CP-H-10 ⚠, CP-H-11, CP-H-12 ⚠, CP-H-14 ⚠, CP-H-15 ⚠, CP-I-01, CP-I-02 ⚠ | —        | CP-H-16, CP-H-17          | —                         |
-| 9. Recibir el certificado                  | CP-J-03, CP-J-04, CP-J-05, CP-J-08 ⚠, CP-J-09                                                                         | CP-J-06  | —                         | CP-J-01, CP-J-02, CP-J-07 |
+| 9. Recibir el certificado                  | CP-J-03, CP-J-04, CP-J-05, CP-J-08, CP-J-09                                                                            | CP-J-06  | —                         | CP-J-01, CP-J-02, CP-J-07 |
 | 10. Perfil                                 | CP-K-01 ⚠, CP-K-02, CP-K-03, CP-K-04, CP-K-05 ⚠                                                                      | —        | CP-K-06                   | —                         |
 
 ## Recorrido de la psicóloga
@@ -94,12 +94,11 @@ Es un sitio aparte, solo para psicólogas, con una base de datos exclusiva para 
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | CP-B-01 | Hoy se pierden las respuestas, sin aviso                                                                                                                     |
 | CP-B-02 | Las 5 capas están bien; falta el aviso nuevo, cuyo texto sigue en consulta legal (Q-19)                                                                      |
-| CP-D-06 | Todos los módulos dicen 5 sesiones de 45 min y no hay pautas                                                                                                 |
+| CP-D-06 | La ficha usa los datos del módulo; faltan las pautas                                                                                                         |
 | CP-D-07 | Solo se ven el nombre y las iniciales                                                                                                                        |
 | CP-F-03 | La app no deja reprogramar con menos de 24 h ni registra faltas                                                                                              |
 | CP-F-07 | Vuelve a aparecer el horario viejo: el cambio solo se guarda en el primer navegador                                                                          |
 | CP-F-09 | La app deja agendar y reprogramar dos módulos a la misma hora                                                                                                |
-| CP-F-11 | La app usa siempre 45 min                                                                                                                                    |
 | CP-H-02 | La app dice «[PLAZO POR COMPLETAR]» y «entra en disputa». Aquí se prueba el aviso; liberar el pago a las 48 h necesita un servidor                           |
 | CP-H-06 | La app siempre dice que ella «confirmó», aunque no haya hecho nada. Aquí se prueba lo que ve el alumno; su marca se simula hasta que exista su panel (M)     |
 | CP-H-09 | La app muestra el botón e intenta liberar un pago que no existe                                                                                              |
@@ -109,7 +108,6 @@ Es un sitio aparte, solo para psicólogas, con una base de datos exclusiva para 
 | CP-H-14 | La app no registra faltas ni deja reprogramar después de la hora                                                                                             |
 | CP-H-15 | La app no distingue una sesión perdida de una realizada: si se libera el pago, la cuenta como avance. Liberarlo sin la firma del alumno necesita un servidor |
 | CP-I-02 | La app no deja reprogramar después de la hora                                                                                                                |
-| CP-J-08 | La app siempre pide 5 sesiones                                                                                                                               |
 | CP-K-01 | La función no existe. Falta definir el registro y qué pasa al borrar con sesiones pagadas                                                                    |
 | CP-K-05 | El perfil solo pide el nombre                                                                                                                                |
 | CP-M-20 | Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla                                                           |

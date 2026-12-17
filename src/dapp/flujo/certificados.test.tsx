@@ -1,0 +1,133 @@
+import { cleanup, render, screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  ANA,
+  MARKED,
+  MODULE,
+  WALLET,
+  booking,
+  button,
+  openApp,
+  seedAccount,
+  seedClaim,
+  seedReleased,
+  session,
+  setModule,
+} from "./preparar";
+import { saveBooking } from "../bookings";
+import { SESSIONS_PER_MODULE } from "../config";
+import { credentialId, firstName, saveName } from "../profile";
+import { CredentialView } from "../screens/Credential";
+
+describe("9 · Recibir el certificado", () => {
+  beforeEach(seedAccount);
+
+  it("CP-J-03: al terminar las 5 sesiones reclama su certificado con sus datos", async () => {
+    seedReleased(SESSIONS_PER_MODULE);
+    const user = openApp("#/credenciales");
+    await user.click(button(/Lista para reclamar/));
+    await user.click(button("Reclama tu credencial"));
+    const credential = screen.getByRole("img", {
+      name: /Credencial de Regulación de la autoconfianza/,
+    });
+    for (const text of [
+      "Ana Rojas",
+      "Regulación de la autoconfianza",
+      "Firewall",
+      "Jueves 1 oct 2026",
+      "Shirley Ali",
+      "FSH-CRED-RC-",
+    ])
+      expect(credential).toHaveTextContent(text);
+  });
+
+  it("CP-J-04: con 4 de 5 sesiones no hay certificado, ni con la dirección directa", () => {
+    seedReleased(SESSIONS_PER_MODULE - 1);
+    for (const page of ["reclamar", "credencial"]) {
+      openApp(`#/${page}/${MODULE.id}`);
+      expect(
+        screen.getByText(/Completa las sesiones del módulo/),
+      ).toBeInTheDocument();
+      cleanup();
+    }
+    openApp("#/credenciales");
+    expect(screen.getByText(/Aún no tienes credenciales/)).toBeInTheDocument();
+  });
+
+  it("CP-J-05: compartir copia el texto con el enlace de respaldo", async () => {
+    seedClaim();
+    const user = openApp(`#/credencial/${MODULE.id}`);
+    await user.click(button("Compartir credencial"));
+    expect(await screen.findByText("Enlace copiado")).toBeInTheDocument();
+    const copied = await navigator.clipboard.readText();
+    expect(copied).toContain("Completé Regulación de la autoconfianza");
+    expect(copied).toContain("h-release-5");
+  });
+
+  it("CP-J-09: una sesión sin respuesta en 48 h cuenta para el certificado", () => {
+    seedReleased(SESSIONS_PER_MODULE - 1);
+    // La psicóloga la marcó y el pago se liberó solo: no hay firma del alumno.
+    saveBooking(session(SESSIONS_PER_MODULE, "released", MARKED));
+    vi.setSystemTime(new Date("2026-10-08T23:03:00.000Z")); // 48 h 1 min
+    openApp(`#/reclamar/${MODULE.id}`);
+    expect(button("Reclama tu credencial")).toBeInTheDocument();
+  });
+
+  it("CP-J-08: un módulo de 3 sesiones termina en la tercera", () => {
+    setModule({ sessions: 3 });
+    seedReleased(3);
+    openApp(`#/agendar/${MODULE.id}`);
+    expect(button("Ver mi credencial")).toBeInTheDocument();
+  });
+
+  it("CP-J-08: un módulo de 8 sesiones no termina en la quinta", () => {
+    setModule({ sessions: 8 });
+    seedReleased(5);
+    openApp(`#/agendar/${MODULE.id}`);
+    expect(screen.getByText("Agenda tu sesión 6")).toBeInTheDocument();
+  });
+
+  it("CP-K-03: cambiar el nombre no altera un certificado ya emitido", () => {
+    seedClaim();
+    saveName(ANA, "Lucía Paz");
+    openApp(`#/credencial/${MODULE.id}`);
+    expect(screen.getByText("Ana Rojas")).toBeInTheDocument();
+    expect(screen.queryByText("Lucía Paz")).toBeNull();
+  });
+});
+
+describe("identificación", () => {
+  it("derives a readable credential id and the first name", () => {
+    expect(credentialId(MODULE.id, booking())).toBe("FSH-CRED-RC-123456");
+    expect(firstName("Camila Rojas")).toBe("Camila");
+  });
+});
+
+describe("pantallas", () => {
+  it("CP-J-03: renders the credential with skill, layer and verifiable record", () => {
+    const last = booking({
+      status: "released",
+      txHashes: { release: "abcdef1234567890" },
+    });
+    render(
+      <CredentialView
+        module={MODULE}
+        claim={{
+          wallet: WALLET,
+          moduleId: MODULE.id,
+          holder: "Camila Rojas",
+          claimedAt: "2026-11-03T12:00:00.000Z",
+        }}
+        lastSession={last}
+        onExplore={vi.fn()}
+      />,
+    );
+    expect(screen.getByText("Camila Rojas")).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", {
+        name: /Credencial de Regulación de la autoconfianza, capa Firewall \(Resiliencia emocional\)/,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Verificado en blockchain")).toBeInTheDocument();
+  });
+});

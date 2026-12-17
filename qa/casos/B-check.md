@@ -6,7 +6,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: **falla (error conocido)**. Hoy se pierden las respuestas, sin aviso
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/check.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 2. Cuestionario
 - Relacionado: R-P-01, R-B-03
@@ -20,7 +20,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: **falla (error conocido)**. Las 5 capas están bien; falta el aviso nuevo, cuyo texto sigue en consulta legal (Q-19)
-- Prueba: `dapp.test.tsx`, `flujo-builder.test.tsx`
+- Prueba: `flujo/check.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 2. Cuestionario
 - Relacionado: R-B-02, R-P-03
@@ -34,7 +34,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `dapp.test.tsx`, `flujo-builder.test.tsx`
+- Prueba: `flujo/check.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 2. Cuestionario
 - Relacionado: R-B-01
@@ -48,7 +48,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/check.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 2. Cuestionario
 - Relacionado: R-B-01
@@ -62,7 +62,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/check.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 2. Cuestionario
 - Relacionado: R-B-05
@@ -76,7 +76,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `dapp.test.tsx`
+- Prueba: `flujo/check.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 2. Cuestionario
 - Relacionado: R-B-01

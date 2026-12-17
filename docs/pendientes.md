@@ -28,7 +28,7 @@ Se encontraron al comparar los casos con las pantallas. Están sin resolver: avi
 | Casos                                  | Qué pasa                                                                                                            |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | CP-P-01 con CP-G-03, CP-G-10 y CP-K-04 | El primero pide que no aparezcan palabras de cripto. Los otros tres buscan «USDC» en la pantalla                    |
-| CP-H-12 con `dapp.test.tsx`            | El caso impide confirmar antes que la profesional. La prueba general usa el modo de demostración, que sí lo permite |
+| CP-H-12 con `flujo/sesion.test.tsx`    | El caso impide confirmar antes que la profesional. La prueba general usa el modo de demostración, que sí lo permite |
 | CP-F-07                                | La prueba prepara los datos en `localStorage`. Con un servidor hay que rehacer esa preparación                      |
 
 ## Diferencias con la app actual
