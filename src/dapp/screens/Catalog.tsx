@@ -44,7 +44,10 @@ export function ModuleCard({
           {layerLabel(module.layer)}
         </Label>
         <span className="fa-row fa-top fa-mt-12">
-          <span className="fa-mod-icon" style={{ color: info.color }}>
+          <span
+            className="fa-mod-icon"
+            style={{ color: `var(--ui-capa-${info.id}-tinta)` }}
+          >
             <ModuleGlyph icon={module.icon} />
           </span>
           <span>

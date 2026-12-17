@@ -59,8 +59,7 @@
   --fsh-font-body:
     "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --fsh-font-mono:
-    "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, Menlo,
-    monospace;
+    "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, Menlo, monospace;
 
   /* Escala 1.25 (tercera mayor) · base 16 px */
   --fs-5xl: 4.768rem;
@@ -89,8 +88,41 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  --focus-ring:
-    0 0 0 3px var(--fsh-midnight), 0 0 0 5px var(--fsh-cyan);
+  --focus-ring: 0 0 0 3px var(--fsh-midnight), 0 0 0 5px var(--fsh-cyan);
+
+  /* Estilo claro de la app y los paneles (docs/prototipos/README.md).
+     La landing usa los colores de arriba. */
+  --ui-fondo: #fbf6ec;
+  --ui-tarjeta: #ffffff;
+  --ui-tarjeta-suave: #fffaf0;
+  --ui-relleno: #f1e8d8;
+  --ui-borde: #eadfc9;
+  --ui-borde-control: #8c7a55;
+  --ui-borde-destacado: #e3b48f;
+  --ui-texto: #0a0f1e;
+  --ui-texto-2: #3a3f4e;
+  --ui-texto-3: #4a4f5e;
+  --ui-principal: #c2410c;
+  --ui-principal-hover: #9a3412;
+  --ui-secundario: #6b3a1e;
+  --ui-acento: #9c3a16;
+  --ui-peligro: #9b1c2c;
+  --ui-seleccion: #ffe3d6;
+  --ui-seleccion-texto: #7a2e0e;
+  --ui-foco: #0a7fa0;
+  --ui-whatsapp: #128c4a;
+
+  /* Colores de capa: el vivo para barras y fondos; la tinta, para texto e íconos. */
+  --ui-capa-runtime: #22c8ee;
+  --ui-capa-api: #ff6b3d;
+  --ui-capa-merge: #3cf0b4;
+  --ui-capa-firewall: #ffc857;
+  --ui-capa-fork: #b8f23a;
+  --ui-capa-runtime-tinta: #0b6e8b;
+  --ui-capa-api-tinta: #9c3a16;
+  --ui-capa-merge-tinta: #05603f;
+  --ui-capa-firewall-tinta: #8a5a00;
+  --ui-capa-fork-tinta: #4f6b00;
 }
 
 @media (prefers-reduced-motion: reduce) {
