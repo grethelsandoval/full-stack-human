@@ -309,14 +309,25 @@ export async function procesarLiberaciones(
     if (fila.monto === 0) {
       estado = "liberada";
     } else {
+      // Una devolución también queda en esta tabla, para que esa parte no se
+      // libere después. Reintentarla tiene que devolver el dinero, no pagarlo.
+      const esDevolucion = fila.motivo.startsWith("devolver:");
       try {
-        const operacion = await pasarela.liberar({
-          clave: `liberacion-${fila.id}`,
-          monto: fila.monto,
-          moneda: fila.moneda,
-          cobroId: fila.referencia ?? fila.clave_pago,
-          profesionalId: fila.profesional_id,
-        });
+        const cobroId = fila.referencia ?? fila.clave_pago;
+        const operacion = esDevolucion
+          ? await pasarela.devolver({
+              clave: `devolucion-${fila.id}`,
+              monto: fila.monto,
+              moneda: fila.moneda,
+              cobroId,
+            })
+          : await pasarela.liberar({
+              clave: `liberacion-${fila.id}`,
+              monto: fila.monto,
+              moneda: fila.moneda,
+              cobroId,
+              profesionalId: fila.profesional_id,
+            });
         estado =
           operacion.estado === "hecha"
             ? "liberada"
@@ -324,10 +335,15 @@ export async function procesarLiberaciones(
               ? "pendiente"
               : "fallida";
       } catch (error) {
-        console.error("La pasarela no liberó el pago", {
-          liberacionId: fila.id,
-          tipo: error instanceof Error ? error.name : typeof error,
-        });
+        console.error(
+          esDevolucion
+            ? "La pasarela no devolvió el pago"
+            : "La pasarela no liberó el pago",
+          {
+            liberacionId: fila.id,
+            tipo: error instanceof Error ? error.name : typeof error,
+          },
+        );
         estado = "fallida";
       }
     }

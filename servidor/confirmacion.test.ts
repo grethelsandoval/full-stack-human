@@ -536,18 +536,21 @@ describe("faltas", () => {
   });
 
   it("la falta se registra hasta antes de las 48 h, aunque el trabajo no haya corrido", async () => {
-    for (const [momento, estado] of [
+    // One database: two migrations do not fit in this test's 60s limit when
+    // the suite runs in parallel. Each boundary uses its own session.
+    const e = await escenario({ agendadas: 2 });
+    const bordes = [
       [48 * HORA, 409],
       [48 * HORA - SEGUNDO, 200],
-    ] as const) {
-      const e = await escenario();
-      await e.iniciada(e.sesiones[0]);
-      e.irA(mas(LUNES, momento));
-      const respuesta = await e.falta(e.sesiones[0]);
+    ] as const;
+    for (const [i, [momento, estado]] of bordes.entries()) {
+      const sesion = e.sesiones[i];
+      await e.iniciada(sesion);
+      e.irA(mas(sesion.inicia_en, momento));
+      const respuesta = await e.falta(sesion);
       expect(respuesta.estado).toBe(estado);
       if (estado === 409)
-        expect((await e.leer(e.sesiones[0].id)).estado).toBe("iniciada");
-      await e.entorno.cerrar();
+        expect((await e.leer(sesion.id)).estado).toBe("iniciada");
     }
   });
 
