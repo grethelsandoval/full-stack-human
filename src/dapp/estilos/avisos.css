@@ -1,0 +1,176 @@
+/* Mis avisos (tablero K5). */
+
+.fa-avisos .fa-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fa-avisos-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fa-avisos-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fa-avisos-lista,
+.fa-avisos-preferencias {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fa-aviso {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--ui-borde);
+  background: var(--ui-tarjeta-suave);
+  color: var(--ui-texto);
+  text-decoration: none;
+  min-width: 0;
+}
+.fa-aviso:hover {
+  background: var(--ui-tarjeta);
+}
+.fa-aviso.is-nuevo {
+  background: var(--ui-tarjeta);
+  border: 2px solid var(--ui-borde-destacado);
+}
+
+.fa-aviso-icono {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ui-relleno);
+  color: var(--ui-texto-3);
+}
+.fa-aviso.is-nuevo .fa-aviso-icono {
+  background: var(--ui-seleccion);
+  color: var(--ui-acento);
+}
+
+.fa-aviso-cuerpo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fa-aviso-titulo {
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.fa-aviso.is-nuevo .fa-aviso-titulo {
+  font-weight: 700;
+}
+.fa-aviso-texto {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ui-texto-2);
+  overflow-wrap: anywhere;
+}
+.fa-aviso-cuando {
+  font-size: 13px;
+  color: var(--ui-texto-3);
+}
+.fa-aviso-nuevo {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--ui-seleccion);
+  color: var(--ui-seleccion-texto);
+}
+
+.fa-avisos-ninguno {
+  color: var(--ui-texto-2);
+}
+
+/* Preferencias de correo */
+
+.fa-avisos-preferencias {
+  margin-top: 8px;
+}
+.fa-avisos-preferencias > li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--ui-borde);
+  background: var(--ui-tarjeta);
+}
+.fa-avisos-preferencias > li > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.fa-interruptor {
+  position: relative;
+  width: 56px;
+  height: 32px;
+  flex: none;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid var(--ui-borde-control);
+  background: var(--ui-tarjeta);
+  cursor: pointer;
+}
+.fa-interruptor > span {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ui-borde-control);
+  transition: left var(--dur-fast, 0.15s) ease-out;
+}
+.fa-interruptor[aria-checked="true"] {
+  border-color: var(--ui-capa-runtime-tinta);
+  background: var(--ui-capa-runtime-tinta);
+}
+.fa-interruptor[aria-checked="true"] > span {
+  left: 28px;
+  background: var(--ui-tarjeta);
+}
+.fa-interruptor:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+.fa-interruptor:focus-visible {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 3px;
+}
+.fa-interruptor-estado {
+  min-width: 52px;
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ui-texto-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fa-interruptor > span {
+    transition: none;
+  }
+}

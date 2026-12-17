@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { type ComponentProps, useCallback, useEffect, useState } from "react";
 import { describirError } from "./datos/base";
 import { ContextoDatos, useDatosLocales } from "./datos/contexto";
 import PaginaAgendar from "./paginas/agendar";
@@ -21,7 +21,7 @@ import PaginaSesion from "./paginas/sesion";
 import { parseRoute, type Route, routeToHash } from "./routes";
 import Login from "./screens/Login";
 import NameStep from "./screens/NameStep";
-import { type Tab, TabBar } from "./ui";
+import { TabBar } from "./ui";
 
 function useHashRoute() {
   const [route, setRoute] = useState<Route>(() =>
@@ -54,10 +54,14 @@ function useNow() {
   return now;
 }
 
-const TAB_FOR: Partial<Record<Route["name"], Tab>> = {
+const TAB_FOR: Partial<
+  Record<Route["name"], ComponentProps<typeof TabBar>["active"]>
+> = {
   inicio: "inicio",
   "check-resultado": "inicio",
-  perfil: "inicio",
+  perfil: "perfil",
+  ayuda: "ayuda",
+  avisos: "avisos",
   modulos: "modulos",
   sesiones: "sesiones",
   sesion: "sesiones",
@@ -168,7 +172,12 @@ export default function DApp({
       <div className="fa-app">
         <Pagina route={effective} navigate={navigate} now={now} />
         {tab && (
-          <TabBar active={tab} onSelect={(next) => navigate({ name: next })} />
+          <TabBar
+            active={tab}
+            onSelect={(next) => navigate({ name: next })}
+            avisos={datos.avisos.sinLeer}
+            inicial={cuenta.nombre.trim().charAt(0).toUpperCase() || undefined}
+          />
         )}
       </div>
     </ContextoDatos>

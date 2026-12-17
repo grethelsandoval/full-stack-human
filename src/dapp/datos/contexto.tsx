@@ -82,6 +82,6 @@ export function useDatosLocales(escrowConfigured: boolean): Datos {
     casos: useCasosLocal(base),
     certificados: useCertificadosLocal(base),
     perfil: usePerfilLocal(base),
-    avisos: useAvisosLocal(),
+    avisos: useAvisosLocal(base),
   };
 }
