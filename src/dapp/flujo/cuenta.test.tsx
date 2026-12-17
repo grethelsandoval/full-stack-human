@@ -22,11 +22,14 @@ describe("1 · Crear cuenta y entrar", () => {
     const input = screen.getByLabelText("Nombre y apellido");
     expect(input).toHaveValue("Ana Rojas");
     await user.clear(input);
+    await user.click(
+      screen.getByRole("checkbox", { name: /Acepto los Términos/ }),
+    );
     await user.type(input, " A ");
-    expect(button("Continuar")).toBeDisabled();
+    expect(button("Guardar y continuar")).toBeDisabled();
     await user.clear(input);
     await user.type(input, "  Ana Rojas Paz ");
-    await user.click(button("Continuar"));
+    await user.click(button("Guardar y continuar"));
     expect(loadName(ANA)).toBe("Ana Rojas Paz");
     expect(button("Haz el Human Stack Check")).toBeInTheDocument();
   });

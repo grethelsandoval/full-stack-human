@@ -74,8 +74,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-K-06 · Saber quién ve sus datos
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `paginas/acceso.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 10. Perfil
 - Relacionado: CP-M-35, R-K-03

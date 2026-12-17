@@ -1,4 +1,8 @@
+import { useState } from "react";
+import { Boton, Carita } from "../../ui";
+import { clasificarErrorIngreso, type ResultadoIngreso } from "../datos/cuenta";
 import { Alert } from "../ui";
+import "../estilos/acceso.css";
 
 function GoogleMark() {
   return (
@@ -23,50 +27,126 @@ function GoogleMark() {
   );
 }
 
+type Estado = "inicio" | "entrando" | ResultadoIngreso;
+
+/**
+ * Ingreso con Google (tablero A): la portada y los estados de «Si algo sale
+ * distinto»: cancelado, sin conexión y sesión cerrada.
+ */
 export default function Login({
   onLogin,
   configured,
-  error,
+  cerroSesion = false,
 }: {
-  onLogin: () => void;
+  onLogin: () => Promise<void> | void;
   configured: boolean;
-  error?: string | null;
+  cerroSesion?: boolean;
 }) {
-  return (
-    <main className="fa-main fa-login">
-      <div className="fa-login-body">
-        <img
-          src="/brand/fsh-simbolo-color-light.svg"
-          alt="Full Stack Human"
-          width={224}
-          height={120}
-        />
-        <p className="fa-label fa-mt-40">
-          Entrenamiento de habilidades blandas
-        </p>
-        <h1 className="fa-display">Tu arquitectura técnica ya es fuerte.</h1>
-        <p className="fa-lead fa-muted">
-          Ahora fortalece tu arquitectura humana. 1 a 1, en vivo, con psicólogos
-          y psicólogas.
-        </p>
-      </div>
+  const [estado, setEstado] = useState<Estado>("inicio");
 
-      <div className="fa-login-foot">
-        {!configured && (
-          <Alert tone="error">
-            Falta configurar <code>VITE_POLLAR_PUBLISHABLE_KEY</code>. El inicio
-            de sesión con Google se activa al definir la clave de Pollar.
-          </Alert>
-        )}
-        {error && <Alert tone="error">{error}</Alert>}
-        <button
-          type="button"
-          className="fa-btn fa-btn--google"
-          onClick={onLogin}
-          disabled={!configured}
-        >
-          <GoogleMark /> Continuar con Google
-        </button>
+  async function entrar() {
+    setEstado("entrando");
+    try {
+      await onLogin();
+      setEstado("inicio");
+    } catch (causa) {
+      setEstado(clasificarErrorIngreso(causa));
+    }
+  }
+
+  const entrando = estado === "entrando";
+  const botonGoogle = (
+    <Boton
+      className="fa-acceso-google"
+      onClick={() => void entrar()}
+      disabled={!configured}
+      ocupado={entrando}
+    >
+      {!entrando && <GoogleMark />} Continuar con Google
+    </Boton>
+  );
+
+  if (typeof estado === "object" && estado.tipo !== "error") {
+    const cancelado = estado.tipo === "cancelado";
+    return (
+      <main className="fa-main fa-acceso">
+        <div className="fa-acceso-aviso">
+          <Carita
+            emocion={cancelado ? "calma" : "sin-conexion"}
+            alt={cancelado ? "Carita tranquila, respirando" : undefined}
+            ancho={200}
+          />
+          <div className="fa-acceso-texto">
+            <h1 className="fa-acceso-titulo">
+              {cancelado ? "Ingreso cancelado" : "Se cortó la conexión"}
+            </h1>
+            <p className="fa-acceso-lead">
+              {cancelado
+                ? "Vuelve a intentarlo cuando quieras."
+                : "No perdiste nada. Revisa tu internet y vuelve a intentarlo."}
+            </p>
+            {cancelado ? (
+              botonGoogle
+            ) : (
+              <Boton onClick={() => void entrar()}>Reintentar</Boton>
+            )}
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  if (cerroSesion && estado === "inicio") {
+    return (
+      <main className="fa-main fa-acceso">
+        <div className="fa-acceso-aviso">
+          <Carita emocion="saluda" ancho={200} />
+          <div className="fa-acceso-texto">
+            <h1 className="fa-acceso-titulo">Cerraste tu sesión</h1>
+            <p className="fa-acceso-lead">
+              Tu avance queda guardado. ¡Hasta pronto!
+            </p>
+            {botonGoogle}
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className="fa-main fa-acceso">
+      <div className="fa-acceso-portada">
+        <Carita emocion="saluda" ancho={240} />
+        <div className="fa-acceso-texto">
+          <p className="fa-acceso-marca">
+            <img
+              src="/brand/fsh-simbolo-color-light.svg"
+              alt=""
+              width={54}
+              height={29}
+            />
+            Full Stack Human
+          </p>
+          <h1 className="fa-acceso-titulo fa-acceso-titulo--grande">
+            Tu arquitectura técnica ya es fuerte. Ahora fortalece tu
+            arquitectura humana.
+          </h1>
+          {!configured && (
+            <Alert tone="error">
+              Falta configurar <code>VITE_POLLAR_PUBLISHABLE_KEY</code>. El
+              inicio de sesión con Google se activa al definir la clave de
+              Pollar.
+            </Alert>
+          )}
+          {typeof estado === "object" && (
+            <Alert tone="error">{estado.mensaje}</Alert>
+          )}
+          {botonGoogle}
+          <p className="fa-acceso-lead">
+            Sin contraseñas ni instalaciones. Funciona en tu celular y en tu
+            computador.
+          </p>
+        </div>
       </div>
     </main>
   );

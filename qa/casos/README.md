@@ -7,9 +7,9 @@ Hay un archivo por componente, con las mismas letras del doc. 01. La letra Q (si
 
 | Estado       | Qué significa                                                                                      | Casos |
 | ------------ | -------------------------------------------------------------------------------------------------- | ----- |
-| automático   | Lo comprueba un programa con `npm test`                                                            | 81    |
+| automático   | Lo comprueba un programa con `npm test`                                                            | 82    |
 | manual       | Lo prueba una persona siguiendo los pasos                                                          | 4     |
-| por escribir | Caso definido. Figura en `npm test` como pendiente (`it.todo`) y se escribe al empezar su pantalla | 63    |
+| por escribir | Caso definido. Figura en `npm test` como pendiente (`it.todo`) y se escribe al empezar su pantalla | 62    |
 | bloqueado    | Aún no se puede probar: falta una función o una decisión                                           | 14    |
 
 Las pruebas automáticas simulan Google y los pagos. Por eso CP-A-01 y CP-G-07 se prueban a mano antes de cada lanzamiento.
@@ -29,7 +29,7 @@ Las secciones 4 a 8 se prueban en las 5 sesiones del módulo, de la primera a la
 | 7. La psicóloga marca la sesión            | CP-H-06 ⚠                                                                                                             | —        | —                         | —                         |
 | 8. El builder confirma y se libera el pago | CP-H-02 ⚠, CP-H-07, CP-H-08, CP-H-09 ⚠, CP-H-10 ⚠, CP-H-11, CP-H-12 ⚠, CP-H-14 ⚠, CP-H-15 ⚠, CP-I-01, CP-I-02 ⚠ | —        | CP-H-16, CP-H-17          | —                         |
 | 9. Recibir el certificado                  | CP-J-03, CP-J-04, CP-J-05, CP-J-08, CP-J-09                                                                            | CP-J-06  | —                         | CP-J-01, CP-J-02, CP-J-07 |
-| 10. Perfil                                 | CP-K-01 ⚠, CP-K-02, CP-K-03, CP-K-04, CP-K-05 ⚠                                                                      | —        | CP-K-06                   | —                         |
+| 10. Perfil                                 | CP-K-01 ⚠, CP-K-02, CP-K-03, CP-K-04, CP-K-05 ⚠, CP-K-06                                                             | —        | —                         | —                         |
 
 ## Recorrido de la psicóloga
 

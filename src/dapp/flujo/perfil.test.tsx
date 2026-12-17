@@ -66,6 +66,4 @@ describe("10 · Perfil", () => {
     expect(screen.getByLabelText("Profesión")).toHaveValue("Diseñadora");
     expect(screen.getByLabelText("Edad")).toHaveDisplayValue("29");
   });
-
-  it.todo("CP-K-06: dice que solo verá sus datos quien lo entrena");
 });

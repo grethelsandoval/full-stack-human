@@ -60,7 +60,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-A-05 · El ingreso falla
 
 - Estado: automático
-- Resultado hoy: pasa, con cobertura parcial. Falta probar a mano qué pasa si la persona cancela en la ventana de Google
+- Resultado hoy: pasa. Cancelar y perder la conexión se prueban con Google simulado en `paginas/acceso.test.tsx`; con la ventana real de Google se prueba a mano junto con CP-A-01
 - Prueba: `flujo/cuenta.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 1. Crear cuenta / entrar

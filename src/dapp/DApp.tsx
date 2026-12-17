@@ -1,5 +1,4 @@
 import { type ComponentProps, useCallback, useEffect, useState } from "react";
-import { describirError } from "./datos/base";
 import { ContextoDatos, useDatosLocales } from "./datos/contexto";
 import PaginaAgendar from "./paginas/agendar";
 import PaginaAvisos from "./paginas/avisos";
@@ -126,23 +125,27 @@ export default function DApp({
   const datos = useDatosLocales(escrowConfigured);
   const [route, navigate] = useHashRoute();
   const now = useNow();
-  const [loginError, setLoginError] = useState<string | null>(null);
   const { check, cuenta } = datos;
+
+  // Los términos y la privacidad se leen también antes de entrar.
+  if (
+    !cuenta.nombre &&
+    (route.name === "terminos" || route.name === "privacidad")
+  ) {
+    return (
+      <div className="fa-app">
+        <PaginaLegal route={route} navigate={navigate} now={now} />
+      </div>
+    );
+  }
 
   if (!cuenta.autenticada) {
     return (
       <div className="fa-app">
         <Login
           configured
-          error={loginError}
-          onLogin={async () => {
-            setLoginError(null);
-            try {
-              await cuenta.entrar();
-            } catch (causa) {
-              setLoginError(describirError(causa));
-            }
-          }}
+          cerroSesion={cuenta.cerroSesion}
+          onLogin={cuenta.entrar}
         />
       </div>
     );
@@ -153,8 +156,8 @@ export default function DApp({
       <div className="fa-app">
         <NameStep
           initial={cuenta.nombreSugerido}
-          onSave={async (nombre) => {
-            await cuenta.guardarNombre(nombre);
+          onSave={async (primerAcceso) => {
+            await cuenta.completarPrimerAcceso(primerAcceso);
             navigate({ name: check.resultado ? "inicio" : "check" });
           }}
         />
