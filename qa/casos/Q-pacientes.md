@@ -160,8 +160,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-13 · Qué sabe la app de las pruebas
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa el contrato entre los dos sitios; el envío se prueba al construir la sincronización
+- Prueba: `compartido/contrato.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 4. Protección de los datos
 - Relacionado: CP-M-36, R-M-06
