@@ -1,0 +1,85 @@
+/* Sesión y confirmación (tablero H). */
+
+.fa-sesion .fa-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.fa-sesion-chip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.fa-sesion-chip.is-programada {
+  background: #ffe27a;
+  color: #4d3800;
+  box-shadow: inset 0 0 0 1px #d9a900;
+}
+.fa-sesion-chip.is-iniciada {
+  background: #ffb066;
+  color: #4a2000;
+  box-shadow: inset 0 0 0 1px #e07a1f;
+}
+.fa-sesion-chip.is-confirmada {
+  background: #a9ebcb;
+  color: #064d33;
+  box-shadow: inset 0 0 0 1px #3daf7e;
+}
+.fa-sesion-chip.is-roja {
+  background: #f8b4ae;
+  color: #6b0f1a;
+  box-shadow: inset 0 0 0 1px #d0574f;
+}
+.fa-sesion-chip.is-neutro {
+  background: #f1e8d8;
+  color: #3a3f4e;
+}
+
+.fa-sesion-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.fa-sesion-panel-texto {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.fa-sesion-nota {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+.fa-sesion-nota.is-ok {
+  background: #d7f5e9;
+  color: #05603f;
+}
+.fa-sesion-nota.is-atencion {
+  background: #fff0c7;
+  color: #5c4300;
+}
+.fa-sesion-nota.is-info {
+  background: #ddf3fa;
+  color: #0a3d50;
+}
+
+.fa-sesion-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fa-sesion-acciones > * {
+  width: 100%;
+  justify-content: center;
+}

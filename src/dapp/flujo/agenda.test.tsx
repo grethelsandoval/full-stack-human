@@ -260,7 +260,11 @@ describe("reglas de agenda", () => {
     expect(canReschedule(used, new Date("2026-10-06T00:00:00.000Z"))).toBe(
       false,
     );
-    expect(canConfirm(b, new Date("2026-10-01T00:00:00.000Z"))).toBe(true);
+    // CP-H-12 (P1): solo se confirma después de que la profesional la inicia.
+    expect(canConfirm(b)).toBe(false);
+    expect(
+      canConfirm({ ...b, psychologistMarkedAt: "2026-10-06T23:02:00.000Z" }),
+    ).toBe(true);
     expect(canConfirm(booking({ status: "released" }))).toBe(false);
     saveBooking(b);
     expect(loadBookings(WALLET)).toHaveLength(1);

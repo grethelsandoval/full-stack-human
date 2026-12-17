@@ -7,9 +7,9 @@ Hay un archivo por componente, con las mismas letras del doc. 01. La letra Q (si
 
 | Estado       | Qué significa                                                                                      | Casos |
 | ------------ | -------------------------------------------------------------------------------------------------- | ----- |
-| automático   | Lo comprueba un programa con `npm test`                                                            | 100   |
+| automático   | Lo comprueba un programa con `npm test`                                                            | 101   |
 | manual       | Lo prueba una persona siguiendo los pasos                                                          | 4     |
-| por escribir | Caso definido. Figura en `npm test` como pendiente (`it.todo`) y se escribe al empezar su pantalla | 49    |
+| por escribir | Caso definido. Figura en `npm test` como pendiente (`it.todo`) y se escribe al empezar su pantalla | 48    |
 | bloqueado    | Aún no se puede probar: falta una función o una decisión                                           | 9     |
 
 Las pruebas automáticas simulan Google y los pagos. Por eso CP-A-01 y CP-G-07 se prueban a mano antes de cada lanzamiento.
@@ -18,31 +18,31 @@ Las pruebas automáticas simulan Google y los pagos. Por eso CP-A-01 y CP-G-07 s
 
 Las secciones 4 a 8 se prueban en las 5 sesiones del módulo, de la primera a la última, donde el número cambia el resultado.
 
-| Sección                                    | Automáticos                                                                                                               | Manuales | Por escribir | Bloqueados |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- | -------- | ------------ | ---------- |
-| 1. Crear cuenta / entrar                   | CP-A-02, CP-A-03, CP-A-04, CP-A-05, CP-A-06                                                                               | CP-A-01  | —            | —          |
-| 2. Cuestionario                            | CP-B-01, CP-B-02, CP-B-03, CP-B-04, CP-B-05, CP-B-06, CP-B-07                                                             | —        | —            | —          |
-| 3. Inscribirse a un programa (módulo)      | CP-D-01, CP-D-02, CP-D-03, CP-D-04, CP-D-05, CP-D-06, CP-D-07, CP-D-08                                                    | —        | —            | —          |
-| 4. Elegir horario                          | CP-F-01, CP-F-02, CP-F-03, CP-F-04, CP-F-05, CP-F-06, CP-F-07 ⚠, CP-F-08, CP-F-09, CP-F-10, CP-F-11                      | —        | —            | —          |
-| 5. Pagar la sesión                         | CP-G-01, CP-G-02, CP-G-03, CP-G-04, CP-G-05, CP-G-06, CP-G-09, CP-G-10, CP-G-11                                           | CP-G-07  | CP-G-08      | —          |
-| 6. Ingresar a la sesión                    | CP-C-01, CP-H-03, CP-H-05, CP-H-13 ⚠                                                                                     | CP-H-04  | —            | —          |
-| 7. La psicóloga marca la sesión            | CP-H-06 ⚠                                                                                                                | —        | —            | —          |
-| 8. El builder confirma y se libera el pago | CP-H-02 ⚠, CP-H-07, CP-H-08, CP-H-09 ⚠, CP-H-10 ⚠, CP-H-11, CP-H-12 ⚠, CP-H-14, CP-H-15 ⚠, CP-H-16, CP-I-01, CP-I-02 | —        | CP-H-17      | —          |
-| 9. Recibir el certificado                  | CP-J-01, CP-J-02, CP-J-03, CP-J-04, CP-J-05, CP-J-07, CP-J-08, CP-J-09                                                    | CP-J-06  | —            | —          |
-| 10. Perfil                                 | CP-K-01, CP-K-02, CP-K-03, CP-K-04, CP-K-05, CP-K-06                                                                      | —        | —            | —          |
+| Sección                                    | Automáticos                                                                                                | Manuales | Por escribir | Bloqueados |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------- | -------- | ------------ | ---------- |
+| 1. Crear cuenta / entrar                   | CP-A-02, CP-A-03, CP-A-04, CP-A-05, CP-A-06                                                                | CP-A-01  | —            | —          |
+| 2. Cuestionario                            | CP-B-01, CP-B-02, CP-B-03, CP-B-04, CP-B-05, CP-B-06, CP-B-07                                               | —        | —            | —          |
+| 3. Inscribirse a un programa (módulo)      | CP-D-01, CP-D-02, CP-D-03, CP-D-04, CP-D-05, CP-D-06, CP-D-07, CP-D-08                                     | —        | —            | —          |
+| 4. Elegir horario                          | CP-F-01, CP-F-02, CP-F-03, CP-F-04, CP-F-05, CP-F-06, CP-F-07 ⚠, CP-F-08, CP-F-09, CP-F-10, CP-F-11        | —        | —            | —          |
+| 5. Pagar la sesión                         | CP-G-01, CP-G-02, CP-G-03, CP-G-04, CP-G-05, CP-G-06, CP-G-09, CP-G-10, CP-G-11                            | CP-G-07  | CP-G-08      | —          |
+| 6. Ingresar a la sesión                    | CP-C-01, CP-H-03, CP-H-05, CP-H-13                                                                         | CP-H-04  | —            | —          |
+| 7. La psicóloga marca la sesión            | CP-H-06                                                                                                    | —        | —            | —          |
+| 8. El builder confirma y se libera el pago | CP-H-02, CP-H-07, CP-H-08, CP-H-09, CP-H-10, CP-H-11, CP-H-12, CP-H-14, CP-H-15, CP-H-16, CP-I-01, CP-I-02 | —        | CP-H-17      | —          |
+| 9. Recibir el certificado                  | CP-J-01, CP-J-02, CP-J-03, CP-J-04, CP-J-05, CP-J-07, CP-J-08, CP-J-09                                     | CP-J-06  | —            | —          |
+| 10. Perfil                                 | CP-K-01, CP-K-02, CP-K-03, CP-K-04, CP-K-05, CP-K-06                                                       | —        | —            | —          |
 
 ## Recorrido de la psicóloga
 
-| Sección                                               | Automáticos                                                   | Manuales | Por escribir                                         | Bloqueados       |
-| ----------------------------------------------------- | ------------------------------------------------------------- | -------- | ---------------------------------------------------- | ---------------- |
-| Psicóloga 1. Entrar con Google                        | CP-M-02, CP-M-04                                              | —        | CP-M-03                                              | —                |
-| Psicóloga 2. Completar sus datos (onboarding)         | —                                                             | —        | CP-M-05, CP-M-06, CP-M-07                            | —                |
-| Psicóloga 3. Crear y editar módulos                   | —                                                             | —        | CP-M-08, CP-M-09, CP-M-10, CP-M-11                   | —                |
-| Psicóloga 4. Perfil y cobros                          | —                                                             | —        | CP-M-12, CP-M-13                                     | CP-M-14, CP-M-15 |
-| Psicóloga 5. Inicio: sesiones de la semana            | —                                                             | —        | CP-M-16, CP-M-17, CP-M-18                            | —                |
-| Psicóloga 6. Calendario y disponibilidad              | CP-M-20, CP-M-22, CP-M-23                                     | —        | CP-M-01, CP-M-19, CP-M-21                            | —                |
-| Psicóloga 7. Estados de la sesión                     | CP-M-24, CP-M-25, CP-M-26, CP-M-27, CP-M-28, CP-M-29, CP-M-30 | —        | CP-H-01, CP-M-37                                     | —                |
-| Psicóloga 8. Detalle de la sesión y perfil del alumno | —                                                             | —        | CP-M-31, CP-M-32, CP-M-33, CP-M-34, CP-M-35, CP-M-36 | —                |
+| Sección                                               | Automáticos                                                            | Manuales | Por escribir                                         | Bloqueados       |
+| ----------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ---------------------------------------------------- | ---------------- |
+| Psicóloga 1. Entrar con Google                        | CP-M-02, CP-M-04                                                       | —        | CP-M-03                                              | —                |
+| Psicóloga 2. Completar sus datos (onboarding)         | —                                                                      | —        | CP-M-05, CP-M-06, CP-M-07                            | —                |
+| Psicóloga 3. Crear y editar módulos                   | —                                                                      | —        | CP-M-08, CP-M-09, CP-M-10, CP-M-11                   | —                |
+| Psicóloga 4. Perfil y cobros                          | —                                                                      | —        | CP-M-12, CP-M-13                                     | CP-M-14, CP-M-15 |
+| Psicóloga 5. Inicio: sesiones de la semana            | —                                                                      | —        | CP-M-16, CP-M-17, CP-M-18                            | —                |
+| Psicóloga 6. Calendario y disponibilidad              | CP-M-20, CP-M-22, CP-M-23                                              | —        | CP-M-01, CP-M-19, CP-M-21                            | —                |
+| Psicóloga 7. Estados de la sesión                     | CP-H-01, CP-M-24, CP-M-25, CP-M-26, CP-M-27, CP-M-28, CP-M-29, CP-M-30 | —        | CP-M-37                                              | —                |
+| Psicóloga 8. Detalle de la sesión y perfil del alumno | —                                                                      | —        | CP-M-31, CP-M-32, CP-M-33, CP-M-34, CP-M-35, CP-M-36 | —                |
 
 ## Panel de administración
 
@@ -90,17 +90,10 @@ Es un sitio aparte, solo para psicólogas, con una base de datos exclusiva para 
 
 ## Qué falta para pasar a verde
 
-| Caso    | Qué pasa hoy                                                                                                                                                 |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| CP-F-07 | Vuelve a aparecer el horario viejo: el cambio solo se guarda en el primer navegador. Necesita el servidor                                                    |
-| CP-H-02 | La app dice «[PLAZO POR COMPLETAR]» y «entra en disputa». Aquí se prueba el aviso; liberar el pago a las 48 h necesita un servidor                           |
-| CP-H-06 | La app siempre dice que ella «confirmó», aunque no haya hecho nada. Aquí se prueba lo que ve el alumno; su marca se simula hasta que exista su panel (M)     |
-| CP-H-09 | La app muestra el botón e intenta liberar un pago que no existe                                                                                              |
-| CP-H-10 | La app dice «Liberado» aunque el pago siga retenido                                                                                                          |
-| CP-H-12 | El alumno puede confirmar y liberar el pago sin que ella haya marcado la sesión                                                                              |
-| CP-H-13 | La app muestra la sesión como si se hubiera realizado                                                                                                        |
-| CP-H-15 | La app no distingue una sesión perdida de una realizada: si se libera el pago, la cuenta como avance. Liberarlo sin la firma del alumno necesita un servidor |
-| CP-P-01 | Sesión todavía usa esas palabras; panel, módulos, detalle y perfil ya pasan                                                                                  |
+| Caso    | Qué pasa hoy                                                                                                                                                                                                  |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CP-F-07 | Vuelve a aparecer el horario viejo: el cambio solo se guarda en el primer navegador. La versión local no comparte datos entre dispositivos; pasa cuando se conecte el servidor, con la preparación nueva (P1) |
+| CP-P-01 | Sesión todavía usa esas palabras; panel, módulos, detalle y perfil ya pasan                                                                                                                                   |
 
 En el código llevan `it.fails`: la suite sigue en verde mientras la app no los cumpla. Cuando se programe, la prueba avisará; entonces se cambia `it.fails` por `it` y se actualiza el caso.
 
