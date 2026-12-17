@@ -62,7 +62,8 @@ export interface Entorno {
 }
 
 const abiertas = new Set<PGlite>();
-const cerrarBase = async (base: PGlite) => {
+/** Cierra una base creada con `crearBase`. */
+export const cerrarBase = async (base: PGlite) => {
   if (abiertas.delete(base)) await base.close();
 };
 afterAll(async () => {
@@ -83,7 +84,8 @@ const COMO_SUPABASE = `
     grant execute on functions to anon, authenticated, service_role;
 `;
 
-async function crearBase(nombre: "app" | "pacientes") {
+/** Postgres en memoria con las migraciones de una de las dos bases. Se cierra sola al final del archivo. */
+export async function crearBase(nombre: "app" | "pacientes") {
   const base = await PGlite.create({ extensions: { btree_gist } });
   abiertas.add(base);
   await base.exec(COMO_SUPABASE);
