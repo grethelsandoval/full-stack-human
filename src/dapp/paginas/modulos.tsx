@@ -25,11 +25,14 @@ export default function PaginaModulos({
   return (
     <Catalog
       modules={catalogo.modulos}
+      upcoming={catalogo.proximos}
+      requested={catalogo.pedidos}
       recommendedLayers={
         check.resultado ? lowestLayers(check.resultado.scores) : []
       }
       bookings={sesiones.reservas}
       onSelect={aModulo}
+      onNotify={(modulo) => void catalogo.avisame(modulo.id)}
     />
   );
 }
@@ -42,12 +45,15 @@ export function FichaModulo({
   modulo: TrainingModule;
   navigate: Navegar;
 }) {
-  const { sesiones } = useDatos();
+  const { catalogo, sesiones } = useDatos();
   const { aAgendar, aModulos } = useDestinos(navigate);
   return (
     <ModuleDetail
       module={modulo}
       progress={moduleProgress(sesiones.reservas, modulo.id)}
+      prices={catalogo.precios}
+      requested={catalogo.pedidos.includes(modulo.id)}
+      onNotify={() => void catalogo.avisame(modulo.id)}
       onBack={aModulos}
       onSchedule={() => aAgendar(modulo)}
       onOpenSession={(id) => navigate({ name: "sesion", id })}

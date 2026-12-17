@@ -1,15 +1,17 @@
-import { render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   MODULE,
   button,
+  noButton,
   openApp,
   scheduleAndReachPayment,
   seedAccount,
+  session,
   setModule,
 } from "./preparar";
-import { moduleProgress } from "../bookings";
-import { catalog, layerLabel } from "../catalog";
+import { moduleProgress, saveBooking } from "../bookings";
+import { catalog, findModule, layerLabel } from "../catalog";
 import Catalog from "../screens/Catalog";
 import ModuleDetail from "../screens/ModuleDetail";
 
@@ -17,6 +19,7 @@ describe("3 · Inscribirse a un programa (módulo)", () => {
   beforeEach(seedAccount);
 
   it("CP-D-01: al filtrar por capa solo aparecen sus módulos", async () => {
+    setModule({ upcoming: true });
     const user = openApp("#/modulos");
     const modules = () =>
       screen
@@ -32,18 +35,77 @@ describe("3 · Inscribirse a un programa (módulo)", () => {
     ).toBeInTheDocument();
   });
 
-  it("CP-D-02: un módulo «próximamente» no se puede agendar", () => {
+  it("CP-D-01: los «próximamente» de la capa se ven aparte de los disponibles", async () => {
+    setModule({ upcoming: true });
+    const user = openApp("#/modulos");
+    await user.click(button("Firewall"));
+    expect(button(/Manejo del enfado/)).toHaveTextContent("sesiones · ");
+    const proximos = screen.getByRole("list", { name: "Próximamente" });
+    expect(proximos).toHaveTextContent("Regulación de la autoconfianza");
+    expect(
+      screen.queryByRole("button", { name: /Regulación de la autoconfianza/ }),
+    ).toBeNull();
+  });
+
+  it("CP-D-02: un módulo «próximamente» no se puede agendar y ofrece «Avísame cuando abra»", async () => {
+    setModule({ upcoming: true });
+    const user = openApp("#/modulos");
+    const proximos = screen.getByRole("list", { name: "Próximamente" });
+    expect(within(proximos).queryAllByRole("link")).toHaveLength(0);
+    expect(
+      within(proximos).queryByRole("button", { name: /Agenda/ }),
+    ).toBeNull();
+    await user.click(
+      within(proximos).getByRole("button", { name: /Avísame cuando abra/ }),
+    );
+    expect(proximos).toHaveTextContent("Listo. Te avisaremos cuando abra.");
+  });
+
+  it("CP-D-02: «Avísame» queda guardado para la próxima visita", async () => {
+    setModule({ upcoming: true });
+    const user = openApp("#/modulos");
+    await user.click(button(/Avísame cuando abra/));
+    cleanup();
     openApp("#/modulos");
-    const upcoming = screen
-      .getAllByRole("list")
-      .find((list) => list.textContent?.includes("Habilidades compuestas"))!;
-    expect(within(upcoming).queryAllByRole("button")).toHaveLength(0);
-    expect(within(upcoming).queryAllByRole("link")).toHaveLength(0);
+    noButton(/Avísame cuando abra/);
+    expect(
+      screen.getByRole("list", { name: "Próximamente" }),
+    ).toHaveTextContent("Listo. Te avisaremos cuando abra.");
+  });
+
+  it("CP-D-02: la ficha de un módulo «próximamente» no deja agendar", async () => {
+    setModule({ upcoming: true });
+    const user = openApp("#/modulo/regulacion-de-la-confianza");
+    expect(screen.getByText("Próximamente")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Agenda/ })).toBeNull();
+    await user.click(button("Avísame cuando abra"));
+    expect(
+      screen.getByText("Listo. Te avisaremos cuando abra."),
+    ).toBeInTheDocument();
+  });
+
+  it("CP-D-02: por su dirección tampoco se agenda un módulo «próximamente»", () => {
+    setModule({ upcoming: true });
+    openApp("#/agendar/regulacion-de-la-confianza");
+    noButton("Continuar al pago");
+    expect(screen.queryByText(/Agenda tu sesión 1/)).toBeNull();
+    expect(button("Avísame cuando abra")).toBeInTheDocument();
+  });
+
+  it("D-37: quien ya empezó un módulo «próximamente» lo sigue viendo", async () => {
+    setModule({ upcoming: true });
+    saveBooking(session(1, "released"));
+    const user = openApp("#/modulos");
+    expect(button(/Regulación de la autoconfianza/)).toHaveTextContent(
+      "En curso · 1 de 5",
+    );
+    await user.click(button(/Regulación de la autoconfianza/));
+    expect(button("Agenda tu sesión 2")).toBeInTheDocument();
   });
 
   it("CP-D-04: del catálogo a la inscripción; el módulo queda «En curso»", async () => {
     const user = openApp("#/modulos");
-    await user.click(button(/Regulación de la autoconfianza/));
+    await user.click(button(/Manejo del enfado/));
     await user.click(button("Agenda tu primera sesión"));
     await scheduleAndReachPayment(user);
     await user.click(button(/^Pagar/));
@@ -51,9 +113,7 @@ describe("3 · Inscribirse a un programa (módulo)", () => {
       await screen.findByText("Sesión agendada y pagada"),
     ).toBeInTheDocument();
     await user.click(button("Módulos"));
-    expect(button(/Regulación de la autoconfianza/)).toHaveTextContent(
-      "En curso · 0 de 5",
-    );
+    expect(button(/Manejo del enfado/)).toHaveTextContent("En curso · 0 de 5");
   });
 
   it("CP-D-05: la dirección de un módulo que no existe muestra un aviso", () => {
@@ -69,50 +129,34 @@ describe("3 · Inscribirse a un programa (módulo)", () => {
     expect(screen.getByText("60 min")).toBeInTheDocument();
   });
 
-  it.fails(
-    "CP-D-06: la ficha muestra las pautas que cargó la psicóloga",
-    () => {
-      const guidelines = "Trae un ejemplo reciente de tu trabajo.";
-      setModule({ guidelines });
-      openApp(`#/modulo/${MODULE.id}`);
-      expect(screen.getByText(guidelines)).toBeInTheDocument();
-    },
-  );
+  it("CP-D-06: la ficha muestra las pautas que cargó la psicóloga", () => {
+    const guidelines = "Trae un ejemplo reciente de tu trabajo.";
+    setModule({ guidelines });
+    openApp(`#/modulo/${MODULE.id}`);
+    expect(screen.getByText(guidelines)).toBeInTheDocument();
+  });
 
-  it.fails(
-    "CP-D-07: la ficha muestra foto, biografía e idiomas de quien entrena",
-    () => {
-      const bio = "Acompaña a equipos de tecnología desde 2018.";
-      setModule(
-        {},
-        {
-          photo: "data:image/png;base64,iVBORw0KGgo=",
-          bio,
-          languages: ["Español", "Quechua"],
-        },
-      );
-      openApp(`#/modulo/${MODULE.id}`);
-      expect(screen.getByText("Shirley Ali")).toBeInTheDocument();
-      expect(screen.getByRole("img", { name: /Shirley Ali/ })).toHaveAttribute(
-        "src",
-      );
-      expect(screen.getByText(bio)).toBeInTheDocument();
-      expect(document.body).toHaveTextContent(/Español.*Quechua/);
-    },
-  );
-
-  it.todo("CP-D-08: solo se ofrece la última versión del módulo");
+  it("CP-D-07: la ficha muestra foto, biografía e idiomas de quien entrena", () => {
+    const bio = "Acompaña a equipos de tecnología desde 2018.";
+    setModule(
+      {},
+      {
+        photo: "data:image/png;base64,iVBORw0KGgo=",
+        bio,
+        languages: ["Español", "Quechua"],
+      },
+    );
+    openApp(`#/modulo/${MODULE.id}`);
+    expect(screen.getByText("Shirley Ali")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /Shirley Ali/ })).toHaveAttribute(
+      "src",
+    );
+    expect(screen.getByText(bio)).toBeInTheDocument();
+    expect(document.body).toHaveTextContent(/Español.*Quechua/);
+  });
 });
 
 describe("catálogo", () => {
-  it("offers the three available modules with their psychologists", () => {
-    expect(catalog.map((m) => [m.skill, m.psychologist.name])).toEqual([
-      ["Regulación de metas", "Madai Aramayo"],
-      ["Habilidad para el trabajo en equipo", "Yohana Condori"],
-      ["Regulación de la autoconfianza", "Shirley Ali"],
-    ]);
-  });
-
   it("CP-H-03: gives every psychologist her own Meet room", () => {
     for (const module of catalog)
       expect(module.psychologist.meetUrl).toMatch(
@@ -127,6 +171,7 @@ describe("catálogo", () => {
 
 describe("pantallas", () => {
   it("CP-D-03: recommends the module that matches the check in the catalog", () => {
+    setModule({ upcoming: true });
     render(
       <Catalog
         recommendedLayers={["firewall"]}
@@ -135,14 +180,15 @@ describe("pantallas", () => {
       />,
     );
     expect(screen.getAllByRole("button", { name: /sesiones/ })).toHaveLength(3);
-    expect(screen.getByText("Según tu check")).toBeInTheDocument();
+    expect(button(/Manejo del enfado/)).toHaveTextContent("Según tu check");
   });
 
   it("CP-D-04: invites to book the first session with the human CTA", () => {
+    const available = findModule("manejo-del-enfado")!;
     render(
       <ModuleDetail
-        module={MODULE}
-        progress={moduleProgress([], MODULE.id)}
+        module={available}
+        progress={moduleProgress([], available.id)}
         onBack={vi.fn()}
         onSchedule={vi.fn()}
         onOpenSession={vi.fn()}

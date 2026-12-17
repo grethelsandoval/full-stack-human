@@ -114,8 +114,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-G-09 · Un precio por moneda
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa, con cobertura parcial. En la ficha del módulo: precio por sesión en cada moneda activa, sin dólares. Elegir la moneda al pagar es de la pantalla de pago
+- Prueba: `paginas/modulos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 5. Pagar la sesión
 - Relacionado: CP-N-08, CP-N-10

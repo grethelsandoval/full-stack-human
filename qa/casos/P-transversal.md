@@ -5,7 +5,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-P-01 · Textos de la app
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Módulos, detalle, sesión y perfil todavía usan esas palabras; el panel ya pasa
+- Resultado hoy: **falla (error conocido)**. Sesión y perfil todavía usan esas palabras; panel, módulos y detalle ya pasan
 - Prueba: `flujo/textos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: ninguna

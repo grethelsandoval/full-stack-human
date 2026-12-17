@@ -75,7 +75,7 @@ export function useDatosLocales(escrowConfigured: boolean): Datos {
   return {
     cuenta: useCuentaLocal(base),
     check: useCheckLocal(base),
-    catalogo: useCatalogoLocal(),
+    catalogo: useCatalogoLocal(base),
     agenda: useAgendaLocal(base),
     pagos: usePagosLocal(base),
     sesiones: useSesionesLocal(base),

@@ -168,8 +168,13 @@ export function seedClaim() {
   });
 }
 
-/** Cambia el módulo de las pruebas. Vuelve a su estado al terminar cada una. */
-const original = { ...MODULE };
+/**
+ * Cambia el módulo de las pruebas. Vuelve a su estado al terminar cada una.
+ * Por defecto se puede agendar aunque en el catálogo sea «próximamente»
+ * (D-37): las pruebas de «próximamente» lo piden con `setModule`.
+ */
+const original = { ...MODULE, upcoming: false };
+Object.assign(MODULE, original);
 export function setModule(
   data: Partial<TrainingModule>,
   psychologist: Partial<Psychologist> = {},

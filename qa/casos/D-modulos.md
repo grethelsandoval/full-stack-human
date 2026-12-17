@@ -19,7 +19,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-D-02 · Módulo «próximamente»
 
 - Estado: automático
-- Resultado hoy: pasa, con cobertura parcial. No se puede agendar, pero el botón «Avísame» todavía está desactivado
+- Resultado hoy: pasa
 - Prueba: `flujo/modulos.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 3. Inscribirse a un programa (módulo)
@@ -75,7 +75,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-D-06 · Ficha con los datos de la psicóloga
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Muestra la descripción, las sesiones y los minutos del módulo; faltan las pautas
+- Resultado hoy: pasa
 - Prueba: `flujo/modulos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 3. Inscribirse a un programa (módulo)
@@ -89,7 +89,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-D-07 · Conocer a la psicóloga
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Solo se ven el nombre y las iniciales
+- Resultado hoy: pasa
 - Prueba: `flujo/modulos.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 3. Inscribirse a un programa (módulo)
@@ -102,8 +102,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-D-08 · Solo la última versión del módulo
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `paginas/modulos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 3. Inscribirse a un programa (módulo)
 - Relacionado: CP-M-10, CP-M-11

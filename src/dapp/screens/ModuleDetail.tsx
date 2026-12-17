@@ -1,30 +1,56 @@
 import type { CSSProperties } from "react";
-import { Lock } from "lucide-react";
+import { Bell, Check, Lock } from "lucide-react";
+import { formatear, type Monto } from "../../dominio/pagos";
 import { LAYERS, layerLabel, type TrainingModule } from "../catalog";
-import { SESSION_PRICE_USD } from "../config";
 import type { ModuleProgress } from "../bookings";
 import { Alert, Avatar, Label, ModuleGlyph, Segments, TopBar } from "../ui";
+import "../estilos/catalogo.css";
 
 export default function ModuleDetail({
   module,
   progress,
+  prices = [],
+  requested = false,
   onBack,
   onSchedule,
   onOpenSession,
   onClaim,
+  onNotify = () => {},
 }: {
   module: TrainingModule;
   progress: ModuleProgress;
+  /** Precio por sesión en cada moneda activa. Vacío: «En evaluación». */
+  prices?: Monto[];
+  /** Ya pidió que le avisen cuando abra (solo «próximamente»). */
+  requested?: boolean;
   onBack: () => void;
   onSchedule: () => void;
   onOpenSession: (id: string) => void;
   onClaim: () => void;
+  onNotify?: () => void;
 }) {
   const info = LAYERS[module.layer];
   const started = progress.sessions.length > 0;
+  // Quien ya lo empezó lo termina aunque haya pasado a «próximamente» (D-37).
+  const upcoming = Boolean(module.upcoming) && !started;
+  const psychologist = module.psychologist;
 
   let cta;
-  if (progress.abandoned) {
+  if (upcoming) {
+    cta = requested ? (
+      <p className="fa-sm cat-listo" role="status">
+        <Check size={16} aria-hidden="true" /> Listo. Te avisaremos cuando abra.
+      </p>
+    ) : (
+      <button
+        type="button"
+        className="fa-btn fa-btn--secondary"
+        onClick={onNotify}
+      >
+        <Bell size={20} aria-hidden="true" /> Avísame cuando abra
+      </button>
+    );
+  } else if (progress.abandoned) {
     cta = (
       <Alert tone="warn">
         Este módulo quedó como «Abandonado»: ya no puedes agendar más sesiones.
@@ -98,6 +124,7 @@ export default function ModuleDetail({
             </div>
           </div>
 
+          {upcoming && <p className="cat-etiqueta fa-mt-24">Próximamente</p>}
           <h1 className="fa-h1 fa-mt-24">{module.skill}</h1>
           <p
             className="fa-sm fa-mt-6"
@@ -105,9 +132,13 @@ export default function ModuleDetail({
           >
             {module.skill} · {layerLabel(module.layer)}
           </p>
-          <p className="fa-muted fa-mt-12">
-            {module.definition} {module.summary}
-          </p>
+          <p className="fa-muted fa-mt-12">{module.summary}</p>
+          {upcoming && (
+            <p className="fa-sm fa-mt-8">
+              Esta habilidad todavía no está disponible. Te avisamos cuando
+              abramos el módulo.
+            </p>
+          )}
 
           {started && (
             <div className="fa-mt-20">
@@ -133,23 +164,75 @@ export default function ModuleDetail({
               <dd>por sesión</dd>
             </div>
             <div className="fa-fact">
-              <dt>1 a 1</dt>
-              <dd>en vivo por Meet</dd>
-            </div>
-            <div className="fa-fact">
-              <dt>{SESSION_PRICE_USD} USDC</dt>
-              <dd>por sesión · gas incluido</dd>
+              <dt>Individuales</dt>
+              <dd>en vivo por Google Meet</dd>
             </div>
           </dl>
 
+          {!upcoming && (
+            <div
+              className="cat-precio fa-mt-20"
+              role="group"
+              aria-label="Precio por sesión"
+            >
+              <Label>Precio por sesión</Label>
+              {prices.length > 0 ? (
+                <ul className="cat-precios">
+                  {prices.map((price) => (
+                    <li key={price.moneda} className="fa-mono">
+                      {formatear(price)}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="fa-mono fa-mt-6">En evaluación</p>
+              )}
+              {prices.length > 1 && (
+                <p className="fa-xs fa-muted fa-mt-6">
+                  Eliges la moneda al pagar. El precio es el mismo en todas las
+                  sesiones.
+                </p>
+              )}
+            </div>
+          )}
+
+          {module.guidelines && (
+            <>
+              <Label as="h2">
+                <span className="fa-block fa-mt-28">
+                  Pautas del módulo · qué se trabaja en cada sesión
+                </span>
+              </Label>
+              <p className="cat-pautas fa-mt-8">{module.guidelines}</p>
+            </>
+          )}
+
           <Label as="h2">
-            <span className="fa-block fa-mt-28">Quién te entrena</span>
+            <span className="fa-block fa-mt-28">Quién te acompaña</span>
           </Label>
-          <div className="fa-card fa-card--tight fa-row fa-mt-12">
-            <Avatar initials={module.psychologist.initials} />
+          <div className="fa-card fa-card--tight fa-row fa-top fa-mt-12">
+            {psychologist.photo ? (
+              <img
+                className="cat-foto"
+                src={psychologist.photo}
+                alt={`Foto de ${psychologist.name}`}
+                width={56}
+                height={56}
+              />
+            ) : (
+              <Avatar initials={psychologist.initials} />
+            )}
             <div>
-              <b>{module.psychologist.name}</b>
-              <p className="fa-sm fa-muted">{module.psychologist.role}</p>
+              <b>{psychologist.name}</b>
+              <p className="fa-sm fa-muted">{psychologist.role}</p>
+              {psychologist.bio && (
+                <p className="fa-sm fa-mt-6">{psychologist.bio}</p>
+              )}
+              {psychologist.languages && psychologist.languages.length > 0 && (
+                <p className="fa-xs fa-muted fa-mt-6">
+                  Idiomas: {psychologist.languages.join(" · ")}
+                </p>
+              )}
             </div>
           </div>
 
@@ -174,18 +257,17 @@ export default function ModuleDetail({
             </li>
             <li>
               <span>
-                Al confirmar la última, reclamas tu credencial verificable en
-                blockchain.
+                Al confirmar la última, recibes tu certificado verificable.
               </span>
             </li>
           </ol>
           <p className="fa-xs fa-muted">
-            Licencia comercial del BESSI en gestión.
+            Definición oficial de la habilidad: «{module.definition}» Licencia
+            comercial del BESSI en gestión.
           </p>
           <div className="fa-mt-12">
             <Alert tone="ok" icon={<Lock size={20} />}>
-              <b>Tu pago se libera solo cuando la sesión ocurre.</b> Queda en
-              escrow hasta que tu psicóloga y tú confirmen la sesión.
+              <b>Pago protegido.</b> Tu pago se libera cuando la sesión ocurre.
             </Alert>
           </div>
         </div>

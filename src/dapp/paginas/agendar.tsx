@@ -25,7 +25,15 @@ function Agendar({ route, navigate, now }: PropsPagina<"agendar">) {
   if (!modulo) return <ModuloNoEncontrado onVolver={aInicio} />;
 
   const avance = moduleProgress(sesiones.reservas, modulo.id);
-  if (avance.active || avance.completed || avance.disputed || avance.abandoned)
+  // Un «próximamente» no se agenda, salvo para quien ya lo empezó (D-37).
+  const cerrado = modulo.upcoming && avance.sessions.length === 0;
+  if (
+    cerrado ||
+    avance.active ||
+    avance.completed ||
+    avance.disputed ||
+    avance.abandoned
+  )
     return <FichaModulo modulo={modulo} navigate={navigate} />;
 
   return (
