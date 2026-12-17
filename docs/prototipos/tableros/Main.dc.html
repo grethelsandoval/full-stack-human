@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Índice de casos de uso</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0A0F1E}a:hover{color:#C2410C}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; padding: 48px 56px; background: #FBF6EC; color: #0A0F1E; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 20px">
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 10px; max-width: 860px">
+      <p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #9C3A16"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%222.90%2015.90%2058.20%2032.20%22%3E%3Cpath%20d%3D%22M15%2018%20L5%2032%20L15%2046%22%20fill%3D%22none%22%20stroke%3D%22%230A7FA0%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M49%2018%20L59%2032%20L49%2046%22%20fill%3D%22none%22%20stroke%3D%22%23079669%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%224.0%22%2F%3E%3Cpath%20d%3D%22M25.6%2031.8%20Q27.5%2029.2%2029.4%2031.8%20M34.6%2031.8%20Q36.5%2029.2%2038.4%2031.8%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28.2%2036.5%20Q32%2041.1%2035.8%2036.5%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" style="width: 40px; height: auto; flex-shrink: 0">Full Stack Human · Doc. 01 en pantallas</p>
+      <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 56px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">Prototipos por caso de uso</h1>
+      <p style="margin: 0; font-size: 18px; line-height: 1.5; color: #3A3F4E">Cada tablero es un caso de uso del documento 01. Presiona <b>Play</b> en el tablero: a la izquierda está el paso a paso y lo que pasa si algo sale distinto; a la derecha, la pantalla que puedes clicar.</p>
+    </div>
+    <img src="/_blob/fe237e8e0f2b6d3cd310b69da80bcdf4" alt="Carita saluda" style="width: 130px; height: auto">
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px">
+    <sc-for list="{{ cases }}" as="c" hint-placeholder-count="16">
+      <sc-if value="{{ c.ready }}" hint-placeholder-val="{{ true }}">
+        <a href="{{ c.file }}" style="display: flex; flex-direction: column; gap: 6px; min-height: 170px; box-sizing: border-box; padding: 14px 18px; background: #FFFAF0; border: 1px solid #EADFC9; border-radius: 18px; text-decoration: none">
+          <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; color: #D24A17">{{ c.id }}</span>
+          <span style="font-size: 17px; font-weight: 700; line-height: 1.25">{{ c.title }}</span>
+          <span style="font-size: 13px; color: #4A4F5E">{{ c.actor }}</span>
+          <span style="margin-top: auto; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #3CF0B4; font-size: 12px; font-weight: 700">Abrir prototipo →</span>
+        </a>
+      </sc-if>
+      <sc-if value="{{ c.soon }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 6px; min-height: 170px; box-sizing: border-box; padding: 18px; background: #F3EBDD; border: 1px dashed #D9C7A3; border-radius: 18px">
+          <span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; font-weight: 800; color: #8A7A66">{{ c.id }}</span>
+          <span style="font-size: 17px; font-weight: 700; line-height: 1.25; color: #4A4F5E">{{ c.title }}</span>
+          <span style="font-size: 13px; color: #5B5446">{{ c.actor }}</span>
+          <span style="margin-top: auto; align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #E6DCCB; font-size: 12px; font-weight: 700; color: #4A4F5E">En preparación</span>
+        </div>
+      </sc-if>
+    </sc-for>
+  </div>
+  <p style="margin: 0; font-size: 14px; color: #4A4F5E">P · Requerimientos transversales no tiene pantalla propia: se aplica en todos los prototipos (lenguaje sencillo, precios en bolivianos y pesos argentinos, «sesiones individuales», diseño para celular y computador).</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ready = { A: 'A-Cuenta-e-ingreso', B: 'B-Human-Stack-Check', C: 'C-Panel-principal', D: 'D-Catalogo-y-psicologa', E: 'E-Terapia', F: 'F-Agenda', G: 'G-Pago-protegido', H: 'H-Sesion-y-confirmacion', I: 'I-Problemas', J: 'J-Certificados', K: 'K-Perfil', L: 'L-Notificaciones', M: 'M3-Profesional-agenda', N: 'N3-Admin-metricas-y-pendientes', O: 'O-Landing', Q: 'Q-Pacientes' };
+    const list = [
+      ['A', 'Cuenta e ingreso', 'Builder · Equipo de psicología · Administración'],
+      ['B', 'Human Stack Check', 'Builder'],
+      ['C', 'Panel principal', 'Builder'],
+      ['D', 'Catálogo y detalle del módulo', 'Builder'],
+      ['E', 'Terapia Psicológica', 'Builder · Equipo de psicología'],
+      ['F', 'Agenda y reprogramación', 'Builder · Equipo de psicología'],
+      ['G', 'Pago protegido', 'Builder'],
+      ['H', 'Sesión y confirmación', 'Builder · Equipo de psicología'],
+      ['I', 'Problemas, inasistencias y cancelaciones', 'Builder · Equipo de psicología · Admin.'],
+      ['J', 'Certificados verificables', 'Builder · Quien verifica'],
+      ['K', 'Perfil del usuario', 'Builder'],
+      ['L', 'Notificaciones y recordatorios', 'Builder · Equipo de psicología'],
+      ['M', 'Pantallas de la profesional', 'Equipo de psicología'],
+      ['N', 'Panel de administración', 'Administración'],
+      ['O', 'Landing y contacto de empresas', 'Visitante · Empresa'],
+      ['Q', 'Sitio de pacientes y pruebas', 'Equipo de psicología · Builder'],
+    ];
+    return { cases: list.map(([id, title, actor]) => ({ id, title, actor, ready: !!ready[id], soon: !ready[id], file: ready[id] ? ready[id] + '.dc.html' : '' })) };
+  }
+}
+</script>
+</body>
+</html>

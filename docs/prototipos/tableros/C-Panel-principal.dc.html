@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>C · Panel principal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0A0F1E}a:hover{color:#C2410C}a:focus-visible,button:focus-visible{outline:3px solid #0A7FA0;outline-offset:3px}
+button{font-family:inherit;cursor:pointer}
+.fsh-frame{position:relative;isolation:isolate}
+.fsh-deco{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.fsh-deco img,.fsh-deco span{position:absolute}
+.fsh-float{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-weight:700;font-size:22px;opacity:0;animation:fshUp 17s linear infinite}
+@keyframes fshUp{0%{transform:translateY(0);opacity:0}15%{opacity:.3}80%{opacity:.2}100%{transform:translateY(-560px);opacity:0}}
+.fsh-cloud{animation:fshDrift 75s linear infinite}
+@keyframes fshDrift{from{transform:translateX(-240px)}to{transform:translateX(1200px)}}
+.fsh-walk{bottom:16px;width:50px;height:auto;animation:fshWalk 40s linear infinite,fshBob .7s ease-in-out infinite alternate}
+@keyframes fshWalk{0%{left:-70px}100%{left:100%}}
+@keyframes fshBob{from{margin-bottom:0}to{margin-bottom:3px}}
+.fsh-spark{animation:fshTw 3.4s ease-in-out infinite}
+@keyframes fshTw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.8;transform:scale(1)}}
+.fsh-confetti{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.fsh-confetti span{position:absolute;top:-30px;font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-weight:700;font-size:20px;animation:fshFall 3.8s ease-in forwards}
+@keyframes fshFall{0%{transform:translateY(0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translateY(820px) rotate(300deg);opacity:0}}
+.fsh-spin{animation:fshSpin 1.6s ease-in-out infinite}
+@keyframes fshSpin{0%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(0)}100%{transform:scale(1) rotate(0)}}
+.fsh-dots span{display:inline-block;width:8px;height:8px;margin:0 4px;border-radius:50%;animation:fshDot 1.2s ease-in-out infinite}
+@keyframes fshDot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.fsh-float,.fsh-cloud,.fsh-walk,.fsh-spark,.fsh-confetti span,.fsh-spin,.fsh-dots span{animation:none}.fsh-float{opacity:.2}.fsh-confetti{display:none}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; display: flex; background: #FBF6EC; color: #0A0F1E; font-family: Inter, system-ui, sans-serif">
+  <aside style="width: 420px; flex-shrink: 0; box-sizing: border-box; padding: 28px; background: #0A0F1E; color: #FBF6EC; display: flex; flex-direction: column; gap: 12px; overflow: auto">
+    <a href="Main.dc.html" style="color: #B9C0D0; font-size: 14px; text-decoration: none">← Todos los casos</a>
+    <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #3CF0B4">Caso de uso C</p>
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; line-height: 1.05; font-weight: 800">Panel principal</h1>
+    <p style="margin: 0; font-size: 14px; color: #B9C0D0">Actor: Builder</p>
+    <p style="margin: 0; padding: 14px 16px; background: #1A2236; border-radius: 14px; font-size: 14px; line-height: 1.5">Como builder, quiero un panel que muestre primero lo que me toca ahora, para no buscar entre pantallas.</p>
+    <p style="margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B9C0D0">El panel según el estado de la persona</p>
+    <sc-for list="{{ steps }}" as="x" hint-placeholder-count="5">
+      <button type="button" onClick="{{ x.go }}" style="{{ x.st }}">{{ x.n }}. {{ x.t }}</button>
+    </sc-for>
+    <p style="margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B9C0D0">Si algo sale distinto</p>
+    <sc-for list="{{ alts }}" as="x" hint-placeholder-count="1">
+      <button type="button" onClick="{{ x.go }}" style="{{ x.st }}">{{ x.t }}</button>
+    </sc-for>
+    <p style="margin: auto 0 0; font-size: 12px; line-height: 1.5; color: #8F97AA">Requerimientos: R-C-01 a R-C-04. Falta hoy en la app: tarjetas «por agendar» y «módulo terminado», y el acceso a Terapia.</p>
+  </aside>
+  <main style="flex: 1; min-width: 0; box-sizing: border-box; padding: 28px; display: flex">
+    <div class="fsh-frame" style="flex: 1; background: #FBF6EC; border: 1px solid #EADFC9; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(10,15,30,0.08)"><div class="fsh-deco" aria-hidden="true"><span style="top: 0; left: 0; right: 0; height: 5px; display: flex"><i style="flex: 1; background: #3CF0B4"></i><i style="flex: 1; background: #22C8EE"></i><i style="flex: 1; background: #B8F23A"></i><i style="flex: 1; background: #FF6B3D"></i><i style="flex: 1; background: #FFC857"></i></span><img class="fsh-walk" src="/_blob/d8c195666bcd8785afb2636fc973ec35" alt=""><img class="fsh-cloud" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2050%22%3E%3Cpath%20d%3D%22M20%2044%20Q4%2044%206%2032%20Q8%2022%2022%2024%20Q26%208%2046%2010%20Q60%200%2074%2012%20Q92%208%2096%2024%20Q114%2024%20112%2036%20Q110%2044%2098%2044Z%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23EADFC9%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E" alt="" style="left: 0; bottom: 92px; width: 120px; opacity: .9"><img class="fsh-cloud" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2050%22%3E%3Cpath%20d%3D%22M20%2044%20Q4%2044%206%2032%20Q8%2022%2022%2024%20Q26%208%2046%2010%20Q60%200%2074%2012%20Q92%208%2096%2024%20Q114%2024%20112%2036%20Q110%2044%2098%2044Z%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23EADFC9%22%20stroke-width%3D%221.5%22%2F%3E%3C%2Fsvg%3E" alt="" style="left: 0; bottom: 120px; width: 80px; opacity: .8; animation-duration: 110s; animation-delay: -60s"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20120%22%20preserveAspectRatio%3D%22none%22%3E%3Cstyle%3E.p%7Bstroke-dasharray%3A6%2010%3Banimation%3Am%202.6s%20linear%20infinite%7D%40keyframes%20m%7Bto%7Bstroke-dashoffset%3A-32%7D%7D%40media%20%28prefers-reduced-motion%3Areduce%29%7B.p%7Banimation%3Anone%7D%7D%3C%2Fstyle%3E%3Cpath%20d%3D%22M0%20120%20L0%2074%20L110%2040%20L220%2070%20L350%2024%20L490%2066%20L610%2036%20L750%2070%20L870%2042%20L1000%2064%20L1000%20120Z%22%20fill%3D%22%23F4E9D4%22%2F%3E%3Cpath%20d%3D%22M0%20120%20L0%2096%20L150%2072%20L300%2094%20L470%2066%20L640%2096%20L800%2074%20L1000%2092%20L1000%20120Z%22%20fill%3D%22%23EFE2C8%22%2F%3E%3Cpath%20class%3D%22p%22%20d%3D%22M10%20114%20Q240%2088%20480%20102%20T990%2086%22%20stroke%3D%22%23C9B48A%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E" alt="" style="left: 0; bottom: 0; width: 100%; height: 110px"></div>
+      <nav aria-label="Menú de la app" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 28px; border-bottom: 1px solid #EADFC9">
+        <p style="margin: 0; display: flex; align-items: center; gap: 10px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%222.90%2015.90%2058.20%2032.20%22%3E%3Cpath%20d%3D%22M15%2018%20L5%2032%20L15%2046%22%20fill%3D%22none%22%20stroke%3D%22%230A7FA0%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M49%2018%20L59%2032%20L49%2046%22%20fill%3D%22none%22%20stroke%3D%22%23079669%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%224.0%22%2F%3E%3Cpath%20d%3D%22M25.6%2031.8%20Q27.5%2029.2%2029.4%2031.8%20M34.6%2031.8%20Q36.5%2029.2%2038.4%2031.8%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28.2%2036.5%20Q32%2041.1%2035.8%2036.5%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" style="width: 44px; height: auto; flex-shrink: 0">Full Stack Human</p>
+        <div style="display: flex; gap: 22px; align-items: center; font-size: 15px">
+          <span style="font-weight: 700; border-bottom: 3px solid #C2410C; padding-bottom: 2px">Panel</span>
+          <a href="D-Catalogo-y-psicologa.dc.html" style="text-decoration: none">Módulos</a>
+          <a href="E-Terapia.dc.html" style="text-decoration: none">Terapia</a>
+          <a href="J-Certificados.dc.html" style="text-decoration: none">Certificados</a>
+          <a href="K3-Ayuda.dc.html" style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 0; text-decoration: none"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%23128C4A%22%20d%3D%22M17.472%2014.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94%201.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198%200-.52.074-.792.372-.272.297-1.04%201.016-1.04%202.479%200%201.462%201.065%202.875%201.213%203.074.149.198%202.096%203.2%205.077%204.487.709.306%201.262.489%201.694.625.712.227%201.36.195%201.871.118.571-.085%201.758-.719%202.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421%207.403h-.004a9.87%209.87%200%2001-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86%209.86%200%2001-1.51-5.26c.001-5.45%204.436-9.884%209.888-9.884%202.64%200%205.122%201.03%206.988%202.898a9.825%209.825%200%20012.893%206.994c-.003%205.45-4.437%209.884-9.885%209.884m8.413-18.297A11.815%2011.815%200%200012.05%200C5.495%200%20.16%205.335.157%2011.892c0%202.096.547%204.142%201.588%205.945L.057%2024l6.305-1.654a11.882%2011.882%200%20005.683%201.448h.005c6.554%200%2011.89-5.335%2011.893-11.893a11.821%2011.821%200%2000-3.48-8.413z%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" style="width: 18px; height: 18px; flex-shrink: 0">Ayuda</a>
+          <a href="K5-Mis-avisos.dc.html" aria-label="Mis avisos" style="position: relative; width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; text-decoration: none"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236B3A1E%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%209a6%206%200%200%201%2012%200c0%206%202.500%207%202.500%207h-17S6%2015%206%209%22/%3E%3Cpath%20d%3D%22M10%2020a2.200%202.200%200%200%200%204%200%22/%3E%3C/svg%3E" alt="" aria-hidden="true" style="width: 23px; height: 23px"></a>
+          <a href="K-Perfil.dc.html" style="width: 36px; height: 36px; border-radius: 50%; background: #FFE3D6; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: #9C3A16; text-decoration: none" aria-label="Perfil">B</a>
+        </div>
+      </nav>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 24px 28px; overflow: auto">
+
+        <sc-if value="{{ is.e1 }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; background: #E3F8EA; border: 2px solid #9ADBB2; color: #0A3D20; border-radius: 20px">
+            <p style="margin: 0; font-size: 17px; font-weight: 600">Tu sesión empieza en 10 minutos</p>
+            <a href="H-Sesion-y-confirmacion.dc.html" onClick="{{ entra }}" style="padding: 12px 20px; border-radius: 999px; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; border: 1.5px solid #C2410C; background: #C2410C; color: #FFFFFF; display: inline-flex; align-items: center; gap: 10px; "><svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true" style="flex-shrink: 0"><rect x="1" y="2" width="13" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 8 L21 4 V14 L14 10Z" fill="currentColor"/></svg>Entrar a mi sesión</a>
+          </div>
+        </sc-if>
+
+        <p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 800">Hola, Builder</p>
+
+        <div style="display: flex; align-items: center; gap: 28px; padding: 22px 32px; background: #FFFFFF; border: 2px solid #E3B48F; border-radius: 24px">
+          <sc-if value="{{ is.c1 }}" hint-placeholder-val="{{ true }}">
+            <img src="/_blob/d8c195666bcd8785afb2636fc973ec35" alt="Carita empieza a caminar con su mochila" style="width: 220px; height: auto; margin: -14px 0">
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9C3A16">Lo próximo</p>
+              <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; line-height: 1.08; font-weight: 800">Empieza por saber dónde estás</h2>
+              <p style="margin: 0; font-size: 17px; line-height: 1.45; color: #3A3F4E">10 preguntas, cerca de 1 minuto. Te muestra qué capa conviene entrenar primero.</p>
+              <a href="B-Human-Stack-Check.dc.html" style="align-self: flex-start; padding: 14px 22px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-weight: 600; text-decoration: none">Haz tu Human Stack Check</a>
+            </div>
+          </sc-if>
+          <sc-if value="{{ is.c2 }}" hint-placeholder-val="{{ false }}">
+            <img src="/_blob/8be14d14cae5a1a690e5192e242e708c" alt="Carita señala una idea" style="width: 220px; height: auto; margin: -14px 0">
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9C3A16">Según tu check</p>
+              <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; line-height: 1.08; font-weight: 800">Te sugerimos entrenar tu capa Firewall</h2>
+              <p style="margin: 0; font-size: 17px; line-height: 1.45; color: #3A3F4E">Módulo disponible: <b>Manejo del enfado</b>. Reconocer tu enojo a tiempo y responder con calma.</p>
+              <a href="D-Catalogo-y-psicologa.dc.html" style="align-self: flex-start; padding: 14px 22px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-weight: 600; text-decoration: none">Explorar módulos sugeridos</a>
+            </div>
+          </sc-if>
+          <sc-if value="{{ show.next }}" hint-placeholder-val="{{ false }}">
+            <img src="/_blob/a023f1d2fd755bdfd9ef6c22cd56eaf3" alt="Carita muestra su calendario con la sesión marcada" style="width: 220px; height: auto; margin: -14px 0">
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9C3A16">Tu próxima sesión · Sesión 3 de 5</p>
+              <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; line-height: 1.08; font-weight: 800">Jueves 10 de diciembre, 19:00</h2>
+              <p style="margin: 0; font-size: 17px; line-height: 1.45; color: #3A3F4E">En tu hora local · Regulación de metas · 45 minutos por Google Meet, con tu profesional.</p>
+              <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+                <sc-if value="{{ is.e1 }}" hint-placeholder-val="{{ false }}"><a href="H-Sesion-y-confirmacion.dc.html" style="padding: 14px 22px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-weight: 600; text-decoration: none">Ver mi sesión</a></sc-if>
+                <sc-if value="{{ is.c3 }}" hint-placeholder-val="{{ false }}"><a href="H-Sesion-y-confirmacion.dc.html" style="padding: 14px 22px; border: none; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-weight: 600; text-decoration: none">Ver mi sesión</a><a href="K2-Mi-calendario.dc.html" style="padding: 13px 20px; border: 1.5px solid #6B3A1E; border-radius: 999px; background: #FFFFFF; color: #6B3A1E; font-weight: 600; text-decoration: none">Ver en mi calendario</a></sc-if>
+                <a href="F-Agenda.dc.html" onClick="{{ agRe }}" style="font-size: 15px">Reprogramar</a>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ is.c4 }}" hint-placeholder-val="{{ false }}">
+            <img src="/_blob/46318ab9fd3dca4688098d31195d8146" alt="Carita feliz con los brazos arriba" style="width: 220px; height: auto; margin: -14px 0">
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9C3A16">¡Vas muy bien!</p>
+              <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; line-height: 1.08; font-weight: 800">Agenda tu sesión 4 de 5</h2>
+              <p style="margin: 0; font-size: 17px; line-height: 1.45; color: #3A3F4E">Elige un horario de tu profesional, en tu hora local.</p>
+              <a href="F-Agenda.dc.html" onClick="{{ ag4 }}" style="align-self: flex-start; padding: 14px 22px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-weight: 600; text-decoration: none">Agendar mi próxima sesión</a>
+            </div>
+          </sc-if>
+          <sc-if value="{{ is.c5 }}" hint-placeholder-val="{{ false }}">
+            <img src="/_blob/cae215cd6c6f4a3d243beca5475fb11f" alt="Carita con capa y la bandera de la cima" style="width: 220px; height: auto; margin: -14px 0">
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9C3A16">Llegaste a la cima</p>
+              <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; line-height: 1.08; font-weight: 800">Terminaste Regulación de metas</h2>
+              <p style="margin: 0; font-size: 17px; line-height: 1.45; color: #3A3F4E">Tu certificado verificable está listo para crear.</p>
+              <a href="J-Certificados.dc.html" style="align-self: flex-start; padding: 14px 22px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-weight: 600; text-decoration: none">Crear mi certificado</a>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+          <div style="grid-column: span 2; display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; background: #FFFAF0; border: 1px solid #EADFC9; border-radius: 20px">
+            <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4A4F5E">Tu camino a la cima</p>
+            <sc-if value="{{ show.prog }}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0; font-size: 22px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800">Regulación de metas <span style="font-weight: 500; color: #4A4F5E">· Runtime</span></p>
+              <p style="margin: 0; font-size: 16px; line-height: 1.45; color: #4A4F5E">{{ progText }} · <a href="C2-Mi-modulo.dc.html">Ver mi módulo</a></p>
+              <div style="position: relative; height: 214px; margin: 0 -24px -22px; border-radius: 0 0 19px 19px; overflow: hidden" role="img" aria-label="{{ progText }}. Camino a la cima en 5 sesiones.">
+                <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201000%20200%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%20200%20L0%20176%20L180%20132%20L290%20150%20L480%20138%20L640%2092%20L720%20100%20L880%2060%20L1000%20120%20L1000%20200Z%22%20fill%3D%22%23F4E9D4%22/%3E%3Cpath%20d%3D%22M0%20200%20L0%20190%20L240%20168%20L470%20176%20L760%20138%20L1000%20168%20L1000%20200Z%22%20fill%3D%22%23EFE2C8%22/%3E%3Cpath%20d%3D%22M80%20139%20C150%20112%20210%20106%20280%20112%20S410%20130%20480%20118%20S610%2078%20680%2074%20S810%2060%20880%2042%22%20stroke%3D%22%23B88A5A%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%222%2013%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3C/svg%3E" alt="" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 200px">
+                <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2060%2060%22%3E%3Cpath%20d%3D%22M10%204V56%22%20stroke%3D%22%237A5A3A%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M13%206L54%2018L13%2032Z%22%20fill%3D%22%23079669%22%20stroke%3D%22%2305603F%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" alt="" style="position: absolute; left: 92.5%; top: 14px; width: 32px">
+                <sc-for list="{{ dots }}" as="d" hint-placeholder-count="5"><span style="{{ d.st }}">{{ d.n }}</span></sc-for>
+                <img src="{{ cara.src }}" alt="" style="{{ cara.st }}">
+              </div>
+            </sc-if>
+            <sc-if value="{{ show.noprog }}" hint-placeholder-val="{{ true }}">
+              <p style="margin: 0; font-size: 16px; line-height: 1.45; color: #4A4F5E">Aquí verás tu avance cuando elijas tu primer módulo.</p><div style="position: relative; height: 214px; margin: 0 -24px -22px; border-radius: 0 0 19px 19px; overflow: hidden" role="img" aria-label="Camino a la cima en 5 sesiones.">
+                <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201000%20200%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%20200%20L0%20176%20L180%20132%20L290%20150%20L480%20138%20L640%2092%20L720%20100%20L880%2060%20L1000%20120%20L1000%20200Z%22%20fill%3D%22%23F4E9D4%22/%3E%3Cpath%20d%3D%22M0%20200%20L0%20190%20L240%20168%20L470%20176%20L760%20138%20L1000%20168%20L1000%20200Z%22%20fill%3D%22%23EFE2C8%22/%3E%3Cpath%20d%3D%22M80%20139%20C150%20112%20210%20106%20280%20112%20S410%20130%20480%20118%20S610%2078%20680%2074%20S810%2060%20880%2042%22%20stroke%3D%22%23B88A5A%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%222%2013%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22/%3E%3C/svg%3E" alt="" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 200px">
+                <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2060%2060%22%3E%3Cpath%20d%3D%22M10%204V56%22%20stroke%3D%22%237A5A3A%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M13%206L54%2018L13%2032Z%22%20fill%3D%22%23079669%22%20stroke%3D%22%2305603F%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" alt="" style="position: absolute; left: 92.5%; top: 14px; width: 32px">
+                <sc-for list="{{ dots }}" as="d" hint-placeholder-count="5"><span style="{{ d.st }}">{{ d.n }}</span></sc-for>
+                <img src="{{ cara.src }}" alt="" style="{{ cara.st }}">
+              </div>
+            </sc-if>
+          </div>
+          <div style="display: grid; grid-template-rows: 1fr 1fr; gap: 16px">
+            <a href="J-Certificados.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 12px 18px 12px 10px; background: #FFFAF0; border: 1px solid #EADFC9; border-radius: 20px; text-decoration: none"><img src="/_blob/04903fa15f93c2566812d4bbca22e2d3" alt="" style="width: 100px; height: auto; flex-shrink: 0"><span style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 18px; line-height: 1.2">Certificados</b><span style="font-size: 15px; line-height: 1.35; color: #4A4F5E">Tus logros verificables</span></span></a>
+            <a href="E-Terapia.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 12px 18px 12px 10px; background: #FFFAF0; border: 1px solid #EADFC9; border-radius: 20px; text-decoration: none"><img src="/_blob/6f91a0e1d02973c69274761cb84dd7c2" alt="" style="width: 100px; height: auto; flex-shrink: 0"><span style="display: flex; flex-direction: column; gap: 4px"><b style="font-size: 18px; line-height: 1.2">Terapia Psicológica</b><span style="font-size: 15px; line-height: 1.35; color: #4A4F5E">Espacio individual y confidencial</span></span></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { s: 'c1' }; }
+  renderVals() {
+    const s = this.state.s;
+    const go = (k) => () => this.setState({ s: k });
+    const base = 'display: block; width: 100%; text-align: left; padding: 11px 14px; border-radius: 12px; font-size: 14px; line-height: 1.35; ';
+    const ON = base + 'background: #3CF0B4; color: #0A0F1E; border: 1px solid #3CF0B4; font-weight: 700';
+    const OFF = base + 'background: transparent; color: #E4E7EE; border: 1px solid #2E3850; font-weight: 500';
+    const STEPS = [['c1', 'Sin check: «Haz tu Human Stack Check»'], ['c2', 'Con check, sin módulo: módulos sugeridos'], ['c3', 'Con sesión agendada: «Sesión 3 de 5»'], ['c4', 'Sesión por agendar: agenda la siguiente'], ['c5', 'Módulo terminado: crea tu certificado']];
+    const ALTS = [['e1', 'Sesión en 10 minutos: aviso destacado con el botón para entrar']];
+    const mk = (a) => a.map(([k, t], i) => ({ n: i + 1, t, go: go(k), st: k === s ? ON : OFF }));
+    const is = {};
+    [...STEPS, ...ALTS].forEach(([k]) => { is[k] = k === s; });
+    const done = { c3: 2, c4: 3, c5: 5, e1: 2 }[s];
+    const POS = [[8, 139], [28, 112], [48, 118], [68, 74], [88, 42]];
+    const dots = POS.map(([x, y], i) => { const ok = i < (done || 0), now = i === done; return { n: ok ? '✓' : i + 1, st: 'position: absolute; left: ' + x + '%; top: ' + (y + 14) + 'px; transform: translate(-50%, -50%); box-sizing: border-box; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; ' + (ok ? 'background: #3CF0B4; color: #0A0F1E; border: 3px solid #FFFFFF' : now ? 'background: #FFFFFF; color: #C2410C; border: 3px solid #C2410C' : 'background: #FFFAF0; color: #4A4F5E; border: 2px solid #D9C7A3') }; });
+    const at = Math.min(done || 0, 4), top5 = done === 5;
+    const cara = { src: top5 ? '/_blob/cae215cd6c6f4a3d243beca5475fb11f' : '/_blob/d8c195666bcd8785afb2636fc973ec35', st: 'position: absolute; width: 80px; height: auto; left: ' + (POS[at][0] - (top5 ? 10 : at ? 6 : 0)) + '%; top: ' + (POS[at][1] - (top5 ? 26 : 86) + (top5 ? 0 : 14)) + 'px; transform: translateX(-50%)' };
+    const ag = (v) => () => { try { window.sessionStorage.setItem('fsh-agenda', v); } catch (e) {} };
+    return {
+      entra: () => { try { window.sessionStorage.setItem('fsh-sesion', 'h3'); } catch (e) {} }, agRe: ag(s === 'e1' ? '3|Regulación de metas|tarde' : '3|Regulación de metas|mover'), ag4: ag('4|Regulación de metas'),
+      steps: mk(STEPS), alts: mk(ALTS), is,
+      show: { next: s === 'c3' || s === 'e1', prog: !!done, noprog: !done },
+      dots, cara, progText: done === 5 ? '5 de 5 sesiones confirmadas' : (done || 0) + ' de 5 sesiones confirmadas',
+    };
+  }
+}
+</script>
+</body>
+</html>

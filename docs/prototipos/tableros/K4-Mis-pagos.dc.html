@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mis pagos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0A0F1E}a:hover{color:#C2410C}a:focus-visible,button:focus-visible{outline:3px solid #0A7FA0;outline-offset:3px}
+button{font-family:inherit;cursor:pointer}
+.fsh-frame{position:relative;isolation:isolate}
+.fsh-deco{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.fsh-deco img,.fsh-deco span{position:absolute}
+.fsh-float{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-weight:700;font-size:22px;opacity:0;animation:fshUp 17s linear infinite}
+@keyframes fshUp{0%{transform:translateY(0);opacity:0}15%{opacity:.3}80%{opacity:.2}100%{transform:translateY(-560px);opacity:0}}
+.fsh-cloud{animation:fshDrift 75s linear infinite}
+@keyframes fshDrift{from{transform:translateX(-240px)}to{transform:translateX(1200px)}}
+.fsh-walk{bottom:16px;width:50px;height:auto;animation:fshWalk 40s linear infinite,fshBob .7s ease-in-out infinite alternate}
+@keyframes fshWalk{0%{left:-70px}100%{left:100%}}
+@keyframes fshBob{from{margin-bottom:0}to{margin-bottom:3px}}
+.fsh-spark{animation:fshTw 3.4s ease-in-out infinite}
+@keyframes fshTw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.8;transform:scale(1)}}
+.fsh-confetti{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.fsh-confetti span{position:absolute;top:-30px;font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-weight:700;font-size:20px;animation:fshFall 3.8s ease-in forwards}
+@keyframes fshFall{0%{transform:translateY(0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translateY(820px) rotate(300deg);opacity:0}}
+.fsh-spin{animation:fshSpin 1.6s ease-in-out infinite}
+@keyframes fshSpin{0%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(0)}100%{transform:scale(1) rotate(0)}}
+.fsh-dots span{display:inline-block;width:8px;height:8px;margin:0 4px;border-radius:50%;animation:fshDot 1.2s ease-in-out infinite}
+@keyframes fshDot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.fsh-float,.fsh-cloud,.fsh-walk,.fsh-spark,.fsh-confetti span,.fsh-spin,.fsh-dots span{animation:none}.fsh-float{opacity:.2}.fsh-confetti{display:none}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; display: flex; background: #FBF6EC; color: #0A0F1E; font-family: Inter, system-ui, sans-serif">
+  <aside style="width: 420px; flex-shrink: 0; box-sizing: border-box; padding: 28px; background: #0A0F1E; color: #FBF6EC; display: flex; flex-direction: column; gap: 12px; overflow: auto">
+    <a href="Main.dc.html" style="color: #B9C0D0; font-size: 14px; text-decoration: none">← Todos los casos</a>
+    <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #3CF0B4">Caso de uso K · G</p>
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; line-height: 1.05; font-weight: 800">Mis pagos</h1>
+    <p style="margin: 0; font-size: 14px; color: #B9C0D0">Actor: Builder</p>
+    <p style="margin: 0; padding: 14px 16px; background: #1A2236; border-radius: 14px; font-size: 14px; line-height: 1.5">Como builder, quiero ver qué pagué y en qué estado está, para saber que mi dinero está protegido.</p>
+    <p style="margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B9C0D0">Paso a paso</p>
+    <sc-for list="{{ steps }}" as="x" hint-placeholder-count="3">
+      <button type="button" onClick="{{ x.go }}" style="{{ x.st }}">{{ x.n }}. {{ x.t }}</button>
+    </sc-for>
+    <p style="margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B9C0D0">Si algo sale distinto</p>
+    <sc-for list="{{ alts }}" as="x" hint-placeholder-count="1">
+      <button type="button" onClick="{{ x.go }}" style="{{ x.st }}">{{ x.t }}</button>
+    </sc-for>
+    <p style="margin: auto 0 0; font-size: 12px; line-height: 1.5; color: #8F97AA">Se abre desde el perfil. Los montos siguen en evaluación y se ven en la moneda con que se pagó (Bs o ARS). Los estados son los mismos del pago protegido (caso G).</p>
+  </aside>
+  <main style="flex: 1; min-width: 0; box-sizing: border-box; padding: 28px; display: flex">
+    <div class="fsh-frame" style="flex: 1; background: #FBF6EC; border: 1px solid #EADFC9; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(10,15,30,0.08)"><div class="fsh-deco" aria-hidden="true"><span style="top: 0; left: 0; right: 0; height: 5px; display: flex"><i style="flex: 1; background: #3CF0B4"></i><i style="flex: 1; background: #22C8EE"></i><i style="flex: 1; background: #B8F23A"></i><i style="flex: 1; background: #FF6B3D"></i><i style="flex: 1; background: #FFC857"></i></span><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%223.85%2016.85%2056.30%2030.30%22%3E%3Cpath%20d%3D%22M15%2018%20L5%2032%20L15%2046%22%20fill%3D%22none%22%20stroke%3D%22%230A0F1E%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M49%2018%20L59%2032%20L49%2046%22%20fill%3D%22none%22%20stroke%3D%22%230A0F1E%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%230A0F1E%22%20stroke-width%3D%222.3%22%2F%3E%3Cpath%20d%3D%22M25.6%2031.8%20Q27.5%2029.2%2029.4%2031.8%20M34.6%2031.8%20Q36.5%2029.2%2038.4%2031.8%22%20fill%3D%22none%22%20stroke%3D%22%230A0F1E%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28.2%2036.5%20Q32%2041.1%2035.8%2036.5%22%20fill%3D%22none%22%20stroke%3D%22%230A0F1E%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="" style="right: -60px; top: 34%; width: 400px; opacity: .045"><span class="fsh-float" style="left: 7%; bottom: 70px; animation-delay: 0s; color: #0A7FA0">&lt;/&gt;</span><span class="fsh-float" style="left: 31%; bottom: 70px; animation-delay: -6s; color: #079669">{ }</span><span class="fsh-float" style="left: 63%; bottom: 70px; animation-delay: -11s; color: #D24A17">&lt; &gt;</span><span class="fsh-float" style="left: 88%; bottom: 70px; animation-delay: -3s; color: #B07A00">( )</span><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20120%22%20preserveAspectRatio%3D%22none%22%3E%3Cstyle%3E.p%7Bstroke-dasharray%3A6%2010%3Banimation%3Am%202.6s%20linear%20infinite%7D%40keyframes%20m%7Bto%7Bstroke-dashoffset%3A-32%7D%7D%40media%20%28prefers-reduced-motion%3Areduce%29%7B.p%7Banimation%3Anone%7D%7D%3C%2Fstyle%3E%3Cpath%20d%3D%22M0%20120%20L0%2074%20L110%2040%20L220%2070%20L350%2024%20L490%2066%20L610%2036%20L750%2070%20L870%2042%20L1000%2064%20L1000%20120Z%22%20fill%3D%22%23F4E9D4%22%2F%3E%3Cpath%20d%3D%22M0%20120%20L0%2096%20L150%2072%20L300%2094%20L470%2066%20L640%2096%20L800%2074%20L1000%2092%20L1000%20120Z%22%20fill%3D%22%23EFE2C8%22%2F%3E%3Cpath%20class%3D%22p%22%20d%3D%22M10%20114%20Q240%2088%20480%20102%20T990%2086%22%20stroke%3D%22%23C9B48A%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E" alt="" style="left: 0; bottom: 0; width: 100%; height: 110px"></div>
+      <nav aria-label="Menú de la app" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 28px; border-bottom: 1px solid #EADFC9">
+        <p style="margin: 0; display: flex; align-items: center; gap: 10px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%222.90%2015.90%2058.20%2032.20%22%3E%3Cpath%20d%3D%22M15%2018%20L5%2032%20L15%2046%22%20fill%3D%22none%22%20stroke%3D%22%230A7FA0%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M49%2018%20L59%2032%20L49%2046%22%20fill%3D%22none%22%20stroke%3D%22%23079669%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%224.0%22%2F%3E%3Cpath%20d%3D%22M25.6%2031.8%20Q27.5%2029.2%2029.4%2031.8%20M34.6%2031.8%20Q36.5%2029.2%2038.4%2031.8%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28.2%2036.5%20Q32%2041.1%2035.8%2036.5%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" style="width: 44px; height: auto; flex-shrink: 0">Full Stack Human</p>
+        <div style="display: flex; gap: 22px; align-items: center; font-size: 15px">
+          <a href="C-Panel-principal.dc.html" style="text-decoration: none">Panel</a>
+          <a href="D-Catalogo-y-psicologa.dc.html" style="text-decoration: none">Módulos</a>
+          <a href="E-Terapia.dc.html" style="text-decoration: none">Terapia</a>
+          <a href="J-Certificados.dc.html" style="text-decoration: none">Certificados</a>
+          <a href="K3-Ayuda.dc.html" style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 0; text-decoration: none"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%23128C4A%22%20d%3D%22M17.472%2014.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94%201.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198%200-.52.074-.792.372-.272.297-1.04%201.016-1.04%202.479%200%201.462%201.065%202.875%201.213%203.074.149.198%202.096%203.2%205.077%204.487.709.306%201.262.489%201.694.625.712.227%201.36.195%201.871.118.571-.085%201.758-.719%202.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421%207.403h-.004a9.87%209.87%200%2001-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86%209.86%200%2001-1.51-5.26c.001-5.45%204.436-9.884%209.888-9.884%202.64%200%205.122%201.03%206.988%202.898a9.825%209.825%200%20012.893%206.994c-.003%205.45-4.437%209.884-9.885%209.884m8.413-18.297A11.815%2011.815%200%200012.05%200C5.495%200%20.16%205.335.157%2011.892c0%202.096.547%204.142%201.588%205.945L.057%2024l6.305-1.654a11.882%2011.882%200%20005.683%201.448h.005c6.554%200%2011.89-5.335%2011.893-11.893a11.821%2011.821%200%2000-3.48-8.413z%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" style="width: 18px; height: 18px; flex-shrink: 0">Ayuda</a>
+          <a href="K5-Mis-avisos.dc.html" aria-label="Mis avisos" style="position: relative; width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; text-decoration: none"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236B3A1E%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%209a6%206%200%200%201%2012%200c0%206%202.500%207%202.500%207h-17S6%2015%206%209%22/%3E%3Cpath%20d%3D%22M10%2020a2.200%202.200%200%200%200%204%200%22/%3E%3C/svg%3E" alt="" aria-hidden="true" style="width: 23px; height: 23px"></a>
+          <a href="K-Perfil.dc.html" aria-label="Perfil" style="width: 36px; height: 36px; border-radius: 50%; background: #FFE3D6; box-shadow: 0 0 0 2px #C2410C; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: #9C3A16; text-decoration: none">B</a>
+        </div>
+      </nav>
+      <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 22px 28px; overflow: auto">
+<sc-if value="{{ list }}" hint-placeholder-val="{{ true }}"><a href="K-Perfil.dc.html" style="align-self: flex-start; padding: 0; border: none; background: transparent; font-size: 14px; font-weight: 600; color: #0B4F66; text-decoration: none">← Mi perfil</a>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><div style="display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; line-height: 1.1">Mis pagos</h2><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A3F4E">Cada pago queda protegido hasta que confirmas tu sesión.</p></div><img src="/_blob/90a2c4af35a803d8466da50255f867c5" alt="Carita cuida tu pago con un candado" style="width: 130px; height: auto; flex-shrink: 0; margin: -14px 20px -10px 0"></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px"><sc-for list="{{ tot }}" as="t" hint-placeholder-count="3"><div style="padding: 14px 18px; background: #FFFAF0; border: 1px solid #EADFC9; border-radius: 18px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A4F5E">{{ t.t }}</p><p style="margin: 4px 0 2px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 22px">{{ t.n }}</p><p style="margin: 0; font-size: 14px; line-height: 1.4; color: #4A4F5E">{{ t.d }}</p></div></sc-for></div><div role="group" aria-label="Filtrar pagos" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{ filters }}" as="f" hint-placeholder-count="3"><button type="button" onClick="{{ f.go }}" aria-pressed="{{ f.on }}" style="{{ f.st }}">{{ f.t }}</button></sc-for></div><div style="background: #FFFAF0; border: 1px solid #EADFC9; border-radius: 18px; overflow: hidden; flex-shrink: 0"><div style="display: flex; justify-content: space-between; padding: 12px 20px; font-size: 14px; color: #4A4F5E"><b>{{ count }}</b><span>Precio en evaluación</span></div><sc-for list="{{ rows }}" as="r" hint-placeholder-count="5"><div style="display: flex; align-items: center; gap: 16px; padding: 12px 20px; border-top: 1px solid #EADFC9"><div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 16px; font-weight: 700">{{ r.t }}</p><p style="margin: 2px 0 0; font-size: 14px; color: #4A4F5E">{{ r.d }}</p></div><span style="{{ r.cs }}">{{ r.c }}</span><p style="margin: 0; width: 116px; text-align: right; font-size: 16px; font-weight: 700">[PRECIO] Bs</p><button type="button" onClick="{{ r.go }}" aria-label="{{ r.aria }}" style="padding: 10px 16px; font-size: 14px; border: 1.5px solid #6B3A1E; border-radius: 999px; background: #FFFFFF; color: #6B3A1E; font-weight: 600">Ver</button></div></sc-for></div></sc-if><sc-if value="{{ is.e3 }}" hint-placeholder-val="{{ false }}"><a href="K-Perfil.dc.html" style="align-self: flex-start; padding: 0; border: none; background: transparent; font-size: 14px; font-weight: 600; color: #0B4F66; text-decoration: none">← Mi perfil</a>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 24px"><div style="display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; line-height: 1.1">Mis pagos</h2><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A3F4E">Cada pago queda protegido hasta que confirmas tu sesión.</p></div><img src="/_blob/90a2c4af35a803d8466da50255f867c5" alt="Carita cuida tu pago con un candado" style="width: 130px; height: auto; flex-shrink: 0; margin: -14px 20px -10px 0"></div>
+<div style="display: flex; align-items: center; gap: 34px; padding: 34px; background: #FFFFFF; border: 2px solid #E3B48F; border-radius: 22px"><img src="/_blob/d8c195666bcd8785afb2636fc973ec35" alt="Carita empieza a caminar con su mochila" style="width: 220px; height: auto; flex-shrink: 0; "><div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1">Todavía no tienes pagos</h2><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A3F4E; font-size: 17px">Puedes pagar por sesión o el módulo completo. Aquí verás cuánto pagaste y cuándo se liberó.</p><a href="D-Catalogo-y-psicologa.dc.html" style="padding: 13px 22px; font-size: 16px; border: none; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-weight: 600; text-decoration: none">Ver módulos</a></div></div></sc-if><sc-if value="{{ detail }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ nav.p1 }}" style="align-self: flex-start; padding: 0; border: none; background: transparent; font-size: 14px; font-weight: 600; color: #0B4F66; text-decoration: none">← Mis pagos</button><sc-if value="{{ is.p3 }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; padding: 12px 16px; background: #D7F5E9; color: #05603F; border-radius: 12px; font-size: 15px; line-height: 1.5"><b>Comprobante descargado.</b> También te lo enviamos a builder@ejemplo.com.</p></sc-if>
+<div style="display: flex; gap: 20px; align-items: flex-start"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 18px; padding: 26px; background: #FFFFFF; border: 2px solid #E3B48F; border-radius: 22px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="{{ cur.cs }}">{{ cur.c }}</span><span style="font-size: 14px; color: #4A4F5E">Pago [N.º DE PAGO]</span></div>
+<div><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1">{{ cur.h }}</h2><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A3F4E; margin-top: 8px">{{ cur.p }}</p></div>
+<ol aria-label="Recorrido de tu pago" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px"><sc-for list="{{ track }}" as="k" hint-placeholder-count="3"><li style="{{ k.st }}"><b style="font-size: 15px">{{ k.t }}</b><span style="font-size: 14px; line-height: 1.4">{{ k.d }}</span></li></sc-for></ol>
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap"><sc-if value="{{ cur.a1 }}" hint-placeholder-val="{{ true }}"><a href="{{ cur.h1 }}" onClick="{{ cur.f1 }}" style="padding: 13px 22px; font-size: 16px; border: none; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-weight: 600; text-decoration: none">{{ cur.a1 }}</a></sc-if><sc-if value="{{ cur.rec }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ nav.p3 }}" style="padding: 12px 20px; font-size: 15px; border: 1.5px solid #6B3A1E; border-radius: 999px; background: #FFFFFF; color: #6B3A1E; font-weight: 600; text-decoration: none">Descargar comprobante</button></sc-if></div></div>
+<div style="width: 300px; flex-shrink: 0; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; flex-direction: column; gap: 9px; padding: 20px; background: #FFFAF0; border: 1px solid #EADFC9; border-radius: 18px"><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A4F5E">Resumen</p><p style="margin: 0; font-size: 16px; font-weight: 700">{{ cur.t }}</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3A3F4E">{{ cur.when }}<br>{{ cur.psy }}</p><div style="height: 1px; background: #EADFC9"></div><div style="display: flex; justify-content: space-between; font-size: 17px; font-weight: 700"><span>Total</span><span>{{ totT }}</span></div><p style="margin: 0; font-size: 14px; color: #4A4F5E">Pagaste con {{ cur.med }}</p></div>
+<img src="{{ pic }}" alt="" style="width: 210px; height: auto; display: block; margin: 12px auto 0"></div></div></sc-if>
+      </div>
+
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { s: 'p1', f: 'all', id: 2 };
+    try { const v = window.sessionStorage.getItem('fsh-pagos'); if (v) { this.state.s = v; window.sessionStorage.removeItem('fsh-pagos'); } } catch (e) {}
+  }
+  renderVals() {
+    const { s, f, id } = this.state;
+    const go = (k) => () => this.setState({ s: k, f: 'all', id: k === 'p2' ? 2 : id });
+    const STEPS = [['p1', 'Ve todos sus pagos y en qué estado está cada uno'], ['p2', 'Abre un pago y ve su recorrido'], ['p3', 'Descarga el comprobante']];
+    const ALTS = [['e1', 'Su pago está congelado por un reporte'], ['e2', 'Le devolvieron el dinero'], ['e3', 'Todavía no tiene pagos'], ['e4', 'Pagó el módulo completo: se libera por sesión']];
+    const base = 'display: block; width: 100%; text-align: left; padding: 10px 14px; border-radius: 12px; font-size: 14px; line-height: 1.35; ';
+    const ON = base + 'background: #3CF0B4; color: #0A0F1E; border: 1px solid #3CF0B4; font-weight: 700';
+    const OFF = base + 'background: transparent; color: #E4E7EE; border: 1px solid #2E3850; font-weight: 500';
+    const chip = 'display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; ';
+    const mk = (a) => a.map(([k, t], i) => ({ n: i + 1, t, go: go(k), st: k === s ? ON : OFF }));
+    const put = (k, v) => () => { try { window.sessionStorage.setItem(k, v); } catch (e) {} };
+    const is = {}, nav = {};
+    [...STEPS, ...ALTS].forEach(([k]) => { is[k] = k === s; nav[k] = go(k); });
+    const pill = (on) => 'padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; ' + (on ? 'background: #FFE3D6; color: #7A2E0E; border: 1px solid #C2410C; box-shadow: inset 0 0 0 1px #C2410C' : 'background: #FFFFFF; color: #0A0F1E; border: 1px solid #D9C7A3');
+    const C = {
+      ret: { c: '● Protegido', cs: chip + 'background: #DDF3FA; color: #0B4F66' },
+      lib: { c: '✓ Liberado', cs: chip + 'background: #D7F5E9; color: #05603F' },
+      con: { c: '■ Congelado', cs: chip + 'background: #FFF0C7; color: #5C4300' },
+      dev: { c: '↩ Devuelto', cs: chip + 'background: #F1E8D8; color: #3A3F4E' },
+    };
+    const RM = 'Regulación de metas', EM = 'Manejo del enfado';
+    const X = [
+      { t: 'Sesión de acompañamiento emocional', when: 'Miércoles 16 de diciembre, 18:00', psy: 'Con Profesional 4', med: 'tarjeta', k: 'ret', a1: 'Ver mi sesión', h1: 'E-Terapia.dc.html', f1: put('fsh-terapia', 't6') },
+      { t: 'Sesión 1 de 5 · ' + EM, when: 'Jueves 3 de diciembre, 18:00', psy: 'Con Profesional 2', med: 'tarjeta', k: 'ret', marc: true, a1: 'Revisar y confirmar', h1: 'K-Perfil.dc.html', f1: put('fsh-perfil', 'k2') },
+      { t: 'Sesión 3 de 5 · ' + RM, when: 'Jueves 10 de diciembre, 19:00', psy: 'Con Profesional 1', med: 'tarjeta', k: 'ret', a1: 'Ver mi sesión', h1: 'H-Sesion-y-confirmacion.dc.html' },
+      { t: 'Sesión 2 de 5 · ' + RM, when: 'Martes 1 de diciembre, 19:00', psy: 'Con Profesional 1', med: 'tarjeta', k: 'lib' },
+      { t: 'Sesión 1 de 5 · ' + RM, when: 'Martes 24 de noviembre, 19:00', psy: 'Con Profesional 1', med: 'transferencia', k: 'lib' },
+    ].map((x, i) => ({ ...x, i }));
+    let cur = { f1: () => {}, h1: '', a1: '', ...X[id] };
+    if (s === 'e1') cur = { ...X[2], k: 'con', a1: 'Ver mi caso', h1: 'I-Problemas.dc.html', f1: put('fsh-problema', 'i2') };
+    if (s === 'e2') cur = { ...X[2], k: 'dev', a1: 'Agendar de nuevo', h1: 'F-Agenda.dc.html', f1: put('fsh-agenda', '3|' + RM) };
+    if (s === 'e4') cur = { ...cur, t: 'Módulo completo · ' + RM, when: '5 sesiones · pagado el 24 de noviembre', psy: 'Con Profesional 1', med: 'tarjeta', k: 'ret', full: true, a1: 'Ver mi módulo', h1: 'C2-Mi-modulo.dc.html', f1: () => {} };
+    const T = {
+      ret: cur.full ? ['Se libera una parte por cada sesión', 'Completaste 2 de 5. Las otras 3 partes siguen protegidas hasta que completes cada sesión.'] : cur.marc ? ['Falta que confirmes tu sesión', 'Tu profesional la inició. Si ya terminó y la confirmas, el pago se libera.'] : ['Tu pago está protegido', 'Tu profesional lo recibe cuando confirmas la sesión, o si no respondes en 48 horas.'],
+      lib: ['Tu pago se liberó', 'Los dos confirmaron la sesión y tu profesional recibió el pago.'],
+      con: ['Tu pago está congelado', 'Nadie lo recibe hasta que el equipo revise tu caso. Te avisamos cuando haya una respuesta.'],
+      dev: ['Te devolvimos el 100 %', 'El equipo revisó tu caso y decidió devolverte el pago. Dónde recibes el dinero: [SALDO O MEDIO DE PAGO, POR DEFINIR].'],
+    }[cur.k];
+    const lv = { ret: 1, con: 1, lib: 2, dev: 2 }[cur.k];
+    const track = [['Pagaste', 'Con ' + cur.med], cur.k === 'con' ? ['Congelado', 'En revisión'] : ['Protegido', 'Nadie lo recibe todavía'], cur.k === 'dev' ? ['Devuelto', 'A ti, el 100 %'] : ['Liberado', cur.k === 'lib' ? 'A tu profesional' : 'Al confirmar la sesión']].map(([t, d], i) => ({ t: (i < lv || lv === 2 ? '✓ ' : i === lv ? '● ' : '○ ') + t, d, st: 'display: flex; flex-direction: column; gap: 4px; padding: 13px 15px; border-radius: 14px; ' + (i < lv || lv === 2 ? 'background: #D7F5E9; color: #05603F; border: 1px solid #079669' : i === lv ? (cur.k === 'con' ? 'background: #FFF0C7; color: #5C4300; border: 2px solid #B07A00' : 'background: #DDF3FA; color: #0B4F66; border: 2px solid #0A7FA0') : 'background: #FFFAF0; color: #4A4F5E; border: 1px dashed #B9A67E') }));
+    if (lv === 2) track[1].d = 'Hasta cerrar la sesión';
+    if (cur.full) { track[1] = { ...track[0], t: '✓ 2 partes liberadas', d: 'Sesiones 1 y 2' }; track[2] = { ...track[2], t: '● 3 partes protegidas', d: 'Sesiones 3, 4 y 5', st: track[2].st.replace('1px dashed #B9A67E', '2px solid #0A7FA0').replace('#FFFAF0', '#DDF3FA') }; }
+    const rows = X.filter((x) => f === 'all' || x.k === f).map((x) => ({ t: x.t, d: x.when + ' · ' + x.psy, ...C[x.k], aria: 'Ver el pago de ' + x.t, go: () => this.setState({ s: 'p2', id: x.i }) }));
+    return {
+      steps: mk(STEPS), alts: mk(ALTS), is, nav, rows, track,
+      list: s === 'p1', totT: cur.full ? '[PRECIO × 5] Bs' : '[PRECIO] Bs', detail: ['p2', 'p3', 'e1', 'e2', 'e4'].includes(s),
+      count: rows.length + (rows.length === 1 ? ' pago' : ' pagos'),
+      tot: [{ t: 'Protegidos', n: '3 sesiones', d: 'Esperan tu confirmación.' }, { t: 'Liberados', n: '2 sesiones', d: 'Ya los recibió tu profesional.' }, { t: 'Tu saldo', n: '[SALDO] Bs', d: 'Puedes usarlo al pagar una sesión.' }],
+      filters: [['all', 'Todos (5)'], ['ret', 'Protegidos (3)'], ['lib', 'Liberados (2)']].map(([k, t]) => ({ t, on: f === k ? 'true' : 'false', go: () => this.setState({ f: k }), st: pill(f === k) })),
+      cur: { ...cur, ...C[cur.k], h: T[0], p: T[1], rec: s === 'p2' || s === 'p3' },
+      pic: { ret: '/_blob/90a2c4af35a803d8466da50255f867c5', lib: '/_blob/46318ab9fd3dca4688098d31195d8146', con: '/_blob/81e67dc1ec7ad54c67e25432008fc339', dev: '/_blob/46318ab9fd3dca4688098d31195d8146' }[cur.k],
+    };
+  }
+}
+</script>
+</body>
+</html>

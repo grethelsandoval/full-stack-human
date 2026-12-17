@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>L · Notificaciones y recordatorios</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0A0F1E}a:hover{color:#C2410C}a:focus-visible,button:focus-visible{outline:3px solid #0A7FA0;outline-offset:3px}
+button{font-family:inherit;cursor:pointer}
+.fsh-frame{position:relative;isolation:isolate}
+.fsh-deco{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.fsh-deco img,.fsh-deco span{position:absolute}
+.fsh-float{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-weight:700;font-size:22px;opacity:0;animation:fshUp 17s linear infinite}
+@keyframes fshUp{0%{transform:translateY(0);opacity:0}15%{opacity:.3}80%{opacity:.2}100%{transform:translateY(-560px);opacity:0}}
+.fsh-cloud{animation:fshDrift 75s linear infinite}
+@keyframes fshDrift{from{transform:translateX(-240px)}to{transform:translateX(1200px)}}
+.fsh-walk{bottom:16px;width:50px;height:auto;animation:fshWalk 40s linear infinite,fshBob .7s ease-in-out infinite alternate}
+@keyframes fshWalk{0%{left:-70px}100%{left:100%}}
+@keyframes fshBob{from{margin-bottom:0}to{margin-bottom:3px}}
+.fsh-spark{animation:fshTw 3.4s ease-in-out infinite}
+@keyframes fshTw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.8;transform:scale(1)}}
+.fsh-confetti{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.fsh-confetti span{position:absolute;top:-30px;font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-weight:700;font-size:20px;animation:fshFall 3.8s ease-in forwards}
+@keyframes fshFall{0%{transform:translateY(0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translateY(820px) rotate(300deg);opacity:0}}
+.fsh-spin{animation:fshSpin 1.6s ease-in-out infinite}
+@keyframes fshSpin{0%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(0)}100%{transform:scale(1) rotate(0)}}
+.fsh-dots span{display:inline-block;width:8px;height:8px;margin:0 4px;border-radius:50%;animation:fshDot 1.2s ease-in-out infinite}
+@keyframes fshDot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.fsh-float,.fsh-cloud,.fsh-walk,.fsh-spark,.fsh-confetti span,.fsh-spin,.fsh-dots span{animation:none}.fsh-float{opacity:.2}.fsh-confetti{display:none}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; display: flex; background: #FBF6EC; color: #0A0F1E; font-family: Inter, system-ui, sans-serif">
+  <aside style="width: 420px; flex-shrink: 0; box-sizing: border-box; padding: 22px 28px; background: #0A0F1E; color: #FBF6EC; display: flex; flex-direction: column; gap: 8px; overflow: auto">
+    <a href="Main.dc.html" style="color: #B9C0D0; font-size: 14px; text-decoration: none">← Todos los casos</a>
+    <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #3CF0B4">Caso de uso L</p>
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; line-height: 1.05; font-weight: 800">Notificaciones y recordatorios</h1>
+    <p style="margin: 0; font-size: 14px; color: #B9C0D0">Actor: Builder · Equipo de psicología</p>
+    <p style="margin: 0; padding: 14px 16px; background: #1A2236; border-radius: 14px; font-size: 14px; line-height: 1.5">Como builder, quiero recibir recordatorios por correo y en la app, para no perder sesiones ni pagos.</p>
+    <p style="margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B9C0D0">Cada aviso, en orden</p>
+    <sc-for list="{{ steps }}" as="x" hint-placeholder-count="7">
+      <button type="button" onClick="{{ x.go }}" style="{{ x.st }}">{{ x.n }}. {{ x.t }}</button>
+    </sc-for>
+    <p style="margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B9C0D0">Para el equipo de psicología</p>
+    <sc-for list="{{ alts }}" as="x" hint-placeholder-count="1">
+      <button type="button" onClick="{{ x.go }}" style="{{ x.st }}">{{ x.t }}</button>
+    </sc-for>
+    <p style="margin: auto 0 0; font-size: 12px; line-height: 1.5; color: #8F97AA">Requerimientos: R-L-01 a R-L-08. Textos ajustados al glosario (doc. 05).</p>
+  </aside>
+  <main class="fsh-frame" style="flex: 1; min-width: 0; box-sizing: border-box; padding: 28px; display: flex; flex-direction: column; gap: 18px"><div class="fsh-deco" aria-hidden="true"><span style="top: 0; left: 0; right: 0; height: 5px; display: flex"><i style="flex: 1; background: #3CF0B4"></i><i style="flex: 1; background: #22C8EE"></i><i style="flex: 1; background: #B8F23A"></i><i style="flex: 1; background: #FF6B3D"></i><i style="flex: 1; background: #FFC857"></i></span><img class="fsh-spark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20d%3D%22M10%200%20Q11.4%208.6%2020%2010%20Q11.4%2011.4%2010%2020%20Q8.6%2011.4%200%2010%20Q8.6%208.6%2010%200Z%22%20fill%3D%22%233CF0B4%22%2F%3E%3C%2Fsvg%3E" alt="" style="left: 6%; top: 30%; width: 16px; animation-delay: 0s"><img class="fsh-spark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20d%3D%22M10%200%20Q11.4%208.6%2020%2010%20Q11.4%2011.4%2010%2020%20Q8.6%2011.4%200%2010%20Q8.6%208.6%2010%200Z%22%20fill%3D%22%2322C8EE%22%2F%3E%3C%2Fsvg%3E" alt="" style="left: 91%; top: 22%; width: 16px; animation-delay: -1.2s"><img class="fsh-spark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20d%3D%22M10%200%20Q11.4%208.6%2020%2010%20Q11.4%2011.4%2010%2020%20Q8.6%2011.4%200%2010%20Q8.6%208.6%2010%200Z%22%20fill%3D%22%23FF6B3D%22%2F%3E%3C%2Fsvg%3E" alt="" style="left: 84%; top: 62%; width: 16px; animation-delay: -2.3s"><img class="fsh-spark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20d%3D%22M10%200%20Q11.4%208.6%2020%2010%20Q11.4%2011.4%2010%2020%20Q8.6%2011.4%200%2010%20Q8.6%208.6%2010%200Z%22%20fill%3D%22%23FFC857%22%2F%3E%3C%2Fsvg%3E" alt="" style="left: 12%; top: 70%; width: 16px; animation-delay: -0.6s"><span class="fsh-float" style="left: 7%; bottom: 70px; animation-delay: 0s; color: #0A7FA0">&lt;/&gt;</span><span class="fsh-float" style="left: 31%; bottom: 70px; animation-delay: -6s; color: #079669">{ }</span><span class="fsh-float" style="left: 63%; bottom: 70px; animation-delay: -11s; color: #D24A17">&lt; &gt;</span><span class="fsh-float" style="left: 88%; bottom: 70px; animation-delay: -3s; color: #B07A00">( )</span><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20120%22%20preserveAspectRatio%3D%22none%22%3E%3Cstyle%3E.p%7Bstroke-dasharray%3A6%2010%3Banimation%3Am%202.6s%20linear%20infinite%7D%40keyframes%20m%7Bto%7Bstroke-dashoffset%3A-32%7D%7D%40media%20%28prefers-reduced-motion%3Areduce%29%7B.p%7Banimation%3Anone%7D%7D%3C%2Fstyle%3E%3Cpath%20d%3D%22M0%20120%20L0%2074%20L110%2040%20L220%2070%20L350%2024%20L490%2066%20L610%2036%20L750%2070%20L870%2042%20L1000%2064%20L1000%20120Z%22%20fill%3D%22%23F4E9D4%22%2F%3E%3Cpath%20d%3D%22M0%20120%20L0%2096%20L150%2072%20L300%2094%20L470%2066%20L640%2096%20L800%2074%20L1000%2092%20L1000%20120Z%22%20fill%3D%22%23EFE2C8%22%2F%3E%3Cpath%20class%3D%22p%22%20d%3D%22M10%20114%20Q240%2088%20480%20102%20T990%2086%22%20stroke%3D%22%23C9B48A%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E" alt="" style="left: 0; bottom: 0; width: 100%; height: 110px"></div>
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <div>
+        <p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9C3A16">{{ n.when }}</p>
+        <h2 style="margin: 4px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 800">{{ n.name }}</h2>
+      </div>
+      <p style="margin: 0; padding: 8px 14px; background: #FFFAF0; border: 1px solid #EADFC9; border-radius: 999px; font-size: 14px">Canales: <b>{{ n.channels }}</b></p>
+    </div>
+    <div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; min-height: 0">
+      <div style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #EADFC9; border-radius: 22px; overflow: hidden">
+        <div style="padding: 14px 20px; border-bottom: 1px solid #EADFC9; font-size: 14px; color: #4A4F5E">Correo · De: Full Stack Human · Para: {{ n.to }}</div>
+        <div style="display: flex; flex-direction: column; gap: 14px; padding: 24px">
+          <p style="margin: 0 0 4px; display: flex; align-items: center; gap: 10px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 17px; font-weight: 800"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%222.90%2015.90%2058.20%2032.20%22%3E%3Cpath%20d%3D%22M15%2018%20L5%2032%20L15%2046%22%20fill%3D%22none%22%20stroke%3D%22%230A7FA0%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M49%2018%20L59%2032%20L49%2046%22%20fill%3D%22none%22%20stroke%3D%22%23079669%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%224.0%22%2F%3E%3Cpath%20d%3D%22M25.6%2031.8%20Q27.5%2029.2%2029.4%2031.8%20M34.6%2031.8%20Q36.5%2029.2%2038.4%2031.8%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28.2%2036.5%20Q32%2041.1%2035.8%2036.5%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" style="width: 40px; height: auto; flex-shrink: 0">Full Stack Human</p><p style="margin: 0; font-size: 13px; font-weight: 700; color: #4A4F5E">ASUNTO</p>
+          <p style="margin: 0; font-size: 20px; font-weight: 700">{{ n.subject }}</p>
+          <img src="{{ pic }}" alt="" style="width: 150px; height: auto; margin: -6px 0">
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A3F4E">{{ n.body }}</p>
+          <span style="align-self: flex-start; padding: 13px 22px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 15px; font-weight: 600">{{ n.cta }}</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; flex-direction: column; background: #FFFAF0; border: 1px solid #EADFC9; border-radius: 22px; overflow: hidden">
+          <div style="display: flex; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid #EADFC9; font-size: 14px; color: #4A4F5E"><span>En la app · campana de avisos</span><span style="padding: 2px 8px; border-radius: 999px; background: #D24A17; color: #FFFFFF; font-weight: 700">1</span></div>
+          <div style="display: flex; gap: 12px; align-items: flex-start; padding: 18px 20px">
+            <span style="width: 12px; height: 12px; margin-top: 6px; border-radius: 50%; background: #D24A17; flex-shrink: 0"></span>
+            <div style="display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 16px; font-weight: 700">{{ n.app }}</p><p style="margin: 0; font-size: 16px; line-height: 1.45; color: #4A4F5E">Hace un momento</p></div>
+          </div>
+        </div>
+        <div style="padding: 18px 20px; background: #FFFAF0; border: 1px solid #EADFC9; border-radius: 22px">
+          <p style="margin: 0; font-size: 13px; font-weight: 700; color: #4A4F5E">QUÉ LO DISPARA</p>
+          <p style="margin: 6px 0 0; font-size: 15px; line-height: 1.5">{{ n.trigger }}</p>
+          <p style="margin: 10px 0 0; font-size: 14px; color: #4A4F5E">{{ n.req }}</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { s: 0 }; }
+  renderVals() {
+    const s = this.state.s;
+    const base = 'display: block; width: 100%; text-align: left; padding: 6px 12px; border-radius: 11px; font-size: 13px; line-height: 1.3; ';
+    const ON = base + 'background: #3CF0B4; color: #0A0F1E; border: 1px solid #3CF0B4; font-weight: 700';
+    const OFF = base + 'background: transparent; color: #E4E7EE; border: 1px solid #2E3850; font-weight: 500';
+    const B = 'builder@ejemplo.com';
+    const N = [
+      { name: 'Check a medias', when: '24 horas después', channels: 'correo y app', to: B, subject: 'Te faltan 6 preguntas de tu Human Stack Check', body: 'Guardamos tus respuestas. Termina tu check en menos de un minuto y descubre qué capa te conviene entrenar primero.', cta: 'Continuar mi check', app: 'Tu check está en 4/10. ¿Lo terminamos?', trigger: 'La persona empezó el check y no lo terminó en 24 horas.', req: 'R-L-01' },
+      { name: 'Reserva y pago exitosos', when: 'Al pagar', channels: 'correo y app', to: B, subject: 'Sesión agendada: jueves 10 de diciembre, 19:00', body: 'Tu sesión 3 de 5 de Regulación de metas quedó agendada y tu pago está protegido. Te adjuntamos el evento para tu calendario. Entras desde la app con Google Meet.', cta: 'Agregar a mi calendario', app: 'Sesión agendada y pagada · jueves 10, 19:00', trigger: 'El pago protegido se retuvo con éxito.', req: 'R-L-02' },
+      { name: 'Sesión próxima', when: '24 horas y 1 hora antes', channels: 'correo y app', to: B, subject: 'Mañana tienes tu sesión 3 de 5', body: 'Tu sesión con Profesional 1 es mañana a las 19:00 (tu hora). Si necesitas cambiarla, hazlo ahora: con menos de 24 horas cuenta como tu primera falta.', cta: 'Ver mi sesión', app: 'Tu sesión es mañana a las 19:00', trigger: 'Faltan 24 horas para la sesión. Se repite 1 hora antes, siempre en la hora local del builder.', req: 'R-L-03' },
+      { name: 'Hora de entrar', when: '10 minutos antes', channels: 'app', to: B, subject: '(Solo en la app)', body: 'Este aviso aparece destacado arriba de tu Panel, con el botón para entrar a tu sesión.', cta: 'Entrar a Google Meet', app: 'Tu sesión empieza en 10 minutos', trigger: 'Faltan 10 minutos para la sesión: se activa el botón de Google Meet, hasta que termina.', req: 'R-L-04' },
+      { name: 'Confirma tu sesión', when: 'Cuando tu profesional la marca', channels: 'correo y app', to: B, subject: '¿Cómo te fue en tu sesión?', body: 'Tu profesional inició tu sesión. Si ya terminó, confírmala para completarla y liberar el pago. Si algo salió mal, puedes reportar un problema.', cta: 'Ya realicé mi sesión', app: 'Confirma tu sesión 3 de 5', trigger: 'Terminó el horario de una sesión que tu profesional inició. Si no la inició, no se puede confirmar.', req: 'R-L-05' },
+      { name: 'Antes de la liberación automática', when: 'Antes de las 48 horas', channels: 'correo y app', to: B, subject: 'Tu pago se liberará pronto', body: 'Aún no confirmas tu sesión del jueves. Si no la confirmas ni reportas un problema antes del sábado 12 de diciembre, 19:02, el pago se libera solo a tu profesional.', cta: 'Confirmar o reportar', app: 'Falta tu confirmación de la sesión del jueves', trigger: 'El builder no respondió y se acercan las 48 horas desde que empezó la sesión.', req: 'R-L-06' },
+      { name: 'Certificado emitido', when: 'Al completar la última sesión', channels: 'correo y app', to: B, subject: '¡Tu certificado verificable está listo!', body: 'Completaste Regulación de metas. Crea tu certificado y compártelo en LinkedIn o con un link que cualquiera puede verificar.', cta: 'Ver mi certificado', app: 'Tu certificado de Regulación de metas está listo', trigger: 'Se completó la última sesión del módulo (aquí, la 5 de 5).', req: 'R-L-07' },
+      { name: 'Propuesta de profesional', when: 'Cuando el equipo responde', channels: 'correo y app', to: B, subject: 'Ya tenemos una propuesta para ti', body: 'Revisamos tu solicitud de acompañamiento emocional y te proponemos una profesional. Mira su ficha y elige tu horario cuando quieras.', cta: 'Ver la propuesta', app: 'Acompañamiento emocional: ya tienes una propuesta', trigger: 'El equipo de psicología propuso una profesional. El correo no usa la palabra terapia.', req: 'Nuevo' },
+      { name: 'Respuesta a tu reporte', when: 'Cuando se resuelve el caso', channels: 'correo y app', to: B, subject: 'Ya revisamos tu caso', body: 'El equipo revisó lo que pasó en tu sesión del jueves. Entra para ver la decisión y qué pasa con tu pago.', cta: 'Ver el resultado', app: 'Tu caso ya tiene respuesta', trigger: 'El equipo resolvió el problema reportado.', req: 'R-I-03' },
+      { name: 'Cambio de fecha', when: 'Cuando tu profesional propone otra fecha', channels: 'correo y app', to: B, subject: 'Tu profesional propone otra fecha', body: 'Tu profesional no puede el jueves 10 a las 19:00 y te propone el viernes 11 a las 18:00. Acepta, elige otro horario o cancela sin costo.', cta: 'Ver el cambio', app: 'Tu profesional propone otra fecha para tu sesión', trigger: 'La profesional pide cambiar o cancela una sesión ya pagada.', req: 'Nuevo · regla por validar (doc. 02)' },
+      { name: 'Avisos a la profesional', when: 'Cuando algo cambia en su agenda', channels: 'correo y app', to: 'profesional@ejemplo.com', subject: 'Nueva reserva: Builder Ejemplo, jueves 10, 19:00', body: 'Tienes una nueva sesión de Regulación de metas (sesión 3 de 5). También te avisamos si un builder cancela, reprograma o reporta un problema.', cta: 'Ver mi agenda', app: 'Nueva reserva · jueves 10, 19:00', trigger: 'Reserva nueva, cancelación, reprogramación o disputa.', req: 'R-L-08' },
+      { name: 'Sesión no realizada', when: 'A los 5 minutos', channels: 'correo y app', to: B, subject: 'Tu sesión de hoy no se realizó', body: 'Tu profesional no inició la sesión a tiempo. Elige otra fecha sin pagar de nuevo. No cuenta como falta tuya.', cta: 'Elegir otra fecha', app: 'Tu sesión no se realizó: elige otra fecha', trigger: 'Pasaron más de 5 minutos desde la hora y la profesional no la marcó como iniciada.', req: 'CP-H-13 · CP-I-02' },
+      { name: 'Faltaste a tu sesión', when: 'Cuando se registra la falta', channels: 'correo y app', to: B, subject: 'Puedes reponer tu sesión', body: 'Tu profesional registró que no te presentaste. Es tu primera falta: elige otro horario antes del sábado 12 de diciembre, 19:15, y no pagas de nuevo.', cta: 'Reponer mi sesión', app: 'Tienes 48 horas para reponer tu sesión', trigger: 'La profesional marcó «El builder no se presentó» en una sesión iniciada.', req: 'CP-H-14 · CP-M-37' },
+      { name: 'Respuesta a un módulo', when: 'Cuando administración lo revisa', channels: 'correo y app', to: 'profesional@ejemplo.com', subject: 'Tu módulo tiene comentarios', body: 'Administración revisó tu módulo y lo devolvió con comentarios. Corrígelo y envíalo otra vez. Si lo publica, también te avisamos.', cta: 'Ver los comentarios', app: 'Tu módulo volvió con comentarios', trigger: 'Administración publicó o devolvió un módulo.', req: 'CP-N-13 · CP-N-14' },
+    ];
+    const items = N.map((x, i) => ({ n: i + 1, t: x.name + ' · ' + x.when.toLowerCase(), go: () => this.setState({ s: i }), st: i === s ? ON : OFF }));
+    return { steps: items.slice(0, 9), alts: items.slice(9), n: N[s], pic: ['/_blob/d8c195666bcd8785afb2636fc973ec35', '/_blob/a023f1d2fd755bdfd9ef6c22cd56eaf3', '/_blob/8056e4c36820b4f56b137a14b7eb0177', '/_blob/3b205ad7824518116d4a61ca08a2879c', '/_blob/46318ab9fd3dca4688098d31195d8146', '/_blob/496914594c0f3ead9794bd1715a0fb3a', '/_blob/04903fa15f93c2566812d4bbca22e2d3', '/_blob/6f91a0e1d02973c69274761cb84dd7c2', '/_blob/81e67dc1ec7ad54c67e25432008fc339', '/_blob/496914594c0f3ead9794bd1715a0fb3a', '/_blob/965b85cfb9aa3505029a1b4240e89996', '/_blob/d3725b5a68a0ed2379b860f4a6d32084', '/_blob/2702a3d1877506665bd839c56c7a70f7', '/_blob/3b205ad7824518116d4a61ca08a2879c'][s] };
+  }
+}
+</script>
+</body>
+</html>
