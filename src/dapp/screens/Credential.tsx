@@ -2,7 +2,6 @@ import { useState, type CSSProperties } from "react";
 import { Check, Download, Share2 } from "lucide-react";
 import { LAYERS, layerLabel, type TrainingModule } from "../catalog";
 import type { Booking } from "../bookings";
-import { SESSIONS_PER_MODULE } from "../config";
 import { type CredentialClaim, credentialId } from "../profile";
 import { formatDay } from "../scheduling";
 import { txUrl } from "../stellar";
@@ -64,7 +63,7 @@ export function ClaimCredential({
           </div>
           <h1 className="fa-h1 fa-mt-24">Completaste tu módulo.</h1>
           <p className="fa-muted fa-mt-12 fa-narrow">
-            {SESSIONS_PER_MODULE} sesiones confirmadas de{" "}
+            {module.sessions} sesiones confirmadas de{" "}
             <b className="fa-text">{module.skill}</b> ·{" "}
             {layerLabel(module.layer)}.
           </p>
@@ -106,7 +105,7 @@ export function CredentialView({
   const alt = `Credencial de ${module.skill}, capa ${layerLabel(module.layer)}, emitida por Full Stack Human y verificada en blockchain`;
 
   async function share() {
-    const text = `Completé ${module.skill} · ${layerLabel(module.layer)} en Full Stack Human: ${SESSIONS_PER_MODULE} sesiones 1 a 1 con psicólogas.`;
+    const text = `Completé ${module.skill} · ${layerLabel(module.layer)} en Full Stack Human: ${module.sessions} sesiones 1 a 1 con psicólogas.`;
     const url = hash ? txUrl(hash) : window.location.href;
     try {
       if (navigator.share) {
@@ -260,8 +259,8 @@ export function CredentialList({
           {items.length === 0 && pending.length === 0 && (
             <div className="fa-card">
               <p className="fa-muted">
-                Aún no tienes credenciales. Completa las {SESSIONS_PER_MODULE}{" "}
-                sesiones de un módulo para reclamar la tuya.
+                Aún no tienes credenciales. Completa las sesiones de un módulo
+                para reclamar la tuya.
               </p>
               <button
                 type="button"

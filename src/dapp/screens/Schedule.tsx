@@ -1,7 +1,6 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Globe } from "lucide-react";
 import { type Psychologist, timeSlots } from "../catalog";
-import { SESSION_MINUTES } from "../config";
 import {
   browserTimezone,
   buildMonthGrid,
@@ -44,6 +43,7 @@ export default function Schedule({
   title,
   step,
   psychologist,
+  minutes,
   ctaLabel,
   busy = false,
   notice,
@@ -54,6 +54,7 @@ export default function Schedule({
   title: string;
   step?: string;
   psychologist: Psychologist;
+  minutes: number;
   ctaLabel: string;
   busy?: boolean;
   notice?: ReactNode;
@@ -93,7 +94,7 @@ export default function Schedule({
           <p className="fa-row fa-sm fa-gap-10">
             <Avatar initials={psychologist.initials} size={36} />
             <span>
-              Con <b>{psychologist.name}</b> · {SESSION_MINUTES} min · Meet
+              Con <b>{psychologist.name}</b> · {minutes} min · Meet
             </span>
           </p>
 

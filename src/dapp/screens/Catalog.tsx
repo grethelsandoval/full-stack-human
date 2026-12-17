@@ -9,7 +9,7 @@ import {
   type TrainingModule,
   UPCOMING_LAYERS,
 } from "../catalog";
-import { SESSION_PRICE_USD, SESSIONS_PER_MODULE } from "../config";
+import { SESSION_PRICE_USD } from "../config";
 import { type Booking, moduleProgress } from "../bookings";
 import { Label, ModuleGlyph } from "../ui";
 
@@ -29,7 +29,7 @@ export function ModuleCard({
   const status = progress.completed
     ? "Completado"
     : progress.sessions.length > 0
-      ? `En curso · ${progress.released} de ${SESSIONS_PER_MODULE}`
+      ? `En curso · ${progress.released} de ${progress.total}`
       : null;
   return (
     <button
@@ -57,7 +57,7 @@ export function ModuleCard({
         <span className="fa-row fa-between fa-mt-14">
           <span className="fa-xs fa-muted fa-mono">
             {status ??
-              `~${SESSIONS_PER_MODULE} sesiones · ${SESSION_PRICE_USD} USDC`}
+              `~${module.sessions} sesiones · ${SESSION_PRICE_USD} USDC`}
           </span>
           {recommended && !status && (
             <span className="fa-tag" style={{ background: info.color }}>
@@ -71,16 +71,18 @@ export function ModuleCard({
 }
 
 export default function Catalog({
+  modules = catalog,
   recommendedLayers,
   bookings,
   onSelect,
 }: {
+  modules?: TrainingModule[];
   recommendedLayers: Layer[];
   bookings: Booking[];
   onSelect: (module: TrainingModule) => void;
 }) {
   const [filter, setFilter] = useState<Layer | "all">("all");
-  const ordered = [...catalog].sort(
+  const ordered = [...modules].sort(
     (a, b) =>
       Number(recommendedLayers.includes(b.layer)) -
       Number(recommendedLayers.includes(a.layer)),

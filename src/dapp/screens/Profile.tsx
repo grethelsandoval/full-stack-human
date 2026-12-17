@@ -11,12 +11,14 @@ export default function Profile({
   onBack,
   onRename,
   onCheck,
+  onLogout,
 }: {
   name: string;
   wallet: WalletState;
   onBack: () => void;
   onRename: (name: string) => void;
   onCheck: () => void;
+  onLogout: () => void;
 }) {
   const [draft, setDraft] = useState(name);
   const changed = draft.trim().length >= 2 && draft.trim() !== name;
@@ -83,7 +85,7 @@ export default function Profile({
           <button
             type="button"
             className="fa-btn fa-btn--secondary"
-            onClick={wallet.logout}
+            onClick={onLogout}
           >
             <LogOut size={20} /> Cerrar sesión
           </button>

@@ -1,3 +1,5 @@
+import { SESSION_MINUTES, SESSIONS_PER_MODULE } from "./config";
+
 /** Las cinco capas FSH, cada una con su dominio BESSI y su color de marca. */
 export type Layer = "runtime" | "api" | "merge" | "firewall" | "fork";
 
@@ -73,6 +75,9 @@ export interface Psychologist {
   role: string;
   /** Sala fija de Meet de la psicóloga (por ahora, la misma para todas sus sesiones). */
   meetUrl?: string;
+  photo?: string;
+  bio?: string;
+  languages?: string[];
 }
 
 export type ModuleIcon = "meta" | "equipo" | "firewall";
@@ -85,6 +90,10 @@ export interface TrainingModule {
   definition: string;
   summary: string;
   icon: ModuleIcon;
+  sessions: number;
+  sessionMinutes: number;
+  /** Pautas que escribe la profesional para quien se inscribe. */
+  guidelines?: string;
   psychologist: Psychologist;
 }
 
@@ -97,6 +106,8 @@ export const catalog: TrainingModule[] = [
     summary:
       "Define hacia dónde vas, revisa tu avance y ajusta el plan sin perder el rumbo.",
     icon: "meta",
+    sessions: SESSIONS_PER_MODULE,
+    sessionMinutes: SESSION_MINUTES,
     psychologist: {
       name: "Madai Aramayo",
       initials: "MA",
@@ -112,6 +123,8 @@ export const catalog: TrainingModule[] = [
     summary:
       "Ajusta tu forma de trabajar para sumar al objetivo del equipo, también cuando el trabajo es remoto y async.",
     icon: "equipo",
+    sessions: SESSIONS_PER_MODULE,
+    sessionMinutes: SESSION_MINUTES,
     psychologist: {
       name: "Yohana Condori",
       initials: "YC",
@@ -128,6 +141,8 @@ export const catalog: TrainingModule[] = [
     summary:
       "Sostén una mirada positiva sobre ti y lo que sabes hacer, también cuando algo sale mal o te toca exponer.",
     icon: "firewall",
+    sessions: SESSIONS_PER_MODULE,
+    sessionMinutes: SESSION_MINUTES,
     psychologist: {
       name: "Shirley Ali",
       initials: "SA",

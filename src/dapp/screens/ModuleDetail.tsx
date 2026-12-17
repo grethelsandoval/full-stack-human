@@ -1,11 +1,7 @@
 import type { CSSProperties } from "react";
 import { Lock } from "lucide-react";
 import { LAYERS, layerLabel, type TrainingModule } from "../catalog";
-import {
-  SESSION_MINUTES,
-  SESSION_PRICE_USD,
-  SESSIONS_PER_MODULE,
-} from "../config";
+import { SESSION_PRICE_USD } from "../config";
 import type { ModuleProgress } from "../bookings";
 import { Alert, Avatar, Label, ModuleGlyph, Segments, TopBar } from "../ui";
 
@@ -108,25 +104,22 @@ export default function ModuleDetail({
               <div className="fa-row fa-between">
                 <Label>Tu avance</Label>
                 <span className="fa-mono fa-xs fa-muted">
-                  {progress.released} / {SESSIONS_PER_MODULE}
+                  {progress.released} / {module.sessions}
                 </span>
               </div>
               <div className="fa-mt-10">
-                <Segments
-                  total={SESSIONS_PER_MODULE}
-                  done={progress.released}
-                />
+                <Segments total={module.sessions} done={progress.released} />
               </div>
             </div>
           )}
 
           <dl className="fa-facts fa-mt-20">
             <div className="fa-fact">
-              <dt>~{SESSIONS_PER_MODULE}</dt>
+              <dt>~{module.sessions}</dt>
               <dd>sesiones</dd>
             </div>
             <div className="fa-fact">
-              <dt>{SESSION_MINUTES} min</dt>
+              <dt>{module.sessionMinutes} min</dt>
               <dd>por sesión</dd>
             </div>
             <div className="fa-fact">
@@ -162,8 +155,8 @@ export default function ModuleDetail({
             </li>
             <li>
               <span>
-                <b>Sesiones 2 a {SESSIONS_PER_MODULE}:</b> práctica aplicada a
-                tu trabajo real.
+                <b>Sesiones 2 a {module.sessions}:</b> práctica aplicada a tu
+                trabajo real.
               </span>
             </li>
             <li>
