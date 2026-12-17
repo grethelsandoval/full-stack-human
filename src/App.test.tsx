@@ -1,108 +1,86 @@
 import { describe, expect, it } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import paginaHtml from "../index.html?raw";
 import App from "./App";
-import { domains, evidence, modules, transversalSkills } from "./data";
-import { catalog, LAYERS } from "./dapp/catalog";
 
-describe("Full Stack Human landing", () => {
-  it("connects every local navigation link to a section", () => {
-    render(<App />);
-    for (const link of screen.getAllByRole("link")) {
-      const href = link.getAttribute("href");
-      if (href?.startsWith("#"))
-        expect(document.getElementById(href.slice(1))).not.toBeNull();
-    }
-  });
-
-  it("shows all 32 skills grouped in six layer columns like the brand manual", () => {
-    render(<App />);
-    let total = 0;
-    for (const domain of domains) {
-      const column = screen.getByRole("article", {
-        name: domain.layer,
-      });
-      expect(column).toHaveClass(domain.color);
-      expect(
-        within(column).getByText(
-          `(${domain.name.charAt(0)}${domain.name.slice(1).toLowerCase()}) · ${domain.skills.length}`,
-        ),
-      ).toBeVisible();
-      for (const skill of domain.skills)
-        expect(within(column).getByText(skill)).toBeVisible();
-      total += domain.skills.length;
-    }
-    const transversal = screen.getByRole("article", { name: "Transversales" });
-    for (const skill of transversalSkills)
-      expect(within(transversal).getByText(skill)).toBeVisible();
-    expect(total + transversalSkills.length).toBe(32);
-  });
-
-  it("maps each layer to the domain color of the brand manual", () => {
-    const expected: Record<string, string> = {
-      Runtime: "cyan",
-      API: "coral",
-      Merge: "mint",
-      Firewall: "amber",
-      Fork: "lime",
-    };
-    for (const domain of domains)
-      expect(domain.color).toBe(expected[domain.layer]);
-    for (const module of modules)
-      expect(module.color).toBe(expected[module.layer]);
-  });
-
-  it("shows the same modules as the dApp catalog and links each one to /app", () => {
-    render(<App />);
-    expect(modules.map((m) => m.id)).toEqual(catalog.map((m) => m.id));
-    for (const module of modules) {
-      const source = catalog.find((m) => m.id === module.id)!;
-      expect(module.title).toBe(source.skill);
-      expect(module.layer).toBe(LAYERS[source.layer].name);
-      expect(module.psychologist).toBe(source.psychologist.name);
-    }
-    const links = screen.getAllByRole("link", { name: "Agenda tu sesión 1" });
-    expect(links.map((link) => link.getAttribute("href"))).toEqual(
-      modules.map((module) => `/app#/modulo/${module.id}`),
+describe("página principal", () => {
+  it("CP-P-01: no usa palabras de cripto y dice «sesiones individuales»", () => {
+    const { container } = render(<App />);
+    // Incluye las respuestas cerradas, los textos alternativos y los enlaces.
+    const todo = container.innerHTML + paginaHtml;
+    expect(todo).not.toMatch(
+      /usdc|escrow|wallet|billetera|blockchain|web3|cripto|stellar|testnet|red de prueba|1 a 1/i,
     );
-    for (const cta of screen.getAllByRole("link", {
-      name: "Haz el Human Stack Check",
+    expect(todo).toMatch(/sesiones individuales/i);
+    expect(container).toHaveTextContent(/bolivianos o pesos argentinos/);
+    expect(container).toHaveTextContent(/Precio: en evaluación/);
+    expect(todo).not.toMatch(/USD|dólar/i);
+  });
+
+  it("muestra el título, los botones y el aviso del check aprobados", () => {
+    render(<App />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Tu código compila. ¿Tu comunicación también?",
+    );
+    for (const boton of screen.getAllByRole("link", {
+      name: "Haz tu Human Stack Check gratis",
     }))
-      expect(cta).toHaveAttribute("href", "/app");
-  });
-
-  it("cites a source next to every statistic", () => {
-    render(<App />);
-    for (const item of evidence) {
-      const card = screen.getByText(item.text).closest("article")!;
-      expect(within(card).getByText(`Fuente · ${item.source}`)).toBeVisible();
-    }
-    expect(screen.queryByText(/68%\s*[–-]\s*84/)).toBeNull();
-    expect(screen.queryByText(/pérdidas directas/i)).toBeNull();
-  });
-
-  it("discloses the MVP state of the credential and links Stellar documentation", async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    await user.click(
-      screen.getByRole("button", { name: "Explorar la credencial" }),
-    );
-    const dialog = screen.getByRole("dialog");
-    expect(within(dialog).getByText(/Estado del MVP/)).toBeVisible();
+      expect(boton).toHaveAttribute("href", "/app");
     expect(
-      within(dialog).getByRole("link", { name: "Conocer Soroban en Stellar" }),
-    ).toHaveAttribute(
-      "href",
-      "https://developers.stellar.org/docs/build/smart-contracts/overview",
-    );
-    await user.click(
-      within(dialog).getByRole("button", { name: "Cerrar ventana" }),
-    );
-    expect(screen.queryByRole("dialog")).toBeNull();
-    expect(document.body.style.overflow).toBe("");
+      screen.getByText(
+        "El Human Stack Check es una evaluación rápida creada por Full Stack Human. No es el BESSI ni un diagnóstico: solo te orienta sobre por dónde empezar.",
+      ),
+    ).toBeVisible();
   });
 
-  it("closes the mobile menu after choosing a destination", async () => {
+  it("muestra las secciones en el orden aprobado", () => {
+    render(<App />);
+    expect(
+      screen
+        .getAllByRole("heading", { level: 2 })
+        .map((titulo) => titulo.textContent),
+    ).toEqual([
+      "¿Te ha pasado?",
+      "Cómo funciona",
+      "La misma habilidad no se entrena igual en dos personas",
+      "Tu stack humano tiene 5 capas",
+      "Empieza con uno de estos módulos",
+      "¿Qué significa entrenar tus emociones?",
+      "Profesionales en psicología",
+      "Pago protegido",
+      "Preguntas frecuentes",
+      "¿Tu empresa o comunidad quiere entrenar a su equipo?",
+      "Empieza por saber dónde estás",
+    ]);
+  });
+
+  it("no ofrece lo que todavía no existe", () => {
+    const { container } = render(<App />);
+    expect(container.innerHTML).not.toMatch(
+      /acompañamiento emocional|whatsapp|por definir/i,
+    );
+  });
+
+  it("cada enlace interno lleva a una sección que existe", () => {
+    render(<App />);
+    const internos = screen
+      .getAllByRole("link")
+      .map((enlace) => enlace.getAttribute("href")!)
+      .filter((href) => href.startsWith("#"));
+    expect(internos).toEqual(
+      expect.arrayContaining([
+        "#camino",
+        "#modulos",
+        "#preguntas",
+        "#empresas",
+      ]),
+    );
+    for (const href of internos)
+      expect(document.getElementById(href.slice(1)), href).not.toBeNull();
+  });
+
+  it("el menú del celular se cierra al elegir", async () => {
     const user = userEvent.setup();
     render(<App />);
     await user.click(screen.getByRole("button", { name: "Abrir menú" }));
@@ -118,5 +96,63 @@ describe("Full Stack Human landing", () => {
     expect(
       screen.queryByRole("navigation", { name: "Navegación móvil" }),
     ).toBeNull();
+    expect(screen.getByRole("button", { name: "Abrir menú" })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+  });
+
+  it("muestra los tres módulos con sus sesiones y minutos, y lleva al catálogo", () => {
+    render(<App />);
+    const modulos = screen.getAllByRole("article");
+    expect(
+      modulos.map((m) => within(m).getByRole("heading").textContent),
+    ).toEqual([
+      "Regulación de metas",
+      "Habilidad para el trabajo en equipo",
+      "Manejo del enfado",
+    ]);
+    for (const modulo of modulos) {
+      expect(modulo).toHaveTextContent("5 sesiones de 45 minutos");
+      expect(
+        within(modulo).getByRole("link", { name: /^Ver módulo/ }),
+      ).toHaveAttribute("href", "/app#/modulos");
+    }
+  });
+
+  it("las preguntas se abren y se cierran con teclado", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const pregunta = screen.getByRole("button", {
+      name: "¿Los módulos son terapia?",
+    });
+    const respuesta = screen.getByText(
+      "No. Cada módulo entrena una habilidad.",
+    );
+    expect(respuesta).not.toBeVisible();
+
+    while (document.activeElement !== pregunta) {
+      await user.tab();
+      expect(document.body).not.toHaveFocus();
+    }
+    await user.keyboard("{Enter}");
+    expect(pregunta).toHaveAttribute("aria-expanded", "true");
+    expect(pregunta).toHaveAttribute("aria-controls", respuesta.id);
+    expect(respuesta).toBeVisible();
+
+    await user.keyboard(" ");
+    expect(pregunta).toHaveAttribute("aria-expanded", "false");
+    expect(respuesta).not.toBeVisible();
+  });
+
+  it("cada imagen reserva su espacio y tiene texto alternativo", () => {
+    render(<App />);
+    const imagenes = screen.getAllByRole("img");
+    expect(imagenes).toHaveLength(17);
+    for (const imagen of imagenes) {
+      expect(imagen).toHaveAttribute("width");
+      expect(imagen).toHaveAttribute("height");
+      expect(imagen).toHaveAccessibleName();
+    }
   });
 });
