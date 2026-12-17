@@ -165,15 +165,25 @@ export function loadCheck(wallet: string): CheckResult | null {
   }
 }
 
-export function saveCheck(result: CheckResult) {
-  try {
-    window.localStorage.setItem(
-      storageKey(result.wallet),
-      JSON.stringify(result),
-    );
-  } catch {
-    /* storage unavailable: the result lives only for this visit */
+/** El check no se pudo guardar. La app avisa y lo demás sigue funcionando. */
+export class CheckUnavailableError extends Error {
+  constructor() {
+    super("El check no está disponible por ahora.");
+    this.name = "CheckUnavailableError";
   }
+}
+
+function write(key: string, value: unknown) {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    throw new CheckUnavailableError();
+  }
+}
+
+/** Guarda el resultado. Falla con CheckUnavailableError si no se puede. */
+export function saveCheck(result: CheckResult) {
+  write(storageKey(result.wallet), result);
 }
 
 export function clearCheck(wallet: string) {
@@ -194,5 +204,80 @@ function isResult(value: unknown): value is CheckResult {
     typeof value.scores === "object" &&
     "responses" in value &&
     Array.isArray(value.responses)
+  );
+}
+
+// ---------- Check en progreso ----------
+
+/** Respuestas de un check a medias. Es de una sola cuenta. */
+export interface CheckDraft {
+  wallet: string;
+  version: string;
+  /** Pregunta en pantalla, desde 0. */
+  index: number;
+  /** Respuestas de las primeras preguntas, en orden. */
+  responses: CheckResponse[];
+}
+
+function draftKey(wallet: string) {
+  return `${KEY}:borrador:${wallet}`;
+}
+
+export function loadDraft(wallet: string): CheckDraft | null {
+  try {
+    const raw = window.localStorage.getItem(draftKey(wallet));
+    if (!raw) return null;
+    const parsed: unknown = JSON.parse(raw);
+    return isDraft(parsed, wallet) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Guarda el borrador. Falla con CheckUnavailableError si no se puede. */
+export function saveDraft(draft: CheckDraft) {
+  write(draftKey(draft.wallet), draft);
+}
+
+export function clearDraft(wallet: string) {
+  try {
+    window.localStorage.removeItem(draftKey(wallet));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+/** Comprueba si el navegador deja guardar el check de esta cuenta. */
+export function checkStorageWorks(wallet: string): boolean {
+  const key = `${KEY}:prueba:${wallet}`;
+  try {
+    window.localStorage.setItem(key, "1");
+    window.localStorage.removeItem(key);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function isDraft(value: unknown, wallet: string): value is CheckDraft {
+  if (typeof value !== "object" || value === null) return false;
+  const draft = value as Partial<CheckDraft>;
+  if (draft.wallet !== wallet || draft.version !== CHECK_VERSION) return false;
+  if (!Array.isArray(draft.responses)) return false;
+  const answered = draft.responses;
+  if (answered.length > QUESTIONS.length) return false;
+  const valid = answered.every(
+    (response, i) =>
+      typeof response === "object" &&
+      response !== null &&
+      response.question_id === QUESTIONS[i].id &&
+      response.dimension === QUESTIONS[i].dimension &&
+      SCALE.some((option) => option.value === response.response_value),
+  );
+  return (
+    valid &&
+    Number.isInteger(draft.index) &&
+    draft.index! >= 0 &&
+    draft.index! <= Math.min(answered.length, QUESTIONS.length - 1)
   );
 }

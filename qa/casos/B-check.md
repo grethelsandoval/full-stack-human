@@ -5,7 +5,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-B-01 · Recargar a la mitad
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Hoy se pierden las respuestas, sin aviso
+- Resultado hoy: pasa. Las respuestas se guardan en cada paso y al volver se ofrece «Continuar» o «Empezar de nuevo»
 - Prueba: `flujo/check.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 2. Cuestionario
@@ -19,7 +19,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-B-02 · Resultado del check
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Las 5 capas están bien; falta el aviso nuevo, cuyo texto sigue en consulta legal (Q-19)
+- Resultado hoy: pasa. Muestra las 5 capas y el aviso nuevo; el texto sigue en consulta legal (Q-19)
 - Prueba: `flujo/check.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 2. Cuestionario

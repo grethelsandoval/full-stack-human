@@ -3,11 +3,13 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import {
   ANA,
+  BRUNO,
   WALLET,
   button,
   openApp,
   responses,
   seedAccount,
+  setModule,
   type User,
 } from "./preparar";
 import {
@@ -15,6 +17,7 @@ import {
   SCALE,
   buildResult,
   loadCheck,
+  loadDraft,
   lowestLayers,
   scoreResponses,
 } from "../humanStackCheck";
@@ -40,17 +43,67 @@ describe("2 · Cuestionario", () => {
     expect(screen.getByRole("radio", { name: /Muchas veces/ })).toBeChecked();
   });
 
-  it.fails(
-    "CP-B-01: al recargar a la mitad conserva las respuestas",
-    async () => {
-      saveName(ANA, "Ana Rojas");
-      const user = openApp("#/check/preguntas");
-      await answer(user, 4);
-      cleanup();
-      openApp("#/check/preguntas");
-      expect(screen.getByText("Pregunta 5")).toBeInTheDocument();
-    },
-  );
+  it("CP-B-01: al recargar a la mitad conserva las respuestas", async () => {
+    saveName(ANA, "Ana Rojas");
+    const user = openApp("#/check/preguntas");
+    await answer(user, 4);
+    cleanup();
+    openApp("#/check/preguntas");
+    expect(screen.getByText("Pregunta 5")).toBeInTheDocument();
+  });
+
+  it("CP-B-01: al volver ofrece continuar el check en progreso", async () => {
+    saveName(ANA, "Ana Rojas");
+    let user = openApp("#/check/preguntas");
+    await answer(user, 4);
+    expect(screen.getByRole("status")).toHaveTextContent("Guardado");
+    cleanup();
+    user = openApp("#/");
+    expect(
+      screen.getByRole("heading", {
+        name: "Tienes un check en progreso (4/10)",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Te faltan 6 preguntas/)).toBeInTheDocument();
+    await user.click(button("Continuar"));
+    expect(screen.getByText("Pregunta 5")).toBeInTheDocument();
+    await user.click(button("Volver"));
+    expect(screen.getByRole("radio", { name: /Muchas veces/ })).toBeChecked();
+  });
+
+  it("CP-B-01: «Empezar de nuevo» borra las respuestas guardadas", async () => {
+    saveName(ANA, "Ana Rojas");
+    let user = openApp("#/check/preguntas");
+    await answer(user, 4);
+    cleanup();
+    user = openApp("#/check");
+    await user.click(button("Empezar de nuevo"));
+    expect(screen.getByText("Pregunta 1")).toBeInTheDocument();
+    expect(
+      screen.getByRole("radio", { name: /Muchas veces/ }),
+    ).not.toBeChecked();
+    cleanup();
+    openApp("#/check");
+    expect(
+      screen.queryByRole("heading", { name: /check en progreso/ }),
+    ).toBeNull();
+  });
+
+  it("CP-B-01: el borrador es de una sola cuenta y se borra al terminar", async () => {
+    saveName(ANA, "Ana Rojas");
+    let user = openApp("#/check/preguntas");
+    await answer(user, 4);
+    expect(loadDraft(ANA)?.responses).toHaveLength(4);
+    expect(loadDraft(BRUNO)).toBeNull();
+    cleanup();
+    user = openApp("#/check/preguntas");
+    await answer(user, 6);
+    expect(
+      screen.getByRole("heading", { name: "Tu Human Stack, en 5 capas." }),
+    ).toBeInTheDocument();
+    expect(loadDraft(ANA)).toBeNull();
+    expect(loadCheck(ANA)?.responses).toHaveLength(10);
+  });
 
   it("CP-B-02: el resultado muestra las 5 capas con su nombre BESSI", () => {
     seedAccount();
@@ -67,12 +120,31 @@ describe("2 · Cuestionario", () => {
     ]);
   });
 
-  it.fails("CP-B-02: el resultado muestra el aviso nuevo (R-B-02)", () => {
+  it("CP-B-02: el resultado muestra el aviso nuevo (R-B-02)", () => {
     seedAccount();
     openApp("#/check/resultado");
     expect(document.body).toHaveTextContent(
       "El Human Stack Check es una evaluación rápida creada por Full Stack Human",
     );
+  });
+
+  it("CP-B-02: el aviso del resultado no muestra la etiqueta de revisión legal", () => {
+    seedAccount();
+    openApp("#/check/resultado");
+    expect(document.body).toHaveTextContent(
+      "Orientación, no diagnóstico. Tu resultado se guarda en un sitio privado, aparte de esta app. Lo ve solo quien te acompaña.",
+    );
+    expect(document.body).not.toHaveTextContent(/REVISIÓN LEGAL/i);
+  });
+
+  it("CP-B-02: los módulos sugeridos dicen sus sesiones, sin «1 a 1»", () => {
+    seedAccount();
+    setModule({ sessions: 4 });
+    openApp("#/check/resultado");
+    expect(
+      screen.getByText("4 sesiones individuales · en vivo"),
+    ).toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent(/1 a 1|~5 sesiones/);
   });
 
   it("CP-B-04: puede dejar el check para después y retomarlo desde el panel", async () => {
@@ -159,6 +231,22 @@ describe("Human Stack Check V1", () => {
       response_value: 1,
     });
     expect(lowestLayers(result.scores)).toEqual(["runtime", "api"]);
+  });
+
+  it("CP-B-06: con empate el resultado sugiere todas las capas más bajas", () => {
+    render(
+      <CheckResultView
+        result={buildResult(WALLET, responses([1, 1, 1, 1, 5, 5, 5, 5, 5, 5]))}
+        onOpenModule={vi.fn()}
+        onCatalog={vi.fn()}
+      />,
+    );
+    expect(
+      screen.getByText("Te sugerimos empezar por Runtime o API."),
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByText("Una capa para empezar a explorar"),
+    ).toHaveLength(2);
   });
 });
 

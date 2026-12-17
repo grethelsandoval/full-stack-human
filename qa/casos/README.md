@@ -21,7 +21,7 @@ Las secciones 4 a 8 se prueban en las 5 sesiones del módulo, de la primera a la
 | Sección                                    | Automáticos                                                                                                            | Manuales | Por escribir              | Bloqueados                |
 | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------- | ------------------------- |
 | 1. Crear cuenta / entrar                   | CP-A-02, CP-A-03, CP-A-04, CP-A-05, CP-A-06                                                                            | CP-A-01  | —                         | —                         |
-| 2. Cuestionario                            | CP-B-01 ⚠, CP-B-02 ⚠, CP-B-03, CP-B-04, CP-B-05, CP-B-06                                                             | —        | —                         | CP-B-07                   |
+| 2. Cuestionario                            | CP-B-01, CP-B-02, CP-B-03, CP-B-04, CP-B-05, CP-B-06                                                                   | —        | —                         | CP-B-07                   |
 | 3. Inscribirse a un programa (módulo)      | CP-D-01, CP-D-02, CP-D-03, CP-D-04, CP-D-05, CP-D-06 ⚠, CP-D-07 ⚠                                                    | —        | CP-D-08                   | —                         |
 | 4. Elegir horario                          | CP-F-02, CP-F-03 ⚠, CP-F-04, CP-F-05, CP-F-06, CP-F-07 ⚠, CP-F-08, CP-F-09 ⚠, CP-F-11                               | —        | CP-F-10                   | CP-F-01                   |
 | 5. Pagar la sesión                         | CP-G-01, CP-G-02, CP-G-03, CP-G-04, CP-G-05, CP-G-06, CP-G-10                                                          | CP-G-07  | CP-G-08, CP-G-09, CP-G-11 | —                         |
@@ -67,7 +67,7 @@ Es un sitio aparte, solo para psicólogas, con una base de datos exclusiva para 
 | Pacientes 1. Acceso                  | —           | —        | CP-Q-01, CP-Q-02, CP-Q-03, CP-Q-04 | —                |
 | Pacientes 2. Pruebas psicológicas    | —           | —        | CP-Q-06, CP-Q-08                   | CP-Q-05, CP-Q-07 |
 | Pacientes 3. Carpeta del paciente    | —           | —        | CP-Q-09, CP-Q-10, CP-Q-11, CP-Q-17 | —                |
-| Pacientes 4. Protección de los datos | —           | —        | CP-Q-12, CP-Q-13, CP-Q-14, CP-Q-15 | CP-Q-16          |
+| Pacientes 4. Protección de los datos | CP-Q-15     | —        | CP-Q-12, CP-Q-13, CP-Q-14          | CP-Q-16          |
 
 ## Colores del calendario
 
@@ -92,8 +92,6 @@ Es un sitio aparte, solo para psicólogas, con una base de datos exclusiva para 
 
 | Caso    | Qué pasa hoy                                                                                                                                                 |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| CP-B-01 | Hoy se pierden las respuestas, sin aviso                                                                                                                     |
-| CP-B-02 | Las 5 capas están bien; falta el aviso nuevo, cuyo texto sigue en consulta legal (Q-19)                                                                      |
 | CP-D-06 | La ficha usa los datos del módulo; faltan las pautas                                                                                                         |
 | CP-D-07 | Solo se ven el nombre y las iniciales                                                                                                                        |
 | CP-F-03 | La app no deja reprogramar con menos de 24 h ni registra faltas                                                                                              |

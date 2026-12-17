@@ -1,0 +1,15 @@
+/* Human Stack Check (tablero B). */
+
+/* El brillo de la introducción no debe desplazar la página a 375 px. */
+.fa-check-intro {
+  overflow-x: clip;
+}
+
+/* Reserva la línea de «Guardado» para que la pantalla no salte. */
+.fa-check-saved {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 1.5em;
+}
