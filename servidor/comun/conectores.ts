@@ -44,6 +44,11 @@ export interface Mensaje {
 
 export interface Correo {
   enviar(mensaje: Mensaje): Promise<void>;
+  /**
+   * `true` si no hay proveedor de correo (P10): no se llama a `enviar` y el
+   * aviso queda solo en la app.
+   */
+  readonly sinProveedor?: boolean;
 }
 
 export interface Archivo {
@@ -179,6 +184,16 @@ export function correoSimulado(): CorreoSimulado {
       }
     },
     fallar: (veces) => void (fallos = veces),
+  };
+}
+
+/** Sin proveedor de correo: nada sale. `enviar` falla si alguien lo llama. */
+export function correoApagado(): Correo {
+  return {
+    sinProveedor: true,
+    async enviar() {
+      throw new Error("No hay proveedor de correo configurado.");
+    },
   };
 }
 

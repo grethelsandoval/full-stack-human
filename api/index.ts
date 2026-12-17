@@ -1,7 +1,7 @@
 import {
   archivosApagados,
   archivosSimulados,
-  correoSimulado,
+  correoApagado,
   pasarelaApagada,
   pasarelaSimulada,
 } from "../servidor/comun/conectores.ts";
@@ -22,7 +22,8 @@ const conectores = {
     process.env.PAGOS_SIMULADOS === "si"
       ? pasarelaSimulada()
       : pasarelaApagada(),
-  correo: correoSimulado(),
+  // Sin proveedor elegido, el correo queda apagado (P10).
+  correo: correoApagado(),
   // Sin esto, la foto no se guarda en memoria: se diría que quedó y se perdería.
   archivos:
     process.env.ARCHIVOS_SIMULADOS === "si"

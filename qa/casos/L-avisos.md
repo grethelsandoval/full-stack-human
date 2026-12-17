@@ -4,8 +4,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-L-01 · Recordatorios
 
-- Estado: bloqueado
-- Motivo: La app todavía no envía avisos
+- Estado: automático
+- Resultado hoy: pasa en el servidor: recordatorios 24 h y 1 h antes, con la hora en la zona de quien los recibe
+- Prueba: `servidor/avisos.test.ts`
 - Prioridad: media
 - Sección del recorrido: ninguna
 - Relacionado: R-L-03
