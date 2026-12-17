@@ -33,15 +33,20 @@ import {
 } from "../bookings";
 import { MEET_OPENS_MINUTES, RESCHEDULE_NOTICE_HOURS } from "../config";
 import { formatDay, formatShort, formatTime, offsetLabel } from "../scheduling";
+import { formatear } from "../../dominio/pagos";
+import { STELLAR_EXPERT } from "../config";
 import { formatAmount } from "../stellar";
 import {
   Avatar,
+  ExplorerLink,
+  Hash,
   IconCredencial,
   Kv,
   Label,
   Segments,
   Spinner,
   TopBar,
+  TxLink,
 } from "../ui";
 import "../estilos/sesion.css";
 
@@ -52,25 +57,51 @@ export interface ConfirmState {
   error: string | null;
 }
 
+function textoMonto(booking: Booking) {
+  if (booking.moneda === "BOB" || booking.moneda === "ARS") {
+    return formatear({
+      centavos: Math.round(booking.amount * 100),
+      moneda: booking.moneda,
+    });
+  }
+  return `${formatAmount(booking.amount)} USDC`;
+}
+
 /** Lo que el pago muestra en el ticket mientras sigue protegido. */
 function PaymentStatus({ booking }: { booking: Booking }) {
-  const amount = `${formatAmount(booking.amount)} USDC`;
+  const amount = textoMonto(booking);
+  const conMoneda = booking.moneda === "BOB" || booking.moneda === "ARS";
   const copy: Partial<
     Record<Booking["status"], { title: string; body: string }>
-  > = {
-    created: {
-      title: "Falta completar el pago",
-      body: "La reserva existe, pero todavía no recibimos tu pago.",
-    },
-    funded: {
-      title: `${amount} retenidos en escrow`,
-      body: "Tu pago está protegido. Se libera cuando tu profesional inicia la sesión y tú confirmas al terminar.",
-    },
-    disputed: {
-      title: "Sesión en disputa",
-      body: "El pago sigue protegido mientras el equipo de Full Stack Human revisa lo que pasó.",
-    },
-  };
+  > = conMoneda
+    ? {
+        created: {
+          title: "Falta terminar el pago",
+          body: "El horario sigue guardado. Continúa el mismo pago.",
+        },
+        funded: {
+          title: `${amount} protegidos`,
+          body: "Tu pago quedó retenido. Se libera a tu profesional cuando confirmes la sesión.",
+        },
+        disputed: {
+          title: "Sesión en revisión",
+          body: "El pago sigue protegido mientras el equipo lo revisa.",
+        },
+      }
+    : {
+        created: {
+          title: "Falta completar el pago",
+          body: "La reserva existe, pero todavía no recibimos tu pago.",
+        },
+        funded: {
+          title: `${amount} retenidos en escrow`,
+          body: "Tu pago está protegido. Se libera cuando tu profesional inicia la sesión y tú confirmas al terminar.",
+        },
+        disputed: {
+          title: "Sesión en disputa",
+          body: "El pago sigue protegido mientras el equipo de Full Stack Human revisa lo que pasó.",
+        },
+      };
   const text = copy[booking.status];
   if (!text) return null;
   return (
@@ -86,6 +117,11 @@ function PaymentStatus({ booking }: { booking: Booking }) {
           <p className="fa-sm fa-muted fa-mt-4">{text.body}</p>
         </div>
       </div>
+      {conMoneda ? null : (
+        <ExplorerLink href={`${STELLAR_EXPERT}/contract/${booking.contractId}`}>
+          Ver escrow en el explorador
+        </ExplorerLink>
+      )}
     </div>
   );
 }
@@ -821,6 +857,7 @@ export function Released({
   onHome: () => void;
   onClaim: () => void;
 }) {
+  const hash = booking.txHashes.release;
   return (
     <main className="fa-main fa-glow-mint">
       <div className="fa-flow">
@@ -841,7 +878,14 @@ export function Released({
             <Kv k="Estado">
               <span className="fa-mint">Liberado</span>
             </Kv>
+            <Kv k="Monto">{textoMonto(booking)}</Kv>
+            {hash && (
+              <Kv k="Transacción">
+                <Hash value={hash} />
+              </Kv>
+            )}
           </dl>
+          {hash && <TxLink hash={hash} />}
           <div className="fa-row fa-between fa-mt-24">
             <Label>Tu módulo</Label>
             <span className="fa-mono fa-xs fa-muted">

@@ -1,345 +1,490 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
-  Check,
-  CreditCard,
-  Droplets,
-  Lock,
-  RefreshCw,
-  Users,
-  Wallet,
-} from "lucide-react";
-import type { TrainingModule } from "../catalog";
-import { NETWORK, SESSION_PRICE_USD, USDC } from "../config";
+  type Alcance,
+  formatear,
+  type Moneda,
+  type Monto,
+  total as totalDe,
+} from "../../dominio/pagos";
+import { Boton } from "../../ui";
 import { formatShort } from "../scheduling";
-import { formatAmount, hasEnoughUsdc } from "../stellar";
-import type { WalletState } from "../useWallet";
-import {
-  Alert,
-  CopyButton,
-  IconBlockchain,
-  Kv,
-  Label,
-  Spinner,
-  TopBar,
-  TxLink,
-} from "../ui";
+import { TopBar } from "../ui";
+import "../estilos/pagar.css";
 
-export type PayStep = "idle" | "deploy" | "fund";
+export type PayStep =
+  | "idle"
+  | "procesando"
+  | "listo"
+  | "rechazado"
+  | "a_medias"
+  | "horario_perdido";
 
 export interface PayState {
   step: PayStep;
   error: string | null;
 }
 
-const PAY_LABELS: Record<PayStep, string> = {
-  idle: `Pagar ${formatAmount(SESSION_PRICE_USD)} USDC`,
-  deploy: "Firma 1 de 2 · preparando tu escrow…",
-  fund: "Firma 2 de 2 · depositando en el escrow…",
+export interface MedioVista {
+  id: string;
+  nombre: string;
+  detalle: string;
+}
+
+export interface CreditoVista {
+  centavos: number;
+  moneda: Moneda;
+  alcance: Alcance;
+}
+
+const PASOS = [
+  "Así cuidamos tu pago",
+  "Qué quieres pagar",
+  "Con qué pagas",
+  "Listo",
+];
+
+const CUIDADO = [
+  ["Pagas", "Con el medio que ya usas."],
+  ["Queda retenido", "Nadie lo recibe todavía."],
+  ["Confirmas tu sesión", "Desde tu perfil, al terminar."],
+  ["Se libera", "Recién ahí lo recibe tu profesional."],
+];
+
+const NOMBRE_MONEDA: Record<Moneda, string> = {
+  BOB: "Bolivianos (Bs)",
+  ARS: "Pesos argentinos (ARS)",
 };
 
-function EscrowFlow() {
-  const steps = [
-    { icon: <Wallet size={18} />, label: "Pagas" },
-    { icon: <Lock size={18} />, label: "Queda retenido" },
-    { icon: <Users size={18} />, label: "Ambas confirman" },
-    { icon: <Check size={18} />, label: "Se libera", done: true },
-  ];
-  return (
-    <ol className="fa-flowline" aria-label="Cómo protege tu pago el escrow">
-      {steps.map((step) => (
-        <li key={step.label}>
-          <span className={`fa-flowline-dot ${step.done ? "is-done" : ""}`}>
-            {step.icon}
-          </span>
-          {step.label}
-        </li>
-      ))}
-    </ol>
-  );
+function minutosQueQuedan(venceEn: string, ahora: Date) {
+  const minutos = Math.ceil((Date.parse(venceEn) - ahora.getTime()) / 60_000);
+  if (minutos <= 0) return "Tu horario ya no está reservado";
+  return minutos === 1 ? "Queda 1 minuto" : `Quedan ${minutos} minutos`;
 }
 
 export default function Payment({
-  module,
-  sessionNumber,
-  sessionAt,
-  timezone,
-  wallet,
-  pay,
-  escrowConfigured,
+  titulo,
+  modulo,
+  sesion,
+  sesiones,
+  cuando,
+  zona,
+  profesional,
+  precios,
+  saldo,
+  medios,
+  venceEn,
+  ahora,
+  estado,
+  credito,
+  reanudar,
+  puedeCompleto,
   onBack,
-  onPay,
-  onTopUp,
+  onPagar,
+  onContinuar,
+  onRecargar,
+  onElegirOtro,
+  onConfirmarHorario,
+  onVerSesion,
 }: {
-  module: TrainingModule;
-  sessionNumber: number;
-  sessionAt: Date;
-  timezone: string;
-  wallet: WalletState;
-  pay: PayState;
-  escrowConfigured: boolean;
+  titulo: string;
+  modulo: string;
+  sesion: number;
+  sesiones: number;
+  cuando: Date;
+  zona: string;
+  profesional: string;
+  precios: readonly Monto[];
+  saldo: Monto | null;
+  medios: readonly MedioVista[];
+  venceEn: string | null;
+  ahora: Date;
+  estado: PayState;
+  credito: CreditoVista | null;
+  reanudar: boolean;
+  puedeCompleto: boolean;
   onBack: () => void;
-  onPay: () => void;
-  onTopUp: () => void;
+  onPagar: (eleccion: {
+    moneda: Moneda;
+    alcance: Alcance;
+    medio: string;
+  }) => void;
+  onContinuar: () => void;
+  onRecargar: () => void;
+  onElegirOtro: () => void;
+  onConfirmarHorario: () => void;
+  onVerSesion: () => void;
 }) {
-  const enough = hasEnoughUsdc(wallet.balances, SESSION_PRICE_USD);
-  const missing = Math.max(
-    0,
-    SESSION_PRICE_USD - Number.parseFloat(wallet.balances.usdc || "0"),
+  const [paso, setPaso] = useState(1);
+  const [moneda, setMoneda] = useState<Moneda>(precios[0]?.moneda ?? "BOB");
+  const [alcance, setAlcance] = useState<Alcance>("sesion");
+  const [medio, setMedio] = useState(medios[0]?.id ?? "tarjeta");
+  const precio = precios.find((item) => item.moneda === moneda) ?? null;
+  const monto =
+    precio &&
+    totalDe({
+      precio,
+      sesiones,
+      alcance: puedeCompleto ? alcance : "sesion",
+    });
+  const cubre =
+    saldo && monto && saldo.moneda === monto.moneda ? saldo.centavos : null;
+  const faltan =
+    monto && cubre !== null && cubre < monto.centavos
+      ? { centavos: monto.centavos - cubre, moneda: monto.moneda }
+      : null;
+  const procesando = estado.step === "procesando";
+  const vista =
+    precios.length === 0
+      ? "pausa"
+      : estado.step === "listo"
+        ? "listo"
+        : estado.step === "horario_perdido"
+          ? "perdido"
+          : estado.step === "rechazado"
+            ? "rechazado"
+            : estado.step === "a_medias" || (reanudar && estado.step === "idle")
+              ? "medias"
+              : credito
+                ? "confirmar"
+                : "pasos";
+
+  function pagar() {
+    if (!monto || procesando) return;
+    if (medio === "saldo" && faltan) {
+      onRecargar();
+      return;
+    }
+    onPagar({
+      moneda,
+      alcance: puedeCompleto ? alcance : "sesion",
+      medio,
+    });
+  }
+
+  const resumen = monto && (
+    <section className="fa-pagar-resumen" aria-label="Resumen">
+      <h2>Resumen</h2>
+      <dl>
+        <dt>Módulo</dt>
+        <dd>{modulo}</dd>
+        <dt>Sesión</dt>
+        <dd>
+          {sesion} de ~{sesiones}
+        </dd>
+        <dt>Fecha</dt>
+        <dd>{formatShort(cuando, zona)}</dd>
+        <dt>Psicóloga</dt>
+        <dd>{profesional}</dd>
+        <dt>Total</dt>
+        <dd>{formatear(monto)}</dd>
+        {credito && (
+          <>
+            <dt>Ya pagado</dt>
+            <dd>
+              {formatear({ centavos: credito.centavos, moneda: credito.moneda })}
+            </dd>
+          </>
+        )}
+      </dl>
+    </section>
   );
-  const busy = pay.step !== "idle";
+
+  const tiempo = venceEn && vista !== "listo" && (
+    <p role="status" aria-label="Tiempo de reserva">
+      Tu horario queda reservado 15 minutos. {minutosQueQuedan(venceEn, ahora)}.
+    </p>
+  );
+
+  let cuerpo: ReactNode;
+  if (vista === "pausa") {
+    cuerpo = (
+      <>
+        <h1>Los pagos están en pausa</h1>
+        <p>
+          Por ahora no podemos recibir pagos. No se te cobró nada y tu horario
+          sigue guardado hasta que vuelvan las monedas.
+        </p>
+        <div className="fa-pagar-acciones">
+          <Boton variante="secundario" onClick={onBack}>
+            Volver
+          </Boton>
+        </div>
+      </>
+    );
+  } else if (vista === "medias") {
+    cuerpo = (
+      <>
+        <h1>Tu pago quedó a la mitad</h1>
+        <p>
+          Se cortó antes de terminar. Guardamos tu horario: continúa el mismo
+          pago, sin crear otra reserva ni pagar dos veces.
+        </p>
+        <div className="fa-pagar-acciones">
+          <Boton onClick={onContinuar} ocupado={procesando}>
+            Continuar mi pago
+          </Boton>
+        </div>
+      </>
+    );
+  } else if (vista === "rechazado") {
+    cuerpo = (
+      <>
+        <h1>No pudimos procesar tu pago</h1>
+        <p>
+          Tu banco rechazó la tarjeta. Puedes intentarlo de nuevo o usar otro
+          medio.
+        </p>
+        <p>
+          <b>No se te cobró nada</b> y la sesión no se reservó.
+        </p>
+        <div className="fa-pagar-acciones">
+          <Boton onClick={pagar} ocupado={procesando}>
+            Reintentar
+          </Boton>
+          <Boton variante="secundario" onClick={() => setPaso(2)}>
+            Usar otro medio
+          </Boton>
+        </div>
+      </>
+    );
+  } else if (vista === "perdido") {
+    cuerpo = (
+      <>
+        <h1>Este horario ya no está</h1>
+        <p>
+          Tu pago quedó protegido. Elige otro horario: no se te cobra de nuevo.
+        </p>
+        <div className="fa-pagar-acciones">
+          <Boton onClick={onElegirOtro}>Elegir otro horario</Boton>
+        </div>
+      </>
+    );
+  } else if (vista === "confirmar") {
+    cuerpo = (
+      <>
+        <h1>Tu pago quedó protegido</h1>
+        <p>Confirma este horario. No se te cobra otra vez.</p>
+        <div className="fa-pagar-acciones">
+          <Boton onClick={onConfirmarHorario}>Confirmar este horario</Boton>
+        </div>
+      </>
+    );
+  } else if (vista === "listo") {
+    cuerpo = (
+      <>
+        <h1>
+          {alcance === "completo" && puedeCompleto
+            ? "Módulo pagado y primera sesión agendada"
+            : "Sesión agendada y pagada"}
+        </h1>
+        <p>Tu pago quedó retenido</p>
+        <p>Se libera a tu profesional cuando confirmes la sesión.</p>
+        <div className="fa-pagar-acciones">
+          <Boton onClick={onVerSesion}>Ver mi sesión</Boton>
+        </div>
+      </>
+    );
+  } else if (paso === 1) {
+    cuerpo = (
+      <>
+        <h1>Así cuidamos tu pago</h1>
+        <p>
+          Tu profesional lo recibe cuando confirmas la sesión, o si no
+          respondes en 48 horas.
+        </p>
+        <ol className="fa-pagar-cuidado" aria-label="Cómo cuida tu pago">
+          {CUIDADO.map(([nombre, detalle], indice) => (
+            <li key={nombre} className="fa-pagar-paso">
+              <b className="fa-pagar-numero">{indice + 1}</b>
+              <span>
+                <b>{nombre}</b>
+                {detalle}
+              </span>
+            </li>
+          ))}
+        </ol>
+        <p className="fa-pagar-nota">
+          ¿Algo salió mal? Puedes reportarlo y tu pago queda congelado hasta
+          que el equipo lo revise.
+        </p>
+        <Boton onClick={() => setPaso(2)}>Continuar</Boton>
+      </>
+    );
+  } else if (paso === 2) {
+    cuerpo = (
+      <>
+        <h1>¿Qué quieres pagar?</h1>
+        <p>
+          Cada sesión cuesta lo mismo en todos los módulos. Lo que ya pagaste
+          conserva su precio y su moneda.
+        </p>
+        <div className="fa-pagar-monedas" role="group" aria-label="Moneda">
+          {precios.map((item) => (
+            <button
+              key={item.moneda}
+              type="button"
+              aria-pressed={item.moneda === moneda}
+              onClick={() => setMoneda(item.moneda)}
+            >
+              {NOMBRE_MONEDA[item.moneda]}
+            </button>
+          ))}
+        </div>
+        <div role="group" aria-label="Qué quieres pagar" className="fa-pagar-opciones">
+          <button
+            type="button"
+            className="fa-pagar-opcion"
+            aria-pressed={alcance === "sesion"}
+            onClick={() => setAlcance("sesion")}
+          >
+            <span>
+              <b>Solo esta sesión</b>
+              {precio ? formatear(precio) : "Por definir"}
+              <span className="fa-pagar-nota">
+                Pagas la siguiente cuando la agendes.
+              </span>
+            </span>
+          </button>
+          {puedeCompleto && precio && (
+            <button
+              type="button"
+              className="fa-pagar-opcion"
+              aria-pressed={alcance === "completo"}
+              onClick={() => setAlcance("completo")}
+            >
+              <span>
+                <b>Módulo completo · {sesiones} sesiones</b>
+                {formatear(
+                  totalDe({ precio, sesiones, alcance: "completo" }),
+                )}
+                <span className="fa-pagar-nota">
+                  Pagas una sola vez. Se libera una parte por cada sesión que
+                  completas.
+                </span>
+              </span>
+            </button>
+          )}
+        </div>
+        <Boton onClick={() => setPaso(3)}>Elegir cómo pagar</Boton>
+      </>
+    );
+  } else {
+    cuerpo = (
+      <>
+        <h1>¿Cómo quieres pagar?</h1>
+        <p>Los costos de la transacción los cubre Full Stack Human.</p>
+        <div role="group" aria-label="Medio de pago" className="fa-pagar-medios">
+          {medios.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className="fa-pagar-medio"
+              aria-pressed={item.id === medio}
+              onClick={() => setMedio(item.id)}
+            >
+              <span>
+                <b>{item.nombre}</b>
+                {item.id === "saldo" && saldo
+                  ? `Disponible: ${formatear(saldo)}`
+                  : item.detalle}
+              </span>
+            </button>
+          ))}
+        </div>
+        {procesando && (
+          <p role="status">
+            Protegiendo tu pago… No cierres esta ventana. Tarda unos segundos.
+          </p>
+        )}
+        <div className="fa-pagar-acciones">
+          {medio === "saldo" && faltan ? (
+            <Boton onClick={onRecargar}>Recargar</Boton>
+          ) : (
+            <Boton onClick={pagar} ocupado={procesando} disabled={!monto}>
+              Pagar {monto ? formatear(monto) : ""}
+            </Boton>
+          )}
+        </div>
+      </>
+    );
+  }
 
   return (
     <main className="fa-main">
       <TopBar
-        title={`Paga tu sesión ${sessionNumber}`}
-        step="2 / 2"
-        onBack={busy ? undefined : onBack}
+        title={titulo}
+        onBack={procesando ? undefined : onBack}
       />
-      <div className="fa-flow">
-        <div className="fa-flow-body">
-          <dl className="fa-card fa-card--list">
-            <Kv k="Módulo">{module.skill}</Kv>
-            <Kv k="Sesión">
-              {sessionNumber} de ~{module.sessions}
-            </Kv>
-            <Kv k="Fecha">{formatShort(sessionAt, timezone)}</Kv>
-            <Kv k="Psicóloga">{module.psychologist.name}</Kv>
-            <Kv k={<span className="fa-text">Total</span>}>
-              <span className="fa-amount">
-                {formatAmount(SESSION_PRICE_USD)}
-              </span>{" "}
-              <span className="fa-mono fa-sm fa-muted">USDC</span>
-              <span className="fa-xs fa-muted fa-block fa-regular">
-                gas incluido
-              </span>
-            </Kv>
-          </dl>
-
-          <Label as="h2">
-            <span className="fa-block fa-mt-24">
-              Cómo protege tu pago el escrow
-            </span>
-          </Label>
-          <EscrowFlow />
-
-          <div className="fa-card fa-card--tight fa-row fa-between fa-mt-24">
+      <div className="fa-pagar">
+        {vista === "pausa" ? (
+          cuerpo
+        ) : (
+          <div className="fa-pagar-cuerpo">
+            {resumen}
             <div>
-              <p className="fa-xs fa-muted">Tu saldo</p>
-              <p className="fa-balance">
-                {formatAmount(wallet.balances.usdc)}{" "}
-                <span className="fa-mono fa-sm fa-muted">USDC</span>
-              </p>
+              <ol className="fa-pagar-pasos" aria-label="Pasos del pago">
+                {PASOS.map((nombre, indice) => (
+                  <li
+                    key={nombre}
+                    aria-current={
+                      vista === "pasos" && paso === indice + 1
+                        ? "step"
+                        : undefined
+                    }
+                  >
+                    {indice + 1}. {nombre}
+                  </li>
+                ))}
+              </ol>
+              {tiempo}
+              {faltan && saldo && monto && (
+                <p role="status" aria-label="Saldo insuficiente">
+                  Tienes <b>{formatear(saldo)}</b> y el total es{" "}
+                  <b>{formatear(monto)}</b>. Te faltan <b>{formatear(faltan)}</b>
+                  : puedes recargar solo eso.
+                </p>
+              )}
+              {vista === "pasos" && paso === 1 && faltan && (
+                <div className="fa-pagar-acciones">
+                  <Boton variante="secundario" onClick={onRecargar}>
+                    Recargar
+                  </Boton>
+                </div>
+              )}
+              {cuerpo}
             </div>
-            <button
-              type="button"
-              className="fa-iconbtn"
-              aria-label="Actualizar saldo"
-              onClick={() => void wallet.refresh()}
-            >
-              {wallet.loading ? <Spinner /> : <RefreshCw size={20} />}
-            </button>
           </div>
-
-          <div className="fa-stack fa-mt-12">
-            {!enough && (
-              <Alert tone="warn">
-                Te faltan <b>{formatAmount(missing)} USDC</b> para pagar esta
-                sesión.
-              </Alert>
-            )}
-            {!escrowConfigured && (
-              <Alert tone="error">
-                Falta configurar <code>VITE_TRUSTLESS_WORK_API_KEY</code>; el
-                pago al escrow no está disponible.
-              </Alert>
-            )}
-            {busy && (
-              <Alert tone="info">
-                Confirma cada firma con tu passkey. No cierres esta pantalla.
-              </Alert>
-            )}
-            {pay.error && <Alert tone="error">{pay.error}</Alert>}
-          </div>
-        </div>
-        <div className="fa-cta">
-          {enough ? (
-            <button
-              type="button"
-              className="fa-btn fa-btn--primary"
-              disabled={busy || !escrowConfigured}
-              onClick={onPay}
-            >
-              {busy ? <Spinner /> : <Lock size={20} />}
-              {PAY_LABELS[pay.step]}
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="fa-btn fa-btn--primary"
-              onClick={onTopUp}
-            >
-              Recarga tu saldo
-            </button>
-          )}
-        </div>
+        )}
       </div>
     </main>
   );
 }
 
-export function TopUp({
-  wallet,
-  sessions,
+export function Recarga({
+  faltan,
   onBack,
+  onConfirmar,
 }: {
-  wallet: WalletState;
-  /** Sesiones del módulo que se va a pagar. */
-  sessions: number;
+  faltan: Monto | null;
   onBack: () => void;
+  onConfirmar: () => void;
 }) {
-  const [amount, setAmount] = useState(6);
-  const enough = hasEnoughUsdc(wallet.balances, SESSION_PRICE_USD);
-  const trustline = wallet.balances.hasUsdcTrustline;
-
   return (
     <main className="fa-main">
       <TopBar title="Recarga tu saldo" onBack={onBack} />
-      <div className="fa-flow">
-        <div className="fa-flow-body">
-          <Label as="h2">¿Cuánto quieres recargar?</Label>
-          <div className="fa-chips fa-mt-12" role="group" aria-label="Monto">
-            {[3, 6, 15].map((value) => (
-              <button
-                key={value}
-                type="button"
-                className={`fa-chip ${amount === value ? "is-on" : ""}`}
-                aria-pressed={amount === value}
-                onClick={() => setAmount(value)}
-              >
-                {value} USDC
-              </button>
-            ))}
-          </div>
-          <p className="fa-xs fa-muted fa-mt-8">
-            {SESSION_PRICE_USD * sessions} USDC cubre un módulo completo (~
-            {sessions} sesiones).
-          </p>
-
-          <Label as="h2">
-            <span className="fa-block fa-mt-24">Método</span>
-          </Label>
-          <div className="fa-stack fa-mt-12">
-            <div className="fa-option fa-option--tall is-selected">
-              <span className="fa-mint">
-                <IconBlockchain />
-              </span>
-              <span>
-                <b className="fa-block">Deposita USDC desde otra wallet</b>
-                <span className="fa-xs fa-muted">
-                  Solo USDC en la red Stellar.
-                </span>
-              </span>
-            </div>
-            <div
-              className="fa-option fa-option--tall is-disabled"
-              aria-disabled="true"
-            >
-              <span className="fa-muted">
-                <CreditCard size={24} />
-              </span>
-              <span>
-                <b className="fa-block">Compra USDC con tarjeta</b>
-                <span className="fa-tbd">[PROVEEDOR POR COMPLETAR]</span>
-              </span>
-            </div>
-          </div>
-
-          {wallet.address && (
-            <div className="fa-card fa-card--tight fa-mt-16">
-              <p className="fa-xs fa-muted">Tu dirección</p>
-              <p className="fa-mono fa-sm fa-break fa-mt-4">{wallet.address}</p>
-              <div className="fa-mt-12">
-                <CopyButton
-                  value={wallet.address}
-                  label="Copiar dirección"
-                  className="fa-btn fa-btn--secondary"
-                />
-              </div>
-            </div>
-          )}
-
-          <div className="fa-stack fa-mt-12">
-            {!trustline && (
-              <Alert tone="info">
-                Antes de recibir USDC, activa USDC en tu wallet (una firma, una
-                sola vez).
-              </Alert>
-            )}
-            {wallet.notice && <Alert tone="ok">{wallet.notice}</Alert>}
-            {wallet.error && <Alert tone="error">{wallet.error}</Alert>}
-            {wallet.lastTx && (
-              <TxLink
-                hash={wallet.lastTx.hash}
-                label={`${wallet.lastTx.label}: ver transacción`}
-              />
-            )}
-          </div>
-
-          <div className="fa-card fa-card--tight fa-row fa-between fa-mt-16">
-            <div>
-              <p className="fa-xs fa-muted">Tu saldo</p>
-              <p className="fa-balance">
-                {formatAmount(wallet.balances.usdc)}{" "}
-                <span className="fa-mono fa-sm fa-muted">USDC</span>
-              </p>
-            </div>
-            <button
-              type="button"
-              className="fa-btn fa-btn--secondary fa-btn--inline"
-              onClick={() => void wallet.refresh()}
-            >
-              {wallet.loading ? <Spinner /> : <RefreshCw size={18} />}
-              Actualizar
-            </button>
-          </div>
-          <p className="fa-xs fa-muted fa-mt-8">
-            Tu saldo se actualiza cuando llega el depósito.
-          </p>
-        </div>
-
-        <div className="fa-cta">
-          {enough ? (
-            <button
-              type="button"
-              className="fa-btn fa-btn--primary"
-              onClick={onBack}
-            >
-              Volver al pago
-            </button>
-          ) : !trustline ? (
-            <button
-              type="button"
-              className="fa-btn fa-btn--primary"
-              disabled={wallet.task !== "idle"}
-              onClick={() => void wallet.enableUsdc()}
-            >
-              {wallet.task === "trustline" && <Spinner />}
-              Activar USDC en mi wallet
-            </button>
-          ) : NETWORK === "testnet" ? (
-            <button
-              type="button"
-              className="fa-btn fa-btn--primary"
-              disabled={wallet.task !== "idle"}
-              onClick={() => void wallet.claimUsdc()}
-            >
-              {wallet.task === "faucet" ? <Spinner /> : <Droplets size={20} />}
-              Obtener USDC de prueba
-            </button>
-          ) : null}
-          <p className="fa-xs fa-muted fa-center">
-            Estás en {USDC.label}: sin dinero real.
-          </p>
+      <div className="fa-pagar">
+        <h1>Recarga la diferencia</h1>
+        <p>
+          {faltan
+            ? `El proveedor suma ${formatear(faltan)} a tu saldo.`
+            : "Tu saldo ya cubre este pago."}{" "}
+          Aquí no escribimos ni guardamos datos de tarjeta.
+        </p>
+        <div className="fa-pagar-acciones">
+          {faltan && <Boton onClick={onConfirmar}>Recargar {formatear(faltan)}</Boton>}
+          <Boton variante="secundario" onClick={onBack}>
+            Volver al pago
+          </Boton>
         </div>
       </div>
     </main>

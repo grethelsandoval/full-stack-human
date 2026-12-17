@@ -1,5 +1,5 @@
 import { OPORTUNIDADES } from "../dominio/faltas";
-import type { Alcance } from "../dominio/pagos";
+import type { Alcance, Moneda } from "../dominio/pagos";
 import { findModule } from "./catalog";
 import { reglaReprogramar } from "./scheduling";
 import {
@@ -30,6 +30,8 @@ export interface Booking {
   contractId: string;
   engagementId: string;
   amount: number;
+  /** Moneda con la que se pagó. Sin ella, es un pago viejo de la prueba. */
+  moneda?: Moneda;
   sessionAt: string;
   timezone: string;
   status: BookingStatus;

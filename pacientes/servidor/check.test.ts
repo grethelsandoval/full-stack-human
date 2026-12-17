@@ -61,57 +61,65 @@ const leer = async (entorno: Entorno, paseDado?: string) =>
     cabeceras(paseDado ?? (await pase())),
   );
 
-/** Filas de todas las tablas de una base, como texto. */
+/** Filas de todas las tablas de una base, como texto. El volcado va en una consulta. */
 async function todoComoTexto(db: Db): Promise<string[]> {
   const tablas = await db.consultar<{ tabla: string }>(
     `select table_name as tabla from information_schema.tables
       where table_schema = 'public' and table_type = 'BASE TABLE'`,
   );
-  const filas: string[] = [];
-  for (const { tabla } of tablas) {
-    const leidas = await db.consultar<{ fila: string }>(
-      `select t::text as fila from ${tabla} t`,
-    );
-    filas.push(...leidas.map((l) => `${tabla}: ${l.fila}`));
-  }
-  return filas;
+  if (tablas.length === 0) return [];
+  const uniones = tablas
+    .map(({ tabla }) => {
+      const citada = `"${tabla.replaceAll('"', '""')}"`;
+      const etiqueta = tabla.replaceAll("'", "''");
+      return `select '${etiqueta}: ' || t::text as fila from ${citada} t`;
+    })
+    .join(" union all ");
+  const leidas = await db.consultar<{ fila: string }>(uniones);
+  return leidas.map((l) => l.fila);
 }
 
 describe("check en el sitio de pacientes", () => {
-  it("CP-B-07 · Dónde se guardan las respuestas", async () => {
-    const app = await crearEntornoApp();
-    const persona = await crearPersona(app.contexto.db);
-    const { cuerpo: dePase } = await app
-      .como({ id: persona.id, correo: persona.correo!, rol: "builder" })
-      .pedir("POST", "/api/pase-check");
+  // Las dos bases a la vez. Con la suite en paralelo, en un equipo cargado
+  // los 30 s de siempre no alcanzan para levantarlas.
+  it(
+    "CP-B-07 · Dónde se guardan las respuestas",
+    async () => {
+      const app = await crearEntornoApp();
+      const persona = await crearPersona(app.contexto.db);
+      const { cuerpo: dePase } = await app
+        .como({ id: persona.id, correo: persona.correo!, rol: "builder" })
+        .pedir("POST", "/api/pase-check");
 
-    const pacientes = await crearEntorno();
-    const respuesta = await enviar(pacientes, RESPUESTAS, dePase.pase);
-    expect(respuesta.estado).toBe(200);
-    expect(respuesta.cuerpo).toEqual({
-      version: "hsc-v1",
-      respuestas: RESPUESTAS,
-      resultado: { runtime: 6, api: 6, merge: 6, firewall: 6, fork: 6 },
-      completado_en: "2026-12-17T12:00:00.000Z",
-    });
+      const pacientes = await crearEntorno();
+      const respuesta = await enviar(pacientes, RESPUESTAS, dePase.pase);
+      expect(respuesta.estado).toBe(200);
+      expect(respuesta.cuerpo).toEqual({
+        version: "hsc-v1",
+        respuestas: RESPUESTAS,
+        resultado: { runtime: 6, api: 6, merge: 6, firewall: 6, fork: 6 },
+        completado_en: "2026-12-17T12:00:00.000Z",
+      });
 
-    // Las respuestas están en esta base, con el código del builder.
-    const [check] = await pacientes.contexto.db.consultar<{
-      respuestas: number[];
-    }>("select respuestas from checks where codigo = $1", [
-      persona.codigo_paciente,
-    ]);
-    expect(check.respuestas).toEqual(RESPUESTAS);
+      // Las respuestas están en esta base, con el código del builder.
+      const [check] = await pacientes.contexto.db.consultar<{
+        respuestas: number[];
+      }>("select respuestas from checks where codigo = $1", [
+        persona.codigo_paciente,
+      ]);
+      expect(check.respuestas).toEqual(RESPUESTAS);
 
-    // Y en ninguna tabla de la app.
-    const enLaApp = (await todoComoTexto(app.contexto.db)).filter(
-      (fila) =>
-        fila.includes(RESPUESTAS.join(",")) ||
-        fila.includes(RESPUESTAS.join(", ")) ||
-        fila.includes("hsc-v1"),
-    );
-    expect(enLaApp).toEqual([]);
-  });
+      // Y en ninguna tabla de la app.
+      const enLaApp = (await todoComoTexto(app.contexto.db)).filter(
+        (fila) =>
+          fila.includes(RESPUESTAS.join(",")) ||
+          fila.includes(RESPUESTAS.join(", ")) ||
+          fila.includes("hsc-v1"),
+      );
+      expect(enLaApp).toEqual([]);
+    },
+    120_000,
+  );
 
   it("CP-B-05 · Repetir el check", async () => {
     const entorno = await crearEntorno();

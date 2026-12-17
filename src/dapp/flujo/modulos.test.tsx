@@ -11,6 +11,7 @@ import {
   setModule,
 } from "./preparar";
 import { moduleProgress, saveBooking } from "../bookings";
+import { guardarPreciosLocales } from "../datos/pagos";
 import { catalog, findModule, layerLabel } from "../catalog";
 import Catalog from "../screens/Catalog";
 import ModuleDetail from "../screens/ModuleDetail";
@@ -104,14 +105,18 @@ describe("3 · Inscribirse a un programa (módulo)", () => {
   });
 
   it("CP-D-04: del catálogo a la inscripción; el módulo queda «En curso»", async () => {
+    guardarPreciosLocales([{ centavos: 300, moneda: "BOB" }]);
     const user = openApp("#/modulos");
     await user.click(button(/Manejo del enfado/));
     await user.click(button("Agenda tu primera sesión"));
     await scheduleAndReachPayment(user);
+    await user.click(button("Continuar"));
+    await user.click(button("Elegir cómo pagar"));
     await user.click(button(/^Pagar/));
     expect(
       await screen.findByText("Sesión agendada y pagada"),
     ).toBeInTheDocument();
+    await user.click(button("Ver mi sesión"));
     await user.click(button("Módulos"));
     expect(button(/Manejo del enfado/)).toHaveTextContent("En curso · 0 de 5");
   });
