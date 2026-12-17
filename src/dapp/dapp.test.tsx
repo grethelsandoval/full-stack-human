@@ -130,7 +130,7 @@ describe("Human Stack Check V1", () => {
     ]);
   });
 
-  it("scores each dimension as the sum of its two items (2–10), without a global score", () => {
+  it("CP-B-02: scores each dimension as the sum of its two items (2–10), without a global score", () => {
     const scores = scoreResponses(responses([4, 4, 3, 3, 4, 3, 2, 3, 4, 4]));
     expect(scores).toEqual({
       runtime: 8,
@@ -142,7 +142,7 @@ describe("Human Stack Check V1", () => {
     expect(Object.keys(scores)).not.toContain("global");
   });
 
-  it("stores every individual response and reports ties as several focus layers", () => {
+  it("CP-B-06: stores every individual response and reports ties as several focus layers", () => {
     const result = buildResult(
       WALLET,
       responses([1, 1, 1, 1, 5, 5, 5, 5, 5, 5]),
@@ -166,7 +166,7 @@ describe("catálogo", () => {
     ]);
   });
 
-  it("gives every psychologist her own Meet room", () => {
+  it("CP-H-03: gives every psychologist her own Meet room", () => {
     for (const module of catalog)
       expect(module.psychologist.meetUrl).toMatch(
         /^https:\/\/meet\.google\.com\/[a-z]{3}-[a-z]{4}-[a-z]{3}$/,
@@ -247,7 +247,7 @@ describe("sesiones y escrow", () => {
     });
   });
 
-  it("tracks module progress until every session is released", () => {
+  it("CP-F-05: tracks module progress until every session is released", () => {
     const released = Array.from({ length: SESSIONS_PER_MODULE }, (_, i) =>
       booking({ id: `C${i}`, sessionNumber: i + 1, status: "released" }),
     );
@@ -266,10 +266,14 @@ describe("sesiones y escrow", () => {
     expect(done.lastReleased?.sessionNumber).toBe(SESSIONS_PER_MODULE);
   });
 
-  it("allows rescheduling only with 24 h notice and persists bookings per wallet", () => {
+  it("CP-F-02 · CP-F-08: allows a free reschedule with 24 h notice and persists bookings per wallet", () => {
     const b = booking();
+    // Already used the one late reschedule (provisional field name).
+    const used = { ...b, absences: 1 };
     expect(canReschedule(b, new Date("2026-10-05T22:00:00.000Z"))).toBe(true);
-    expect(canReschedule(b, new Date("2026-10-06T00:00:00.000Z"))).toBe(false);
+    expect(canReschedule(used, new Date("2026-10-06T00:00:00.000Z"))).toBe(
+      false,
+    );
     expect(canConfirm(b, new Date("2026-10-01T00:00:00.000Z"))).toBe(true);
     expect(canConfirm(booking({ status: "released" }))).toBe(false);
     saveBooking(b);
@@ -282,7 +286,7 @@ describe("sesiones y escrow", () => {
     expect(firstName("Camila Rojas")).toBe("Camila");
   });
 
-  it("only offers weekdays from tomorrow in a Monday-first grid", () => {
+  it("CP-F-06: only offers weekdays from tomorrow in a Monday-first grid", () => {
     const today = new Date(2026, 8, 27);
     expect(isSelectableDay(new Date(2026, 8, 28), today)).toBe(true);
     expect(isSelectableDay(new Date(2026, 9, 3), today)).toBe(false);
@@ -301,7 +305,7 @@ describe("recuperación desde blockchain", () => {
     flags: {},
   };
 
-  it("rebuilds a booking from the escrow engagement id and description", () => {
+  it("CP-H-11: rebuilds a booking from the escrow engagement id and description", () => {
     const restored = bookingFromEscrow(escrow, WALLET, "America/La_Paz");
     expect(restored).toMatchObject({
       moduleId: "regulacion-de-la-confianza",
@@ -319,7 +323,7 @@ describe("recuperación desde blockchain", () => {
     ).toBeNull();
   });
 
-  it("maps escrow flags to the booking status", () => {
+  it("CP-H-11: maps escrow flags to the booking status", () => {
     expect(statusFromEscrow({ ...escrow, balance: 0 })).toBe("created");
     expect(statusFromEscrow({ ...escrow, flags: { approved: true } })).toBe(
       "approved",
@@ -332,7 +336,7 @@ describe("recuperación desde blockchain", () => {
     );
   });
 
-  it("restores missing bookings and only moves local ones forward", () => {
+  it("CP-H-11: restores missing bookings and only moves local ones forward", () => {
     const chain = bookingFromEscrow(escrow, WALLET, "UTC")!;
     expect(bookingsToRestore([], [chain])).toEqual([chain]);
     const local = booking({ contractId: chain.contractId, status: "released" });
@@ -352,7 +356,7 @@ describe("pantallas", () => {
     ).toBeEnabled();
   });
 
-  it("answers the ten questions and returns the result", async () => {
+  it("CP-B-03: answers the ten questions and returns the result", async () => {
     const user = userEvent.setup();
     const onComplete = vi.fn();
     render(
@@ -373,7 +377,7 @@ describe("pantallas", () => {
     expect(onComplete.mock.calls[0][0].scores.firewall).toBe(8);
   });
 
-  it("shows the profile without levels, the focus module and the disclaimer", () => {
+  it("CP-B-02: shows the profile without levels, the focus module and the disclaimer", () => {
     render(
       <CheckResultView
         result={buildResult(WALLET, responses([4, 4, 3, 3, 4, 3, 2, 3, 4, 4]))}
@@ -393,7 +397,7 @@ describe("pantallas", () => {
     expect(document.body.textContent).not.toMatch(/nivel|BESSI-10/i);
   });
 
-  it("recommends the module that matches the check in the catalog", () => {
+  it("CP-D-03: recommends the module that matches the check in the catalog", () => {
     render(
       <Catalog
         recommendedLayers={["firewall"]}
@@ -405,7 +409,7 @@ describe("pantallas", () => {
     expect(screen.getByText("Según tu check")).toBeInTheDocument();
   });
 
-  it("invites to book the first session with the human CTA", () => {
+  it("CP-D-04: invites to book the first session with the human CTA", () => {
     render(
       <ModuleDetail
         module={confianza}
@@ -422,7 +426,7 @@ describe("pantallas", () => {
     expect(screen.getByText("Shirley Ali")).toBeInTheDocument();
   });
 
-  it("asks to top up when the balance does not cover the session", async () => {
+  it("CP-G-05: asks to top up when the balance does not cover the session", async () => {
     const user = userEvent.setup();
     const onTopUp = vi.fn();
     render(
@@ -444,7 +448,7 @@ describe("pantallas", () => {
     expect(onTopUp).toHaveBeenCalled();
   });
 
-  it("shows the escrow as held on the ticket", () => {
+  it("CP-G-03: shows the escrow as held on the ticket", () => {
     render(
       <Ticket
         booking={booking()}
@@ -468,10 +472,14 @@ describe("pantallas", () => {
     ).toBeInTheDocument();
   });
 
-  it("closes the module on the last session confirmation", () => {
+  it("CP-H-07: closes the module on the last session confirmation", () => {
     render(
       <ConfirmSession
-        booking={booking({ sessionNumber: SESSIONS_PER_MODULE })}
+        booking={{
+          ...booking({ sessionNumber: SESSIONS_PER_MODULE }),
+          // La psicóloga ya la marcó (CP-H-06); el campo aún no existe en la app.
+          ...{ psychologistMarkedAt: "2026-10-06T23:02:00.000Z" },
+        }}
         module={confianza}
         state={{ step: "idle", error: null }}
         onClose={vi.fn()}
@@ -487,7 +495,7 @@ describe("pantallas", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders the credential with skill, layer and verifiable record", () => {
+  it("CP-J-03: renders the credential with skill, layer and verifiable record", () => {
     const last = booking({
       status: "released",
       txHashes: { release: "abcdef1234567890" },
