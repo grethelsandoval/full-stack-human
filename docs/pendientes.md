@@ -25,11 +25,12 @@ Al 17 de diciembre de 2026. Si una tarea depende de algo de esta lista, sepáral
 
 Se encontraron al comparar los casos con las pantallas. Están sin resolver: avisa antes de cambiar lo que espera una prueba.
 
-| Casos                                  | Qué pasa                                                                                                            |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| CP-P-01 con CP-G-03, CP-G-10 y CP-K-04 | El primero pide que no aparezcan palabras de cripto. Los otros tres buscan «USDC» en la pantalla                    |
-| CP-H-12 con `dapp.test.tsx`            | El caso impide confirmar antes que la profesional. La prueba general usa el modo de demostración, que sí lo permite |
-| CP-F-07                                | La prueba prepara los datos en `localStorage`. Con un servidor hay que rehacer esa preparación                      |
+| Casos                                  | Qué pasa                                                                                                                                |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| CP-P-01 con CP-G-03, CP-G-10 y CP-K-04 | El primero pide que no aparezcan palabras de cripto. Los otros tres buscan «USDC» en la pantalla                                        |
+| CP-H-12 con `dapp.test.tsx`            | El caso impide confirmar antes que la profesional. La prueba general usa el modo de demostración, que sí lo permite                     |
+| CP-F-07                                | La prueba prepara los datos en `localStorage`. Con un servidor hay que rehacer esa preparación                                          |
+| CP-Q-13 con CP-B-02                    | El builder ve el resultado de su Human Stack Check en la app, pero la app no debe guardar sus respuestas. Falta definir de dónde lo lee |
 
 ## Diferencias con la app actual
 
