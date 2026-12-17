@@ -48,15 +48,15 @@ Las secciones 4 a 8 se prueban en las 5 sesiones del módulo, de la primera a la
 
 Usa la misma base de datos que la app del alumno y el panel de la psicóloga.
 
-| Sección                             | Automáticos                                                | Manuales | Por escribir                       | Bloqueados       |
-| ----------------------------------- | ---------------------------------------------------------- | -------- | ---------------------------------- | ---------------- |
-| Administración 1. Acceso            | —                                                          | —        | CP-N-02, CP-N-03                   | —                |
-| Administración 2. Psicólogas        | —                                                          | —        | CP-N-04, CP-N-05, CP-N-06, CP-N-07 | —                |
-| Administración 3. Precios y monedas | CP-N-10 ⚠, CP-N-11 ⚠, CP-N-12 ⚠                         | —        | CP-N-08, CP-N-09, CP-N-27          | —                |
-| Administración 4. Módulos           | —                                                          | —        | CP-N-13, CP-N-14                   | —                |
-| Administración 5. Métricas          | CP-N-15 ⚠, CP-N-16 ⚠, CP-N-17 ⚠, CP-N-18 ⚠, CP-N-19 ⚠ | —        | CP-N-20, CP-N-21, CP-N-22          | —                |
-| Administración 6. Por resolver      | —                                                          | —        | CP-N-24                            | CP-N-01, CP-N-23 |
-| Administración 7. Historial y datos | —                                                          | —        | CP-N-25, CP-N-26                   | —                |
+| Sección                             | Automáticos                                 | Manuales | Por escribir                       | Bloqueados       |
+| ----------------------------------- | ------------------------------------------- | -------- | ---------------------------------- | ---------------- |
+| Administración 1. Acceso            | —                                           | —        | CP-N-02, CP-N-03                   | —                |
+| Administración 2. Psicólogas        | —                                           | —        | CP-N-04, CP-N-05, CP-N-06, CP-N-07 | —                |
+| Administración 3. Precios y monedas | CP-N-10, CP-N-11, CP-N-12                   | —        | CP-N-08, CP-N-09, CP-N-27          | —                |
+| Administración 4. Módulos           | —                                           | —        | CP-N-13, CP-N-14                   | —                |
+| Administración 5. Métricas          | CP-N-15, CP-N-16, CP-N-17, CP-N-18, CP-N-19 | —        | CP-N-20, CP-N-21, CP-N-22          | —                |
+| Administración 6. Por resolver      | —                                           | —        | CP-N-24                            | CP-N-01, CP-N-23 |
+| Administración 7. Historial y datos | —                                           | —        | CP-N-25, CP-N-26                   | —                |
 
 ## Sitio de pacientes
 
@@ -110,14 +110,6 @@ Es un sitio aparte, solo para psicólogas, con una base de datos exclusiva para 
 | CP-I-02 | La app no deja reprogramar después de la hora                                                                                                                |
 | CP-K-01 | La función no existe. Falta definir el registro y qué pasa al borrar con sesiones pagadas                                                                    |
 | CP-K-05 | El perfil solo pide el nombre                                                                                                                                |
-| CP-N-10 | Falta programar la regla de monedas. Aquí se prueba la regla; la pantalla se prueba al construirla                                                           |
-| CP-N-11 | Falta programar la regla de monedas. Aquí se prueba la regla; la pantalla se prueba al construirla                                                           |
-| CP-N-12 | Falta programar la regla de monedas. Aquí se prueba la regla; la pantalla se prueba al construirla                                                           |
-| CP-N-15 | Falta programar el cálculo. Aquí se prueba la regla; la pantalla se prueba al construirla                                                                    |
-| CP-N-16 | Falta programar el cálculo. Aquí se prueba la regla; la pantalla se prueba al construirla                                                                    |
-| CP-N-17 | Falta programar el cálculo. Aquí se prueba la regla; la pantalla se prueba al construirla                                                                    |
-| CP-N-18 | Falta programar el cálculo. Aquí se prueba la regla; la pantalla se prueba al construirla                                                                    |
-| CP-N-19 | Falta programar el cálculo. Aquí se prueba la regla; la pantalla se prueba al construirla                                                                    |
 | CP-P-01 | Panel, módulos, detalle, sesión y perfil todavía usan esas palabras                                                                                          |
 
 En el código llevan `it.fails`: la suite sigue en verde mientras la app no los cumpla. Cuando se programe, la prueba avisará; entonces se cambia `it.fails` por `it` y se actualiza el caso.

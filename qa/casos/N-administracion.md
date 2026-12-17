@@ -122,7 +122,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-N-10 · Activar una moneda
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de monedas. Aquí se prueba la regla; la pantalla se prueba al construirla
+- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
 - Prueba: `panel-admin.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 3. Precios y monedas
@@ -136,7 +136,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-N-11 · Desactivar una moneda
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de monedas. Aquí se prueba la regla; la pantalla se prueba al construirla
+- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
 - Prueba: `panel-admin.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 3. Precios y monedas
@@ -150,7 +150,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-N-12 · Ninguna moneda activa
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de monedas. Aquí se prueba la regla; la pantalla se prueba al construirla
+- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
 - Prueba: `panel-admin.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 3. Precios y monedas
@@ -190,7 +190,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-N-15 · Cuántas psicólogas hay
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar el cálculo. Aquí se prueba la regla; la pantalla se prueba al construirla
+- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
 - Prueba: `panel-admin.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 5. Métricas
@@ -204,7 +204,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-N-16 · Cuántas sesiones se dieron
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar el cálculo. Aquí se prueba la regla; la pantalla se prueba al construirla
+- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
 - Prueba: `panel-admin.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 5. Métricas
@@ -218,7 +218,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-N-17 · Cuántos completaron el onboarding
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar el cálculo. Aquí se prueba la regla; la pantalla se prueba al construirla
+- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
 - Prueba: `panel-admin.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 5. Métricas
@@ -232,7 +232,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-N-18 · Cuántos alumnos inscritos
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar el cálculo. Aquí se prueba la regla; la pantalla se prueba al construirla
+- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
 - Prueba: `panel-admin.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 5. Métricas
@@ -246,7 +246,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-N-19 · Cuántos están tomando módulos
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar el cálculo. Aquí se prueba la regla; la pantalla se prueba al construirla
+- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
 - Prueba: `panel-admin.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 5. Métricas
