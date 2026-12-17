@@ -102,24 +102,21 @@ describe("4 · Elegir horario", () => {
     expect(mock.escrow.fund).not.toHaveBeenCalled();
   });
 
-  it.fails(
-    "CP-F-03: con menos de 24 h reprograma sin pagar, pero cuenta como falta",
-    async () => {
-      vi.setSystemTime(new Date("2026-10-06T12:00:00.000Z")); // faltan 11 h
-      saveBooking(session(1));
-      const user = openApp("#/sesion/CSESION1");
-      await user.click(button("Reprogramar"));
-      expect(document.body).toHaveTextContent(/primera falta/i);
-      await chooseSlot(user);
-      await user.click(button("Confirmar nuevo horario"));
-      const [after, ...others] = loadBookings(ANA);
-      expect(Date.parse(after.sessionAt)).toBeGreaterThan(Date.now());
-      expect(after).toMatchObject({ status: "funded", absences: 1 });
-      expect(others).toHaveLength(0);
-      expect(mock.escrow.deploy).not.toHaveBeenCalled();
-      expect(mock.escrow.fund).not.toHaveBeenCalled();
-    },
-  );
+  it("CP-F-03: con menos de 24 h reprograma sin pagar, pero cuenta como falta", async () => {
+    vi.setSystemTime(new Date("2026-10-06T12:00:00.000Z")); // faltan 11 h
+    saveBooking(session(1));
+    const user = openApp("#/sesion/CSESION1");
+    await user.click(button("Reprogramar"));
+    expect(document.body).toHaveTextContent(/primera falta/i);
+    await chooseSlot(user);
+    await user.click(button("Confirmar nuevo horario"));
+    const [after, ...others] = loadBookings(ANA);
+    expect(Date.parse(after.sessionAt)).toBeGreaterThan(Date.now());
+    expect(after).toMatchObject({ status: "funded", absences: 1 });
+    expect(others).toHaveLength(0);
+    expect(mock.escrow.deploy).not.toHaveBeenCalled();
+    expect(mock.escrow.fund).not.toHaveBeenCalled();
+  });
 
   it("CP-F-08: si ya usó su oportunidad, con menos de 24 h no reprograma, ni con la dirección directa", () => {
     const used = session(1, "funded", { absences: 1 });
@@ -191,13 +188,13 @@ describe("4 · Elegir horario", () => {
       }
     }
 
-    it.fails("CP-F-09: no deja agendar a la misma hora", async () => {
+    it("CP-F-09: no deja agendar a la misma hora", async () => {
       const user = openApp(`#/agendar/${MODULE.id}`);
       await trySlot(user, "19:00", "Continuar al pago");
       expect(screen.queryByText("Paga tu sesión 1")).toBeNull();
     });
 
-    it.fails("CP-F-09: no deja reprogramar a la misma hora", async () => {
+    it("CP-F-09: no deja reprogramar a la misma hora", async () => {
       const before = session(1);
       saveBooking(before);
       const user = openApp("#/sesion/CSESION1/reprogramar");
@@ -222,8 +219,6 @@ describe("4 · Elegir horario", () => {
     openApp("#/sesion/CSESION1");
     expect(ticket()).toHaveTextContent(/Miércoles 7 oct 2026.*01:00 – 01:45/);
   });
-
-  it.todo("CP-F-10: solo se pueden elegir los horarios disponibles");
 
   it("CP-F-11: usa la duración del módulo, no siempre 45 min", () => {
     setModule({ sessionMinutes: 60 });

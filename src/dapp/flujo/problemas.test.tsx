@@ -61,11 +61,8 @@ describe("8 · Reportar un problema", () => {
     expect(screen.getByText(/Tu sesión 2 está en disputa/)).toBeInTheDocument();
   });
 
-  it.fails(
-    "CP-I-02: si la psicóloga no la inició, reprograma sin pagar de nuevo",
-    async () => {
-      saveBooking(session(1));
-      await replaceSession();
-    },
-  );
+  it("CP-I-02: si la psicóloga no la inició, reprograma sin pagar de nuevo", async () => {
+    saveBooking(session(1));
+    await replaceSession();
+  });
 });

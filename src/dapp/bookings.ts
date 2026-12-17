@@ -1,6 +1,7 @@
 import { OPORTUNIDADES } from "../dominio/faltas";
 import type { Alcance } from "../dominio/pagos";
 import { findModule } from "./catalog";
+import { reglaReprogramar } from "./scheduling";
 import {
   DEMO_MODE,
   MEET_OPENS_MINUTES,
@@ -72,6 +73,11 @@ function readStorage(): Booking[] {
   } catch {
     return [];
   }
+}
+
+/** Las reservas de todas las cuentas del navegador: ocupan la agenda de cada profesional. */
+export function loadAllBookings(): Booking[] {
+  return readStorage();
 }
 
 export function loadBookings(wallet: string): Booking[] {
@@ -186,10 +192,9 @@ export function sessionHasPassed(booking: Booking, now = new Date()) {
   return sessionStart(booking).getTime() <= now.getTime();
 }
 
+/** Si se puede cambiar la fecha, según las reglas de faltas (`reglaReprogramar`). */
 export function canReschedule(booking: Booking, now = new Date()) {
-  if (booking.status !== "funded") return false;
-  const hours = (sessionStart(booking).getTime() - now.getTime()) / 3_600_000;
-  return hours >= RESCHEDULE_NOTICE_HOURS;
+  return reglaReprogramar(booking, now).puede;
 }
 
 export function rescheduleDeadline(booking: Booking) {

@@ -19,7 +19,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-I-02 · La psicóloga no inició la sesión: reprogramar
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. El reporte ya ofrece «Reprogramar sin pagar de nuevo»; falta que la sesión y la agenda dejen reprogramar después de la hora
+- Resultado hoy: pasa
 - Prueba: `flujo/problemas.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 8. El builder confirma y se libera el pago

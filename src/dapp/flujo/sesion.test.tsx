@@ -199,14 +199,11 @@ describe("8 · Confirmar la sesión y liberar el pago", () => {
     const IN_TIME = new Date("2026-10-08T23:19:00.000Z"); // 47 h 59 min
     const TOO_LATE = new Date("2026-10-08T23:21:00.000Z"); // 48 h 1 min
 
-    it.fails(
-      "CP-H-14: la primera vez reprograma sin pagar, dentro de 48 h",
-      async () => {
-        vi.setSystemTime(IN_TIME);
-        saveBooking(session(1, "funded", ABSENT));
-        await replaceSession();
-      },
-    );
+    it("CP-H-14: la primera vez reprograma sin pagar, dentro de 48 h", async () => {
+      vi.setSystemTime(IN_TIME);
+      saveBooking(session(1, "funded", ABSENT));
+      await replaceSession();
+    });
 
     it.fails.each([
       ["no la reemplazó en 48 h", ABSENT, TOO_LATE],

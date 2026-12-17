@@ -4,8 +4,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-F-01 · Dos builders y el mismo horario
 
-- Estado: bloqueado
-- Motivo: Falta la base de datos (R-P-01)
+- Estado: automático
+- Resultado hoy: pasa, con cobertura parcial. Se prueba en la versión local: el aviso y los 3 horarios cercanos. Que dos peticiones a la vez no reserven la misma hora lo garantiza la base de datos (R-P-01)
+- Prueba: `paginas/agendar.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
 - Relacionado: R-F-03, plan de QA sección 6
@@ -32,7 +33,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-F-03 · Reprogramar con menos de 24 h
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. La app no deja reprogramar con menos de 24 h ni registra faltas
+- Resultado hoy: pasa
 - Prueba: `flujo/agenda.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
@@ -74,7 +75,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-F-06 · Días y horas disponibles
 
 - Estado: automático
-- Resultado hoy: pasa, con cobertura parcial. Los horarios son fijos: falta la disponibilidad real de la psicóloga (R-F-02)
+- Resultado hoy: pasa. En la versión local, sin casillas guardadas, se ofrecen los horarios de siempre de lunes a viernes
 - Prueba: `flujo/agenda.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
@@ -88,7 +89,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-F-07 · Ver el cambio de horario en otro dispositivo
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Vuelve a aparecer el horario viejo: el cambio solo se guarda en el primer navegador
+- Resultado hoy: **falla (error conocido)**. Vuelve a aparecer el horario viejo: el cambio solo se guarda en el primer navegador. La versión local no comparte datos entre dispositivos; pasa cuando se conecte el servidor, con la preparación nueva (P1)
 - Prueba: `flujo/agenda.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
@@ -116,7 +117,7 @@ Qué significa cada estado: [README](README.md).
 ## CP-F-09 · Dos módulos a la misma hora
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. La app deja agendar y reprogramar dos módulos a la misma hora
+- Resultado hoy: pasa
 - Prueba: `flujo/agenda.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
@@ -129,8 +130,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-F-10 · Solo horarios disponibles
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `paginas/agendar.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
 - Relacionado: R-F-02, CP-M-20
