@@ -4,8 +4,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-J-01 · Verificar un certificado
 
-- Estado: bloqueado
-- Motivo: Falta la página pública de verificación
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `servidor/certificados.test.ts`, `verificar/Verificar.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 9. Recibir el certificado
 - Relacionado: CC-6, R-J-05
@@ -17,8 +18,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-J-02 · Certificado falso
 
-- Estado: bloqueado
-- Motivo: Falta la página pública de verificación
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `servidor/certificados.test.ts`, `verificar/Verificar.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 9. Recibir el certificado
 - Relacionado: R-J-05
@@ -85,8 +87,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-J-07 · Certificado en otro dispositivo
 
-- Estado: bloqueado
-- Motivo: Falta la base de datos: hoy se guarda solo en el navegador
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `servidor/certificados.test.ts`
 - Prioridad: alta
 - Sección del recorrido: 9. Recibir el certificado
 - Relacionado: R-P-01

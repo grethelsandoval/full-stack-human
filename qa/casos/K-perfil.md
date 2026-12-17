@@ -34,7 +34,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo/certificados.test.tsx`
+- Prueba: `flujo/certificados.test.tsx`, `servidor/certificados.test.ts`
 - Prioridad: media
 - Sección del recorrido: 10. Perfil
 - Relacionado: R-A-03

@@ -11,13 +11,22 @@ const paneles = {
   "/profesional": React.lazy(() => import("./profesional/Profesional")),
   "/admin": React.lazy(() => import("./admin/Admin")),
 };
+// Página pública de un certificado: se abre sin entrar a la app.
+const publicas = {
+  verificar: React.lazy(() => import("./verificar/Verificar")),
+};
 
 function elegir(pathname: string) {
   if (isDAppPath(pathname)) return <LazyDApp />;
+  if (pathname.startsWith("/verificar/")) return diferido(publicas.verificar);
   const base = (Object.keys(paneles) as (keyof typeof paneles)[]).find(
     (b) => pathname === b || pathname.startsWith(`${b}/`),
   );
   if (!base) return <App />;
+  return diferido(paneles[base]);
+}
+
+function diferido(Pagina: React.ComponentType) {
   return (
     <Suspense
       fallback={
@@ -26,7 +35,7 @@ function elegir(pathname: string) {
         </p>
       }
     >
-      {React.createElement(paneles[base])}
+      {React.createElement(Pagina)}
     </Suspense>
   );
 }

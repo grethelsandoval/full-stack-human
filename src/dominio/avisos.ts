@@ -15,6 +15,7 @@ export const TIPOS_AVISO = [
   "confirmar_sesion",
   "liberacion_proxima",
   "certificado_listo",
+  "certificado_anulado",
   "respuesta_reporte",
   "sesion_no_realizada",
   "falta_reponible",
@@ -48,6 +49,13 @@ export type Aviso =
   | ({ tipo: "confirmar_sesion" } & DeSesion & Numerada)
   | ({ tipo: "liberacion_proxima"; iniciaEn: Date; liberaEn: Date } & DeSesion)
   | { tipo: "certificado_listo"; moduloId: string; modulo: string }
+  /** Administración lo anuló. `certificado` es su ID visible. */
+  | {
+      tipo: "certificado_anulado";
+      certificado: string;
+      modulo: string;
+      motivo: string;
+    }
   | ({ tipo: "respuesta_reporte"; iniciaEn: Date } & DeSesion)
   | ({ tipo: "sesion_no_realizada" } & DeSesion)
   /** Primera falta: puede reponer hasta `reponerHasta`. */
@@ -188,6 +196,14 @@ export function armarAviso(aviso: Aviso, zona: string): TextoAviso {
         boton: "Ver mi certificado",
         destino: `#/credencial/${aviso.moduloId}`,
       };
+    case "certificado_anulado":
+      return {
+        titulo: `Tu certificado de ${aviso.modulo} ya no es válido`,
+        asunto: "Anulamos tu certificado",
+        texto: `Full Stack Human anuló tu certificado ${aviso.certificado}. Motivo: ${aviso.motivo.replace(/[.\s]+$/, "")}. Si crees que es un error, escríbenos.`,
+        boton: "Pedir ayuda",
+        destino: "#/ayuda",
+      };
     case "respuesta_reporte": {
       const dia = partes(aviso.iniciaEn, zona).semana;
       return {
@@ -294,6 +310,7 @@ const CATEGORIA: Record<TipoAviso, IdCategoria> = {
   confirmar_sesion: "recordatorios",
   liberacion_proxima: "pagos",
   certificado_listo: "certificados",
+  certificado_anulado: "certificados",
   respuesta_reporte: "pagos",
   sesion_no_realizada: "cambios",
   falta_reponible: "cambios",
