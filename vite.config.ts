@@ -28,6 +28,9 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), dappEntry(), empaquetarApi()],
   test: {
     css: false,
+    // Las pruebas fijan horas: sin esto pasan en la nube (UTC) y fallan en
+    // un equipo con otra zona horaria.
+    env: { TZ: "UTC" },
     // Varios archivos levantan a la vez su Postgres en memoria: en un equipo
     // cargado, los 5 s de siempre no alcanzan. CP-B-07 abre las dos bases y
     // en la integración superó los 30 s.

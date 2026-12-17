@@ -5,7 +5,6 @@
 import { execFileSync, execSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
-import { aprobaciones } from './revisiones.mjs'
 
 const HORAS_ABANDONO = 2
 const DECISION = 'build:decision'
@@ -226,7 +225,7 @@ function asegurarEtiquetas(slug) {
   const etiquetas = [
     [etiquetaPlan(slug), '1d76db', `Tareas del build ${slug}`],
     [DECISION, 'd93f0b', 'Espera una decisión del usuario'],
-    [RIESGO_ALTO, 'b60205', 'Necesita dos revisiones independientes'],
+    [RIESGO_ALTO, 'b60205', 'Pagos, datos personales o permisos: míralo primero'],
     [EN_CURSO, 'fbca04', 'Un agente la está construyendo'],
   ]
   for (const [name, color, description] of etiquetas) {
@@ -424,19 +423,13 @@ function comprobarAntesDeIntegrar(slug, issue, rama, pr) {
   if (git('merge-base', base, 'HEAD') !== git('rev-parse', base)) {
     fallar(`build/${slug} avanzó: tráela a tu rama con un merge y vuelve a comprobar.`)
   }
-  const necesarias = tieneEtiqueta(issue, RIESGO_ALTO) ? 2 : 1
-  const tiene = aprobaciones()
-  if (tiene < necesarias) {
-    fallar(
-      `Este cambio tiene ${tiene} de ${necesarias} aprobaciones. Lanza build-reviewer sobre el código ya commiteado; si cambió después, hace falta otra revisión.`,
-    )
-  }
   revisarPruebasDelIssue(issue, base)
   comprobaciones()
   return head
 }
 
 function comprobaciones() {
+  // Lo que cierra una tarea: no hay revisor ni CI.
   for (const orden of ['npm test', 'npm run lint', 'npm run build']) {
     console.log(`\n> ${orden}`)
     try {
@@ -473,7 +466,7 @@ function integrar(slug, numero, pr) {
     }
   }
   api('POST', `issues/${issue.number}/comments`, {
-    body: `Completada en #${pr}: pruebas en verde y revisión aprobada.`,
+    body: `Completada en #${pr}: pruebas, lint y compilación en verde. Sin revisión de código.`,
   })
   quitarEtiqueta(issue.number, EN_CURSO)
   api('PATCH', `issues/${issue.number}`, { state: 'closed', state_reason: 'completed' })

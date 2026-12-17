@@ -2752,10 +2752,13 @@
       "riesgo": "alto",
       "dependencias": [
         "esquema-pacientes",
-        "pacientes-base"
+        "pacientes-base",
+        "paneles-base",
+        "profesional-cuenta",
+        "conexion-firmada"
       ],
       "definicion": "Solo entran profesionales activas, con Google y un segundo paso, y pierden el acceso en cuanto se les da de baja.",
-      "descripcion": "Lee antes `.claude/builds/plataforma.md`.\n\n- Cuenta propia de este sitio (Supabase Auth, Google). El servidor exige token válido **y** nivel `aal2`, y que la profesional esté `activa` en esta base, en cada petición.\n- Segundo paso con app de códigos: alta con QR la primera vez y código de 6 números después. Sin él no se entrega ningún dato.\n- Builders, administración y bajas: «Esta cuenta no tiene acceso». El mensaje no dice si la cuenta existe.\n- La baja corta en la siguiente petición: «Tu sesión se cerró», y se borra lo que había en pantalla.\n- Cierre por inactividad a los 15 minutos.",
+      "descripcion": "Lee antes `.claude/builds/plataforma.md`.\n\n- Cuenta propia de este sitio (Supabase Auth, Google). El servidor exige token válido **y** nivel `aal2`, y que la profesional esté `activa` en esta base, en cada petición.\n- Segundo paso con app de códigos: alta con QR la primera vez y código de 6 números después. Sin él no se entrega ningún dato.\n- Builders, administración y bajas: «Esta cuenta no tiene acceso». El mensaje no dice si la cuenta existe.\n- La baja corta en la siguiente petición: «Tu sesión se cerró», y se borra lo que había en pantalla.\n- Cierre por inactividad a los 15 minutos.\n\n**Decisión aprobada (P14): la cuenta se vincula con un pase de un solo uso.** El alta que llega de la app solo trae el id de la profesional, así que este sitio no sabe qué cuenta de Google es la suya. No viaja ningún correo entre sitios.\n\n- `compartido/pase.ts`: uso nuevo `vincular`. El sujeto del pase es el id de la profesional. Un pase de `check` no sirve para vincular ni al revés.\n- App: `POST /api/profesional/pase-pacientes`, solo para una profesional `activa` con sesión. Responde `{ pase, vence_en, url }`. `url` sale de la variable de servidor `URL_PACIENTES`; sin ella o sin la clave del pase responde 503 «Disponible pronto». Regístrala en `servidor/modulos.ts`.\n- App: en «Mi perfil», el botón «Abrir el sitio de pacientes» pide el pase y abre `url` con el pase en el fragmento (`#pase=…`), nunca en la consulta: así no queda en los registros del servidor.\n- Pacientes: `POST /api/vincular` exige sesión de Google con `aal2` y el pase. Si la profesional está `activa` y su `cuenta_id` está vacío, guarda `cuenta_id` y `correo` en una sola sentencia condicionada (`where cuenta_id is null`): dos peticiones a la vez vinculan una sola cuenta. Si ya está vinculada a esa misma cuenta, responde bien sin cambiar nada. Si lo está a otra, o la cuenta ya pertenece a otra profesional: «Esta cuenta no tiene acceso», sin más detalle.\n- La página de ingreso lee el pase del fragmento, lo borra de la dirección y lo usa después del segundo paso. Sin pase y sin vínculo: «Esta cuenta no tiene acceso. Entra desde tu panel de la app.».\n- Una vez vinculada, entra directo con Google y el segundo paso: el pase solo hace falta la primera vez.\n- No añadas variables a `.env.example`: lo hace la tarea de puesta en marcha. Nómbralas en el PR.",
       "archivos": [
         "pacientes/servidor/acceso.ts",
         "pacientes/servidor/acceso.rutas.ts",
@@ -2764,7 +2767,15 @@
         "pacientes/api/index.ts",
         "pacientes/src/paginas/ingreso.tsx",
         "pacientes/src/paginas/ingreso.css",
-        "pacientes/src/paginas/ingreso.test.tsx"
+        "pacientes/src/paginas/ingreso.test.tsx",
+        "compartido/pase.ts",
+        "compartido/pase.test.ts",
+        "servidor/pase-pacientes.ts",
+        "servidor/pase-pacientes.rutas.ts",
+        "servidor/pase-pacientes.test.ts",
+        "servidor/modulos.ts",
+        "src/profesional/paginas/perfil.tsx",
+        "src/profesional/paginas/perfil.test.tsx"
       ],
       "referencias": [
         {
@@ -2791,6 +2802,22 @@
         {
           "archivo": "pacientes/src/paginas/ingreso.test.tsx",
           "espera": "Código incompleto o incorrecto: mensaje claro y deja reintentar."
+        },
+        {
+          "archivo": "compartido/pase.test.ts",
+          "espera": "Un pase de uso `vincular` se comprueba con ese uso y devuelve el id de la profesional. Un pase de `check` presentado como `vincular` se rechaza con `otro_uso`, y al revés."
+        },
+        {
+          "archivo": "servidor/pase-pacientes.test.ts",
+          "espera": "Una profesional activa recibe el pase, su vencimiento y la dirección. Un builder, administración, una profesional invitada o de baja y una petición sin sesión no reciben nada. Sin `URL_PACIENTES` responde 503."
+        },
+        {
+          "archivo": "pacientes/servidor/acceso.test.ts",
+          "espera": "Vincular. Con pase válido, `aal2` y profesional activa sin cuenta: queda vinculada y entra. Con `aal1`: 403 y no vincula. Pase vencido, de otro uso o de una profesional de baja: no vincula. Profesional ya vinculada a otra cuenta: no la cambia. Dos peticiones a la vez con cuentas distintas: solo una queda vinculada. Tras vincular, entra sin pase."
+        },
+        {
+          "archivo": "src/profesional/paginas/perfil.test.tsx",
+          "espera": "«Abrir el sitio de pacientes» pide el pase y abre la dirección con el pase en el fragmento. Si el servidor responde 503 muestra «Disponible pronto» y no abre nada."
         }
       ]
     },
@@ -3192,7 +3219,7 @@
         "acceso-roles"
       ],
       "definicion": "Las tareas por tiempo se ejecutan solas y hay una guía para crear y configurar las cuentas.",
-      "descripcion": "Lee antes `.claude/builds/plataforma.md`.\n\n- `POST /api/trabajos`, rol `sistema`, con una clave propia: ejecuta los trabajos de cada módulo con un tiempo máximo. Si uno falla, los demás siguen. Dos llamadas a la vez no se estorban.\n- `supabase/app/cron.sql` y `supabase/pacientes/cron.sql`: Supabase Cron llama cada minuto, con la clave en Vault. No se ejecuta en las pruebas.\n- `scripts/comprobar-entorno.mjs`: dice qué variables faltan, sin mostrar valores.\n- `docs/puesta-en-marcha.md`, en pasos para alguien que no programa: crear los dos proyectos de Supabase (São Paulo, en organizaciones distintas) y los dos de Vercel (el segundo con raíz `pacientes`), Google, segundo paso, migraciones, primera persona de administración, variables de cada sitio y quién las ve, comprobación final, copias de seguridad y cómo volver atrás. Con los planes y costos por confirmar en sus páginas oficiales.\n\nSin claves ni datos reales: solo nombres de variables.\n\n**De las tareas anteriores:**\n- Agrega a la comprobación final del primer despliegue en Vercel: que la función de `/api` se prepara después de compilar y que recibe la dirección original. No se pudo probar sin cuenta.\n- En un sitio publicado no deben quedar activos el correo ni los archivos simulados de `api/index.ts`.",
+      "descripcion": "Lee antes `.claude/builds/plataforma.md`.\n\n- `POST /api/trabajos`, rol `sistema`, con una clave propia: ejecuta los trabajos de cada módulo con un tiempo máximo. Si uno falla, los demás siguen. Dos llamadas a la vez no se estorban.\n- `supabase/app/cron.sql` y `supabase/pacientes/cron.sql`: Supabase Cron llama cada minuto, con la clave en Vault. No se ejecuta en las pruebas.\n- `scripts/comprobar-entorno.mjs`: dice qué variables faltan, sin mostrar valores.\n- `docs/puesta-en-marcha.md`, en pasos para alguien que no programa: crear los dos proyectos de Supabase (São Paulo, en organizaciones distintas) y los dos de Vercel (el segundo con raíz `pacientes`), Google, segundo paso, migraciones, primera persona de administración, variables de cada sitio y quién las ve, comprobación final, copias de seguridad y cómo volver atrás. Con los planes y costos por confirmar en sus páginas oficiales.\n\nSin claves ni datos reales: solo nombres de variables.\n\n**De las tareas anteriores:**\n- Agrega a la comprobación final del primer despliegue en Vercel: que la función de `/api` se prepara después de compilar y que recibe la dirección original. No se pudo probar sin cuenta.\n- En un sitio publicado no deben quedar activos el correo ni los archivos simulados de `api/index.ts`.\n\n**De las tareas anteriores:**\n- Documenta `URL_PACIENTES` en `.env.example` y en la guía: es la dirección pública del sitio de pacientes, que la app usa para el pase de vinculación de la profesional.",
       "archivos": [
         "servidor/trabajos.ts",
         "servidor/trabajos.test.ts",

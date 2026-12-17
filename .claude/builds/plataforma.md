@@ -20,7 +20,7 @@ Pasar de la app de prueba, que guarda todo en el navegador, a la plataforma comp
 ```
 
 - Un repositorio, dos proyectos de Vercel y dos de Supabase. El segundo sitio es un *workspace* de npm en `pacientes/`.
-- Entre los dos sitios viajan solo: código del builder, qué profesional lo atiende, altas y bajas, estado y fecha de cada prueba, y registros de acceso. Ninguno tiene las claves del otro.
+- Entre los dos sitios viajan solo: código del builder, qué profesional lo atiende, altas y bajas, estado y fecha de cada prueba, y registros de acceso. Aparte, el navegador lleva pases firmados de corta duración: el del check y el de vinculación de la profesional. Ninguno tiene las claves del otro.
 - El navegador nunca escribe en la base. Todo pasa por `/api`. Las tablas tienen RLS activado **sin políticas**: con la clave pública no se lee ni se escribe nada.
 
 | Carpeta | Qué va |
@@ -94,6 +94,7 @@ Respondidas el 17 de diciembre de 2026: se aceptaron todas las recomendaciones. 
 | P11 | ¿Se publica la landing nueva? | Sí, al terminar el build |
 | P12 | ¿En qué fecha cuentan las métricas el dinero liberado? | En la que se liberó, no en la que se pagó |
 | P13 | ¿La landing avisa que el pago también se libera si el builder falta y no repone la sesión? | No |
+| P14 | ¿Cómo sabe el sitio de pacientes qué cuenta de Google es de cada profesional? | Con un pase firmado de un solo uso que ella pide desde su panel de la app. No viaja ningún correo entre sitios |
 
 Valores aprobados. Van en un solo archivo de configuración:
 
