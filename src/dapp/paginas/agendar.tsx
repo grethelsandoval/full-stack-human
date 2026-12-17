@@ -25,7 +25,7 @@ function Agendar({ route, navigate, now }: PropsPagina<"agendar">) {
   if (!modulo) return <ModuloNoEncontrado onVolver={aInicio} />;
 
   const avance = moduleProgress(sesiones.reservas, modulo.id);
-  if (avance.active || avance.completed || avance.disputed)
+  if (avance.active || avance.completed || avance.disputed || avance.abandoned)
     return <FichaModulo modulo={modulo} navigate={navigate} />;
 
   return (

@@ -34,7 +34,8 @@ export default function PaginaPagar({
     horario?.moduleId !== id ||
     avance.active ||
     avance.completed ||
-    avance.disputed
+    avance.disputed ||
+    avance.abandoned
   ) {
     return (
       <PaginaAgendar

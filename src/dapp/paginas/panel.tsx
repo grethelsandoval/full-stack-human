@@ -5,7 +5,7 @@ import { type PropsPagina, useDestinos } from "./navegacion";
 
 export default function PaginaPanel({ navigate, now }: PropsPagina<"inicio">) {
   const { catalogo, check, perfil, sesiones } = useDatos();
-  const { aModulo, aModulos, aSesion } = useDestinos(navigate);
+  const { aAgendar, aModulos, aSesion } = useDestinos(navigate);
   const { resultado } = check;
   return (
     <Home
@@ -15,12 +15,19 @@ export default function PaginaPanel({ navigate, now }: PropsPagina<"inicio">) {
       check={resultado}
       now={now}
       onOpenBooking={aSesion}
-      onOpenModule={aModulo}
+      onOpenModule={(modulo) => navigate({ name: "mi-modulo", id: modulo.id })}
       onCheck={() =>
         navigate({ name: resultado ? "check-resultado" : "check" })
       }
       onCatalog={aModulos}
-      onProfile={() => navigate({ name: "perfil" })}
+      onSchedule={aAgendar}
+      onReschedule={(reserva) => {
+        sesiones.limpiar();
+        navigate({ name: "reprogramar", id: reserva.id });
+      }}
+      onCertificate={(modulo) =>
+        navigate({ name: "credencial", id: modulo.id })
+      }
     />
   );
 }

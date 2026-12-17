@@ -24,7 +24,14 @@ export default function ModuleDetail({
   const started = progress.sessions.length > 0;
 
   let cta;
-  if (progress.completed) {
+  if (progress.abandoned) {
+    cta = (
+      <Alert tone="warn">
+        Este módulo quedó como «Abandonado»: ya no puedes agendar más sesiones.
+        Coordina con tu profesional cómo seguir.
+      </Alert>
+    );
+  } else if (progress.completed) {
     cta = (
       <button
         type="button"

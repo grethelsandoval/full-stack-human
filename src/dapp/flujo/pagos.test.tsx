@@ -114,7 +114,6 @@ describe("5 · Pagar la sesión", () => {
 
   it.todo("CP-G-08: puede pagar la sesión o el módulo completo");
   it.todo("CP-G-09: todas las sesiones usan el precio de cada moneda");
-  it.todo("CP-G-11: módulo completo: cada sesión libera solo su parte");
 
   it("CP-G-10: una sesión ya pagada conserva su precio", () => {
     saveBooking(session(1, "funded", { amount: 2 })); // hoy el precio es 3

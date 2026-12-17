@@ -212,8 +212,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-H-16 · Módulo completo: segunda falta
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Aquí se prueba lo que ve en el panel y en «Mi módulo»; la regla de faltas, en `src/dominio/faltas.test.ts`
+- Prueba: `paginas/panel.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 8. El builder confirma y se libera el pago
 - Relacionado: CP-G-08, CP-G-11, CP-H-14, CP-H-17

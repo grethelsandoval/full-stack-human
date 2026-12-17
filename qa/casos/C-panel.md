@@ -6,7 +6,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo/sesion.test.tsx`
+- Prueba: `paginas/panel.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 6. Ingresar a la sesión
 - Relacionado: CC-2

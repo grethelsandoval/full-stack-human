@@ -141,8 +141,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-G-11 · Módulo completo: se libera por sesión
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Aquí se prueba lo que ve en el panel y en «Mi módulo»; la liberación, en `src/dominio/pagos.test.ts`
+- Prueba: `paginas/panel.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 5. Pagar la sesión
 - Relacionado: CP-G-08, CP-H-07, CP-H-02
