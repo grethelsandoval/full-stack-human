@@ -17,8 +17,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-02 · Entrar como administrador
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `servidor/acceso.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 1. Acceso
 - Relacionado: R-A-07, R-N-02

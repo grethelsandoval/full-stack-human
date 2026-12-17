@@ -35,7 +35,7 @@ Las secciones 4 a 8 se prueban en las 5 sesiones del módulo, de la primera a la
 
 | Sección                                               | Automáticos                                                   | Manuales | Por escribir                                         | Bloqueados       |
 | ----------------------------------------------------- | ------------------------------------------------------------- | -------- | ---------------------------------------------------- | ---------------- |
-| Psicóloga 1. Entrar con Google                        | CP-M-04                                                       | —        | CP-M-02, CP-M-03                                     | —                |
+| Psicóloga 1. Entrar con Google                        | CP-M-02, CP-M-04                                              | —        | CP-M-03                                              | —                |
 | Psicóloga 2. Completar sus datos (onboarding)         | —                                                             | —        | CP-M-05, CP-M-06, CP-M-07                            | —                |
 | Psicóloga 3. Crear y editar módulos                   | —                                                             | —        | CP-M-08, CP-M-09, CP-M-10, CP-M-11                   | —                |
 | Psicóloga 4. Perfil y cobros                          | —                                                             | —        | CP-M-12, CP-M-13                                     | CP-M-14, CP-M-15 |
@@ -50,7 +50,7 @@ Usa la misma base de datos que la app del alumno y el panel de la psicóloga.
 
 | Sección                             | Automáticos                                 | Manuales | Por escribir                       | Bloqueados       |
 | ----------------------------------- | ------------------------------------------- | -------- | ---------------------------------- | ---------------- |
-| Administración 1. Acceso            | CP-N-03                                     | —        | CP-N-02                            | —                |
+| Administración 1. Acceso            | CP-N-02, CP-N-03                            | —        | —                                  | —                |
 | Administración 2. Psicólogas        | —                                           | —        | CP-N-04, CP-N-05, CP-N-06, CP-N-07 | —                |
 | Administración 3. Precios y monedas | CP-N-10, CP-N-11, CP-N-12                   | —        | CP-N-08, CP-N-09, CP-N-27          | —                |
 | Administración 4. Módulos           | —                                           | —        | CP-N-13, CP-N-14                   | —                |

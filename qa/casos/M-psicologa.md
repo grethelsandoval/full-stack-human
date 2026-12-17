@@ -19,8 +19,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-02 · Entrar con Google
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `servidor/acceso.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 1. Entrar con Google
 - Relacionado: R-M-01
