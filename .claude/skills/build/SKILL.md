@@ -1,6 +1,7 @@
 ---
 name: build
 description: Convierte un plan aprobado en issues de GitHub paralelizables y lanza agentes cloud de Claude que los construyen, cada uno con su agente revisor. Úsalo cuando el usuario escriba /build o pida crear los issues o tasks del plan, repartir el trabajo entre agentes cloud, lanzar más agentes o ver cómo va un build. No lo uses para compilar la app (npm run build) ni para diseñar el plan.
+model: fable
 argument-hint: "[ruta o enlace del plan] | despachar <slug> | estado <slug>"
 ---
 
@@ -15,16 +16,18 @@ Dos objetivos guían cada decisión:
 
 ## Cómo encajan las piezas
 
-| Pieza | Qué hace |
-| --- | --- |
-| Creador (esta sesión) | Parte el plan, publica los issues y lanza agentes |
-| Trabajador (sesión cloud) | Toma un issue libre, lo construye, lo integra y toma el siguiente. Sigue [trabajador.md](references/trabajador.md) |
-| Revisor (`.claude/agents/build-reviewer.md`) | Subagente de cada trabajador, con contexto limpio. Aprueba o pide cambios |
-| `scripts/build.mjs` | Valida, publica, reserva y cierra. Úsalo en vez de hacerlo a mano: evita formatos distintos y que dos agentes tomen lo mismo |
+| Pieza | Modelo | Qué hace |
+| --- | --- | --- |
+| Creador (esta sesión) | Fable | Parte el plan, publica los issues y lanza agentes |
+| Trabajador (sesión cloud) | Opus 5.5 | Toma un issue libre, lo construye, lo integra y toma el siguiente. Sigue [trabajador.md](references/trabajador.md) |
+| Revisor (`.claude/agents/build-reviewer.md`) | Opus 5.5 | Subagente de cada trabajador, con contexto limpio. Aprueba o pide cambios |
+| `scripts/build.mjs` | — | Valida, publica, reserva e integra. Úsalo en vez de hacerlo a mano: evita formatos distintos y que dos agentes tomen lo mismo |
 
 El estado vive en GitHub. Issue abierto es pendiente; con rama `claude/build-<slug>-<n>`, en curso; cerrado, completado. Un issue queda disponible en cuanto se cierran sus dependencias: nadie tiene que desbloquearlo.
 
 Los trabajadores integran en la rama `build/<slug>`, no en `main`, porque cada push a `main` se publica en producción. Al final hay un PR de `build/<slug>` a `main` que decide el usuario.
+
+El repositorio no usa CI para ahorrar cuota. En su lugar, `build.mjs integrar` ejecuta las pruebas, el lint y la compilación en la máquina del agente, y exige una revisión aprobada de ese mismo código. Los hooks de `.claude/settings.json` registran los veredictos y frenan los atajos: integrar por otra vía, subir a `main` desde la nube o forzar un push.
 
 ## Según el argumento
 
@@ -47,6 +50,15 @@ Una buena tarea la termina un agente en una sesión, se comprueba con pruebas un
 - **Cada tarea escribe sus pruebas en un archivo propio.** Si su caso ya figura como `it.fails` o `it.todo` en un archivo compartido, de esa línea se encarga la tarea de cierre.
 - **Termina con una tarea de cierre** que depende de todas las demás: actualiza los estados y tablas de `qa/casos/`, quita los `it.fails` e `it.todo` ya cubiertos, pasa todas las comprobaciones y abre el PR a `main`. Así las tareas paralelas no chocan en esos archivos.
 
+### Riesgo
+
+Marca cada tarea con `riesgo`:
+
+- **`alto`**: pagos, datos personales o de salud, acceso y permisos, cambios en datos ya guardados, o cualquier cosa difícil de deshacer.
+- **`normal`**: el resto, incluidos textos y diseño.
+
+Todas pasan por un revisor. Las de riesgo alto necesitan dos revisores distintos y aparecen en una lista para que una persona las mire antes de `main`. Esa revisión es al final, así que no frena a los agentes. Si dudas, es alto. Separa lo delicado en su propia tarea para que lo demás avance ligero.
+
 ### Decisiones pendientes
 
 No inventes reglas de negocio. Si falta una decisión, sepárala para que frene lo mínimo: construye lo que no depende de ella y deja el resto en una tarea con `decision`. Esa tarea se publica, pero nadie la toma hasta que se responda. Los casos «bloqueados» de `qa/casos/` van siempre así.
@@ -67,7 +79,7 @@ Corrige los errores. Mira también las oleadas: si la primera tiene pocas tareas
 
 El repositorio es público y los agentes gastan el uso de la cuenta. Antes de publicar, muestra en un solo mensaje:
 
-- las tareas por oleada, cuántas son AFK y cuántos agentes arrancarían;
+- las tareas por oleada, cuáles son de riesgo alto, cuántas son AFK y cuántos agentes arrancarían;
 - todas las preguntas pendientes juntas, con tu recomendación;
 - qué vas a publicar: la rama, los issues y los agentes.
 
@@ -89,8 +101,8 @@ Publica primero las AFK y se puede repetir: no duplica issues y actualiza los qu
 
 > Eres un trabajador del build `<slug>`. Lee `.claude/skills/build/references/trabajador.md` en este repositorio y síguelo hasta que no queden tareas disponibles.
 
-- Con la CLI: `claude --cloud "<mensaje>"`, una vez por agente. Clona la rama actual, así que debe estar subida.
-- En la app de escritorio: `start_session` con `target: "cloud"` y `source_branch: "build/<slug>"`.
+- Con la CLI: `claude --model opus --cloud "<mensaje>"`, una vez por agente. Clona la rama actual, así que debe estar subida. La documentación no confirma que `--model` se aplique en la nube: compruébalo en la primera sesión.
+- En la app de escritorio: `start_session` con `target: "cloud"`, `source_branch: "build/<slug>"` y el modelo Opus.
 - Si no hay ninguna de las dos, da al usuario el mensaje para pegarlo en claude.ai/code.
 
 El máximo de agentes simultáneos de la cuenta no está publicado. Lanza hasta que el servicio rechace uno y no insistas: los que ya trabajan tomarán el resto. Di cuántos arrancaron de verdad.
@@ -107,6 +119,11 @@ En cada vuelta:
 
 ## Antes del primer build
 
+Lanza **un solo agente** y espera a que integre su primera tarea. Confirma que usa Opus, que el revisor queda registrado y que `integrar` termina. Si algo falla en el entorno, es mejor verlo una vez que en todos los agentes. Después lanza el resto.
+
+Hace falta:
+
 - GitHub conectado a Claude en la web, con permiso de escritura en este repositorio.
 - El entorno cloud con Node 24 (`.nvmrc`) y npm 11.10 o superior.
 - Este skill ya subido a `main`: los agentes cloud solo ven lo que está en GitHub.
+- Sesiones cloud normales. Los hilos de Claude Code Projects no cargan los hooks ni los permisos del repositorio, y sin ellos `integrar` rechaza todo.

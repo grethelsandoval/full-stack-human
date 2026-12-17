@@ -10,6 +10,7 @@ El script convierte cada tarea en un issue con cinco secciones: definición, dep
       "clave": "reprogramar-24h",
       "titulo": "Reprogramar con menos de 24 h",
       "definicion": "El alumno puede reprogramar una vez una sesión pagada a menos de 24 h, y cuenta como su primera falta.",
+      "riesgo": "alto",
       "dependencias": ["contrato-faltas"],
       "descripcion": "Qué cambia, dónde, qué decisiones ya están tomadas y qué queda fuera.",
       "archivos": ["src/dapp/reschedule.ts", "src/dapp/reschedule.test.ts"],
@@ -36,11 +37,12 @@ El script convierte cada tarea en un issue con cinco secciones: definición, dep
 | --- | --- |
 | `slug`, `clave` | Minúsculas, números y guiones. No los cambies después de publicar: identifican el issue |
 | `definicion` | Una o dos frases con el resultado que se puede comprobar |
+| `riesgo` | `normal` o `alto`. Alto: pagos, datos personales, accesos o algo difícil de deshacer |
 | `dependencias` | Claves de otras tareas. `[]` se publica como **AFK**: no depende de nadie |
 | `descripcion` | Lo necesario para construir sin preguntar |
 | `archivos` | Rutas exactas que se crean o cambian, pruebas incluidas. Sin comodines |
 | `referencias` | Artefactos de diseño. `[]` solo si la tarea no tiene interfaz |
-| `pruebas` | Al menos una. `caso` es opcional; `archivo` también va en `archivos` |
+| `pruebas` | Al menos una. `caso` es opcional; `archivo` termina en `.test.ts` o `.test.tsx` y también va en `archivos` |
 | `decision` | Opcional. La pregunta que debe responder el usuario. Mientras exista, nadie toma la tarea |
 
 ## Referencias de diseño

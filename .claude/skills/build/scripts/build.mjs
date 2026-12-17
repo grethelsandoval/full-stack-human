@@ -2,13 +2,15 @@
 /* global console, process */
 // Herramienta del skill build. Usa solo `gh api` (REST): en las sesiones cloud
 // el proxy de GitHub rechaza GraphQL, que es lo que usan `gh issue` y `gh pr`.
-import { execFileSync } from 'node:child_process'
+import { execFileSync, execSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
+import { aprobaciones } from './revisiones.mjs'
 
 const HORAS_ABANDONO = 2
 const DECISION = 'build:decision'
 const EN_CURSO = 'build:en-curso'
+const RIESGO_ALTO = 'riesgo:alto'
 const DE_CONFIANZA = ['OWNER', 'MEMBER', 'COLLABORATOR']
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/
 
@@ -77,6 +79,7 @@ function revisarPlan(plan) {
     for (const campo of ['titulo', 'definicion', 'descripcion']) {
       if (!texto(t[campo])) error(`falta ${campo}.`)
     }
+    if (!['normal', 'alto'].includes(t.riesgo)) error('riesgo debe ser «normal» o «alto».')
     const listas = ['dependencias', 'archivos', 'referencias', 'pruebas']
     const malas = listas.filter((campo) => !Array.isArray(t[campo]))
     if (malas.length) {
@@ -98,7 +101,9 @@ function revisarPlan(plan) {
     if (t.pruebas.length === 0) error('necesita al menos una prueba unitaria.')
     for (const p of t.pruebas) {
       if (!texto(p.archivo) || !texto(p.espera)) error('cada prueba necesita archivo y espera.')
-      else if (!t.archivos.includes(p.archivo)) error(`la prueba ${p.archivo} no figura en archivos.`)
+      else if (!/\.(test|spec)\.[cm]?[jt]sx?$/.test(p.archivo)) {
+        error(`${p.archivo} no se ejecuta con npm test: usa .test.ts o .test.tsx.`)
+      } else if (!t.archivos.includes(p.archivo)) error(`la prueba ${p.archivo} no figura en archivos.`)
     }
     if (/[\w.+-]+@[\w-]+\.\w{2,}/.test(JSON.stringify(t))) {
       error('contiene un correo y el issue es público.')
@@ -157,7 +162,8 @@ function validar(ruta) {
     console.log(`\nOleada ${i + 1} (${oleada.length})`)
     for (const t of oleada) {
       const deps = t.dependencias.length ? `depende de ${t.dependencias.join(', ')}` : 'AFK'
-      console.log(`- ${t.clave}: ${t.titulo} [${deps}]${t.decision ? ' [ESPERA DECISIÓN]' : ''}`)
+      const avisos = `${t.riesgo === 'alto' ? ' [RIESGO ALTO]' : ''}${t.decision ? ' [ESPERA DECISIÓN]' : ''}`
+      console.log(`- ${t.clave}: ${t.titulo} [${deps}]${avisos}`)
     }
   })
   return { plan, oleadas }
@@ -187,7 +193,7 @@ function cuerpoDelIssue(slug, t, numeros) {
     ...(t.decision ? [`> **Espera una decisión:** ${t.decision.replaceAll('\n', '\n> ')}`] : []),
     `## Definición\n\n${t.definicion}`,
     `## Dependencias\n\n${deps}`,
-    `## Descripción\n\n${t.descripcion}\n\n**Archivos:** ${archivos}`,
+    `## Descripción\n\n${t.descripcion}\n\n**Archivos:** ${archivos}\n\n**Riesgo:** ${t.riesgo}`,
     `## Referencias de diseño\n\n${referencias}`,
     `## Pruebas unitarias\n\n${pruebas}`,
   ].join('\n\n')
@@ -216,6 +222,7 @@ function asegurarEtiquetas(slug) {
   const etiquetas = [
     [etiquetaPlan(slug), '1d76db', `Tareas del build ${slug}`],
     [DECISION, 'd93f0b', 'Espera una decisión del usuario'],
+    [RIESGO_ALTO, 'b60205', 'Dos revisiones y visto bueno de una persona antes de main'],
     [EN_CURSO, 'fbca04', 'Un agente la está construyendo'],
   ]
   for (const [name, color, description] of etiquetas) {
@@ -244,7 +251,9 @@ function crear(ruta) {
     const title = `[${slug}] ${t.titulo}`
     const body = cuerpoDelIssue(slug, t, numeros)
     if (!previo) {
-      const labels = [etiquetaPlan(slug), ...(t.decision ? [DECISION] : [])]
+      const labels = [etiquetaPlan(slug)]
+      if (t.riesgo === 'alto') labels.push(RIESGO_ALTO)
+      if (t.decision) labels.push(DECISION)
       const { number, html_url } = api('POST', 'issues', { title, body, labels })
       numeros.set(t.clave, number)
       console.log(`- #${number} creado: ${t.clave} ${html_url}`)
@@ -257,6 +266,10 @@ function crear(ruta) {
     }
     const cambio = previo.title !== title || previo.body.replaceAll('\r', '') !== body
     if (cambio) api('PATCH', `issues/${previo.number}`, { title, body })
+    if (t.riesgo === 'alto' && !tieneEtiqueta(previo, RIESGO_ALTO)) {
+      api('POST', `issues/${previo.number}/labels`, { labels: [RIESGO_ALTO] })
+    }
+    if (t.riesgo !== 'alto' && tieneEtiqueta(previo, RIESGO_ALTO)) quitarEtiqueta(previo.number, RIESGO_ALTO)
     if (t.decision && !tieneEtiqueta(previo, DECISION)) {
       api('POST', `issues/${previo.number}/labels`, { labels: [DECISION] })
     }
@@ -380,21 +393,83 @@ function issueAbierto(slug, numero) {
   return issue
 }
 
-function cerrar(slug, numero, pr) {
-  if (!pr) fallar('Uso: cerrar <slug> <issue> <pr>')
+// Las pruebas del issue deben contar de verdad: en un archivo nuevo no vale
+// dejarlas pendientes, omitidas o marcadas como fallo esperado.
+function revisarPruebasDelIssue(issue, base) {
+  const seccion = issue.body.replaceAll('\r', '').split('## Pruebas unitarias\n')[1] ?? ''
+  const archivos = new Set([...seccion.matchAll(/^- \[[ x]\] .*?`([^`]+)`:/gm)].map((m) => m[1]))
+  for (const archivo of archivos) {
+    if (!existsSync(archivo)) fallar(`Falta el archivo de pruebas del issue: ${archivo}.`)
+    if (git('ls-tree', base, '--', archivo)) continue
+    if (/\b(?:it|test|describe)\.(?:fails|todo|skip|only)\b/.test(readFileSync(archivo, 'utf8'))) {
+      fallar(`${archivo} tiene pruebas pendientes, omitidas o con fallo esperado.`)
+    }
+  }
+}
+
+function comprobarAntesDeIntegrar(slug, issue, rama, pr) {
+  process.chdir(git('rev-parse', '--show-toplevel'))
+  git('fetch', 'origin')
+  const base = `refs/remotes/origin/build/${slug}`
+  const head = git('rev-parse', 'HEAD')
+  if (git('branch', '--show-current') !== rama) fallar(`Cambia a la rama ${rama}.`)
+  if (git('status', '--porcelain')) fallar('Hay archivos sin commitear.')
+  if (head !== git('rev-parse', `refs/remotes/origin/${rama}`) || head !== pr.head.sha) {
+    fallar('El PR no tiene tu último commit: súbelo.')
+  }
+  if (git('merge-base', base, 'HEAD') !== git('rev-parse', base)) {
+    fallar(`build/${slug} avanzó: tráela a tu rama con un merge y vuelve a comprobar.`)
+  }
+  const necesarias = tieneEtiqueta(issue, RIESGO_ALTO) ? 2 : 1
+  const tiene = aprobaciones()
+  if (tiene < necesarias) {
+    fallar(
+      `Este cambio tiene ${tiene} de ${necesarias} aprobaciones. Lanza build-reviewer sobre el código ya commiteado; si cambió después, hace falta otra revisión.`,
+    )
+  }
+  revisarPruebasDelIssue(issue, base)
+  for (const orden of ['npm test', 'npm run lint', 'npm run build']) {
+    console.log(`\n> ${orden}`)
+    try {
+      execSync(orden, { stdio: 'inherit' })
+    } catch {
+      fallar(`Falla «${orden}»: la tarea sigue abierta.`)
+    }
+  }
+  return head
+}
+
+function integrar(slug, numero, pr) {
+  if (!pr) fallar('Uso: integrar <slug> <issue> <pr>')
   const issue = issueAbierto(slug, numero)
   const rama = ramaDe(slug, issue.number)
   const datos = api('GET', `pulls/${Number(pr)}`)
-  if (!datos.merged) fallar(`El PR #${pr} no está integrado: la tarea sigue abierta.`)
   if (datos.base.ref !== `build/${slug}` || datos.head.ref !== rama) {
     fallar(`El PR #${pr} no va de ${rama} a build/${slug}.`)
+  }
+  // Si ya se integró y falló el cierre, repetir el comando solo lo completa.
+  if (!datos.merged) {
+    const sha = comprobarAntesDeIntegrar(slug, issue, rama, datos)
+    try {
+      api('PUT', `pulls/${Number(pr)}/merge`, { merge_method: 'squash', sha })
+    } catch (e) {
+      if (!/HTTP 40[59]/.test(String(e.stderr))) throw e
+      fallar(`GitHub no pudo integrar el PR #${pr}. Trae build/${slug} a tu rama, resuelve y repite.`)
+    }
   }
   api('POST', `issues/${issue.number}/comments`, {
     body: `Completada en #${pr}: pruebas en verde y revisión aprobada.`,
   })
   quitarEtiqueta(issue.number, EN_CURSO)
   api('PATCH', `issues/${issue.number}`, { state: 'closed', state_reason: 'completed' })
-  console.log(`#${issue.number} completada.`)
+  console.log(`\n#${issue.number} integrada y completada.`)
+}
+
+function riesgos(slug) {
+  const altos = issuesDelPlan(slug).filter((i) => tieneEtiqueta(i, RIESGO_ALTO))
+  console.log('## Revisar antes de publicar\n')
+  if (altos.length === 0) console.log('Ninguna tarea de riesgo alto.')
+  for (const i of altos) console.log(`- [ ] #${i.number} ${i.title}`)
 }
 
 function bloquear(slug, numero, motivo) {
@@ -409,12 +484,12 @@ function bloquear(slug, numero, motivo) {
   console.log(`#${issue.number} queda en decisión. Sigue con otra tarea.`)
 }
 
-const comandos = { validar, crear, estado, tomar, cerrar, bloquear }
+const comandos = { validar, crear, estado, tomar, integrar, bloquear, riesgos }
 const [comando, ...args] = process.argv.slice(2)
 try {
   if (!Object.hasOwn(comandos, comando ?? '')) {
     fallar(
-      'Uso: build.mjs validar|crear <json> · estado|tomar <slug> · cerrar <slug> <issue> <pr> · bloquear <slug> <issue> "motivo"',
+      'Uso: build.mjs validar|crear <json> · estado|tomar|riesgos <slug> · integrar <slug> <issue> <pr> · bloquear <slug> <issue> "motivo"',
     )
   }
   comandos[comando](...args)
