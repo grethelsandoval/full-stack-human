@@ -29,9 +29,10 @@ export default defineConfig({
   test: {
     css: false,
     // Varios archivos levantan a la vez su Postgres en memoria: en un equipo
-    // cargado, los 5 s de siempre no alcanzan ni para las pruebas de pantalla.
-    testTimeout: 30_000,
-    hookTimeout: 30_000,
+    // cargado, los 5 s de siempre no alcanzan. CP-B-07 abre las dos bases y
+    // en la integración superó los 30 s.
+    testTimeout: 60_000,
+    hookTimeout: 60_000,
     projects: [
       {
         extends: true,
