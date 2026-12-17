@@ -40,4 +40,23 @@ describe("entorno de pruebas", () => {
     );
     expect(respuesta.status).toBe(200);
   });
+
+  it("admite las restricciones de horario que no se cruza", async () => {
+    const { db } = (await crearEntorno()).contexto;
+    await db.consultar("create extension if not exists btree_gist");
+    await db.consultar(`create table turno (
+      quien int, rango tstzrange,
+      exclude using gist (quien with =, rango with &&)
+    )`);
+    const reservar = (desde: string, hasta: string) =>
+      db.consultar("insert into turno values (1, tstzrange($1, $2))", [
+        new Date(desde),
+        new Date(hasta),
+      ]);
+    await reservar("2026-12-17T15:00:00Z", "2026-12-17T16:00:00Z");
+    await reservar("2026-12-17T16:00:00Z", "2026-12-17T17:00:00Z");
+    await expect(
+      reservar("2026-12-17T15:30:00Z", "2026-12-17T16:30:00Z"),
+    ).rejects.toMatchObject({ code: "23P01" });
+  });
 });

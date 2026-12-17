@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { PGlite } from "@electric-sql/pglite";
+import { btree_gist } from "@electric-sql/pglite/contrib/btree_gist";
 import { afterAll } from "vitest";
 import {
   archivosSimulados,
@@ -83,7 +84,7 @@ const COMO_SUPABASE = `
 `;
 
 async function crearBase(nombre: "app" | "pacientes") {
-  const base = await PGlite.create();
+  const base = await PGlite.create({ extensions: { btree_gist } });
   abiertas.add(base);
   await base.exec(COMO_SUPABASE);
   const carpeta = resolve(process.cwd(), "supabase", nombre, "migrations");
