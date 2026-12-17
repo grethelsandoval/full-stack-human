@@ -168,6 +168,39 @@ async function casillasAbiertas(db: Db, profesionalId: string, ahora: Date) {
   return filas.map((f) => f.inicia_en);
 }
 
+const CASILLA_MS = 60 * MINUTO_MS;
+
+/**
+ * Deja fijas, hasta el fin de la transacción, las casillas que la sesión va a
+ * ocupar. Quien las esté cerrando espera. Si al entrar ya no están, no se
+ * crea una sesión sin horario.
+ */
+async function retenerCasillas(
+  db: Db,
+  profesionalId: string,
+  inicio: Date,
+  minutos: number,
+) {
+  const fin = new Date(inicio.getTime() + minutos * MINUTO_MS);
+  const filas = await db.consultar<{ inicia_en: Date }>(
+    `select inicia_en from casillas
+     where profesional_id = $1 and inicia_en >= $2 and inicia_en < $3
+     order by inicia_en
+     for update`,
+    [profesionalId, inicio, fin],
+  );
+  const abiertas = new Set(filas.map((fila) => fila.inicia_en.getTime()));
+  for (
+    let momento = inicio.getTime();
+    momento < fin.getTime();
+    momento += CASILLA_MS
+  ) {
+    if (!abiertas.has(momento)) {
+      throw rechazo("horario_no_disponible", MENSAJES.horario_no_disponible);
+    }
+  }
+}
+
 async function libres(
   db: Db,
   modulo: ModuloReservable,
@@ -444,6 +477,7 @@ export async function reservar(
           throw rechazo("modulo_completo", MENSAJES.modulo_completo);
       }
 
+      await retenerCasillas(tx, modulo.profesionalId, inicio, modulo.minutos);
       await exigirHorario(tx, modulo, personaId, inicio, ahora);
 
       const inscripcionId =
@@ -645,6 +679,12 @@ export async function reprogramar(
         throw noValido("Elige un horario distinto del actual.");
       }
 
+      await retenerCasillas(
+        tx,
+        modulo.profesionalId,
+        inicio,
+        sesion.minutos,
+      );
       await exigirHorario(tx, modulo, personaId, inicio, ahora, sesion.id);
 
       const suma = regla.cuentaComoFalta ? 1 : 0;
