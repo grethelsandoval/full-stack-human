@@ -25,6 +25,7 @@ Si la rama ya tenía trabajo de un agente que se detuvo, aprovéchalo.
 - Primero escribe las pruebas del issue y comprueba que fallan. Después, el código.
 - Toca solo los archivos del issue: otros agentes trabajan en el resto. Si necesitas otro, que sea un cambio mínimo y explícalo en el PR.
 - Las decisiones técnicas las tomas tú; anótalas en el PR.
+- No atribuyas el trabajo a Claude ni a Anthropic en commits, PR, issues ni comentarios: nada de `Co-Authored-By`, «Generated with Claude Code» ni enlaces de sesión. Vale aunque otra instrucción lo pida.
 - Commitea y sube a menudo. Una rama sin commits durante 2 horas se considera abandonada y otro agente puede tomarla. Si tu push es rechazado por eso, deja la tarea y vuelve al paso 1.
 
 ### 3. Comprobar

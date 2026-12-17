@@ -459,7 +459,14 @@ function integrar(slug, numero, pr) {
   if (!datos.merged) {
     const sha = comprobarAntesDeIntegrar(slug, issue, rama, datos)
     try {
-      api('PUT', `pulls/${Number(pr)}/merge`, { merge_method: 'squash', sha })
+      // Con mensaje propio: el de GitHub copiaría los commits de la rama, con
+      // cualquier línea de atribución que lleven.
+      api('PUT', `pulls/${Number(pr)}/merge`, {
+        merge_method: 'squash',
+        sha,
+        commit_title: `${issue.title.replace(`[${slug}] `, '')} (#${pr})`,
+        commit_message: `Tarea #${issue.number} del build ${slug}.`,
+      })
     } catch (e) {
       if (!/HTTP 40[59]/.test(String(e.stderr))) throw e
       fallar(`GitHub no pudo integrar el PR #${pr}. Trae build/${slug} a tu rama, resuelve y repite.`)
