@@ -141,6 +141,12 @@ describe.each(["pglite", "postgres"] as const)("base %s", (version) => {
     ]);
   });
 
+  it("un valor sin definir se guarda como nulo", async () => {
+    expect(await db.consultar("select $1::text as valor", [undefined])).toEqual(
+      [{ valor: null }],
+    );
+  });
+
   it("un JSON ya escrito no se vuelve a escribir", async () => {
     await db.consultar("insert into nota (id, datos) values (1, $1)", [
       '{"a":1}',

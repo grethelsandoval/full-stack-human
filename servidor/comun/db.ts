@@ -3,7 +3,8 @@ import postgres from "postgres";
 
 /**
  * Acceso a la base. Los valores van siempre en `valores` ($1, $2…), nunca
- * pegados en el SQL. `bigint` y `count(*)` llegan como número y las fechas con
+ * pegados en el SQL; `undefined` se envía como nulo. Una sola sentencia por
+ * consulta. `bigint` y `count(*)` llegan como número y las fechas con
  * hora, como `Date`.
  */
 export interface Db {
@@ -18,6 +19,10 @@ export interface Db {
    */
   transaccion<T>(fn: (tx: Db) => Promise<T>): Promise<T>;
 }
+
+// Sin esto, un campo opcional ausente funcionaría en PGlite y fallaría en la base real.
+const sinIndefinidos = (valores: readonly unknown[]) =>
+  valores.map((valor) => (valor === undefined ? null : valor));
 
 const BIGINT = 20;
 const JSON_OID = 114;
@@ -74,7 +79,7 @@ export function dbPostgres(
     async <T>(texto: string, valores: readonly unknown[] = []) => [
       ...(await cliente.unsafe<(T & postgres.Row)[]>(
         texto,
-        valores as postgres.ParameterOrJSON<never>[],
+        sinIndefinidos(valores) as postgres.ParameterOrJSON<never>[],
       )),
     ];
 
@@ -99,7 +104,7 @@ export function dbPglite(base: PGliteInterface): Db {
   const consultarCon =
     (cliente: PGliteInterface | Transaction): Db["consultar"] =>
     async <T>(texto: string, valores: readonly unknown[] = []) =>
-      (await cliente.query<T>(texto, [...valores], opciones)).rows;
+      (await cliente.query<T>(texto, sinIndefinidos(valores), opciones)).rows;
 
   const enTransaccion = (tx: Transaction, nivel = 1): Db => ({
     consultar: consultarCon(tx),
