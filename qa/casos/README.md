@@ -7,9 +7,9 @@ Hay un archivo por componente, con las mismas letras del doc. 01. La letra Q (si
 
 | Estado       | Qué significa                                                                                      | Casos |
 | ------------ | -------------------------------------------------------------------------------------------------- | ----- |
-| automático   | Lo comprueba un programa con `npm test`                                                            | 97    |
+| automático   | Lo comprueba un programa con `npm test`                                                            | 99    |
 | manual       | Lo prueba una persona siguiendo los pasos                                                          | 4     |
-| por escribir | Caso definido. Figura en `npm test` como pendiente (`it.todo`) y se escribe al empezar su pantalla | 51    |
+| por escribir | Caso definido. Figura en `npm test` como pendiente (`it.todo`) y se escribe al empezar su pantalla | 49    |
 | bloqueado    | Aún no se puede probar: falta una función o una decisión                                           | 10    |
 
 Las pruebas automáticas simulan Google y los pagos. Por eso CP-A-01 y CP-G-07 se prueban a mano antes de cada lanzamiento.
@@ -53,7 +53,7 @@ Usa la misma base de datos que la app del alumno y el panel de la psicóloga.
 | Administración 1. Acceso            | CP-N-02, CP-N-03                            | —        | —                                  | —                |
 | Administración 2. Psicólogas        | —                                           | —        | CP-N-04, CP-N-05, CP-N-06, CP-N-07 | —                |
 | Administración 3. Precios y monedas | CP-N-10, CP-N-11, CP-N-12                   | —        | CP-N-08, CP-N-09, CP-N-27          | —                |
-| Administración 4. Módulos           | —                                           | —        | CP-N-13, CP-N-14                   | —                |
+| Administración 4. Módulos           | CP-N-13, CP-N-14                            | —        | —                                  | —                |
 | Administración 5. Métricas          | CP-N-15, CP-N-16, CP-N-17, CP-N-18, CP-N-19 | —        | CP-N-20, CP-N-21, CP-N-22          | —                |
 | Administración 6. Por resolver      | —                                           | —        | CP-N-24                            | CP-N-01, CP-N-23 |
 | Administración 7. Historial y datos | —                                           | —        | CP-N-25, CP-N-26                   | —                |

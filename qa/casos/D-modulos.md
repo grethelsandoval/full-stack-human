@@ -104,7 +104,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `paginas/modulos.test.tsx`
+- Prueba: `paginas/modulos.test.tsx`, `servidor/modulos-revision.test.ts`
 - Prioridad: alta
 - Sección del recorrido: 3. Inscribirse a un programa (módulo)
 - Relacionado: CP-M-10, CP-M-11

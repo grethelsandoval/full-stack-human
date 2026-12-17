@@ -165,8 +165,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-13 · Revisar y publicar un módulo
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/admin/paginas/modulos.test.tsx`, `servidor/modulos-revision.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 4. Módulos
 - Relacionado: CP-M-08, CP-M-10, R-N-07
@@ -178,8 +179,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-14 · Devolver un módulo con comentarios
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/admin/paginas/modulos.test.tsx`, `servidor/modulos-revision.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 4. Módulos
 - Relacionado: CP-N-13

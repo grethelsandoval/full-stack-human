@@ -125,11 +125,6 @@ describe("Administración 3. Precios y monedas", () => {
   it.todo("CP-N-27: fijar cuánto cobra la psicóloga");
 });
 
-describe("Administración 4. Módulos", () => {
-  it.todo("CP-N-13: revisar y publicar un módulo");
-  it.todo("CP-N-14: devolver un módulo con comentarios");
-});
-
 describe("Administración 5. Métricas", () => {
   it.todo("CP-N-20: filtrar por fechas");
   it.todo("CP-N-21: dinero, faltas y módulos");
