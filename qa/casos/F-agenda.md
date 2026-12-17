@@ -5,8 +5,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-F-01 · Dos builders y el mismo horario
 
 - Estado: automático
-- Resultado hoy: pasa, con cobertura parcial. Se prueba en la versión local: el aviso y los 3 horarios cercanos. Que dos peticiones a la vez no reserven la misma hora lo garantiza la base de datos (R-P-01)
-- Prueba: `paginas/agendar.test.tsx`
+- Resultado hoy: pasa, con cobertura parcial. En el servidor, de dos reservas a la vez solo una se consigue y la otra recibe otros horarios. En la versión local, el aviso y los 3 horarios cercanos. Que dos peticiones a la vez no reserven la misma hora lo garantiza la base de datos (R-P-01); la pantalla se prueba al conectarla
+- Prueba: `servidor/reservas.test.ts`, `paginas/agendar.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
 - Relacionado: R-F-03, plan de QA sección 6
