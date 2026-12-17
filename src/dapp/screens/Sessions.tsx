@@ -1,194 +1,238 @@
-import { Check, ChevronRight, FileText, Lock } from "lucide-react";
-import { catalog, LAYERS, layerLabel, type TrainingModule } from "../catalog";
+import { useState } from "react";
+import {
+  Boton,
+  EstadoSesion,
+  Filtros,
+  Tarjeta,
+  Vacio,
+  type EstadoDeSesion,
+} from "../../ui";
 import { type Booking, moduleProgress } from "../bookings";
+import { catalog, type TrainingModule } from "../catalog";
 import { formatShort } from "../scheduling";
-import { Label, Segments } from "../ui";
+import { LayerTag, TopBar } from "../ui";
+import "../estilos/perfil.css";
 
-function sessionNote(booking: Booking) {
+/** Estado que ve el builder. La marca de inicio de la profesional aún no llega aquí. */
+type State = "programada" | "confirmada" | "pago-pendiente" | "en-revision";
+type Filter = "todas" | State;
+
+function stateOf(booking: Booking): State {
   switch (booking.status) {
-    case "released":
-      return booking.sessionNumber === 1
-        ? "BESSI + Big Five · pago liberado"
-        : "Confirmada · pago liberado";
-    case "funded":
-      return `Agendada · ${booking.amount}.00 USDC en escrow`;
-    case "approved":
-      return "Confirmada · falta liberar el pago";
     case "created":
-      return "Escrow creado · falta el depósito";
+      return "pago-pendiente";
+    case "funded":
+      return "programada";
+    case "approved":
+    case "released":
+      return "confirmada";
     case "disputed":
-      return "En disputa · pago retenido";
+      return "en-revision";
   }
 }
 
-function ModuleTimeline({
+const NAMES: Record<State, { one: string; many: string }> = {
+  programada: { one: "Programada", many: "Programadas" },
+  confirmada: { one: "Confirmada", many: "Confirmadas" },
+  "pago-pendiente": { one: "Pago pendiente", many: "Pago pendiente" },
+  "en-revision": { one: "En revisión", many: "En revisión" },
+};
+
+const ORDER: State[] = [
+  "programada",
+  "confirmada",
+  "pago-pendiente",
+  "en-revision",
+];
+
+const CHIP: Partial<Record<State, EstadoDeSesion>> = {
+  programada: "programada",
+  confirmada: "confirmada",
+};
+
+function StateChip({ state }: { state: State }) {
+  const chip = CHIP[state];
+  if (chip) return <EstadoSesion estado={chip} />;
+  return (
+    <span className="fa-perfil-chip">
+      <span aria-hidden="true">{state === "en-revision" ? "!" : "○"}</span>{" "}
+      {NAMES[state].one}
+    </span>
+  );
+}
+
+/** La reserva vigente de cada número de sesión: la última guardada. */
+function latestBySession(bookings: Booking[]) {
+  const latest = new Map<number, Booking>();
+  for (const booking of bookings) latest.set(booking.sessionNumber, booking);
+  return [...latest.values()].sort((a, b) => a.sessionNumber - b.sessionNumber);
+}
+
+function ModuleSessions({
   module,
   bookings,
+  filter,
+  timeZone,
   onOpenBooking,
   onSchedule,
 }: {
   module: TrainingModule;
   bookings: Booking[];
+  filter: Filter;
+  timeZone?: string;
   onOpenBooking: (booking: Booking) => void;
   onSchedule: (module: TrainingModule) => void;
 }) {
   const progress = moduleProgress(bookings, module.id);
-  const rows = Array.from({ length: progress.total }, (_, index) => {
-    const number = index + 1;
-    return {
-      number,
-      booking:
-        [...progress.sessions]
-          .reverse()
-          .find((b) => b.sessionNumber === number) ?? null,
-    };
-  });
+  const current = latestBySession(progress.sessions);
+  const rows = current.filter(
+    (booking) => filter === "todas" || stateOf(booking) === filter,
+  );
+  if (rows.length === 0) return null;
+  const canBook = !progress.completed && !progress.active && !progress.disputed;
+  const missing = progress.total - current.length;
 
   return (
-    <section className="fa-section" aria-labelledby={`fa-tl-${module.id}`}>
-      <Label color={LAYERS[module.layer].color}>
-        {layerLabel(module.layer)}
-      </Label>
-      <h2 className="fa-h1 fa-h1--sm fa-mt-10" id={`fa-tl-${module.id}`}>
-        {module.skill}
-      </h2>
-      <div className="fa-row fa-between fa-mt-16">
-        <span className="fa-sm fa-muted">
-          {progress.released} de {progress.total} sesiones confirmadas
-        </span>
-        <span className="fa-mono fa-xs fa-muted">
-          {progress.released} / {progress.total}
-        </span>
-      </div>
-      <div className="fa-mt-10">
-        <Segments total={progress.total} done={progress.released} />
-      </div>
-      <ol className="fa-timeline fa-mt-24">
-        {rows.map(({ number, booking }) => {
-          const done = booking?.status === "released";
-          const active = booking && !done;
-          const canBook =
-            !booking &&
-            number === progress.nextSessionNumber &&
-            !progress.active &&
-            !progress.disputed;
-          return (
-            <li key={number}>
-              <span
-                className={`fa-tl-mark ${done ? "is-done" : active ? "is-next" : ""}`}
-              >
-                {done ? <Check size={16} /> : String(number).padStart(2, "0")}
-              </span>
-              <div className="fa-tl-body">
-                <p>
-                  <b className={booking ? "" : "fa-muted"}>Sesión {number}</b>
-                  {booking && (
-                    <span className="fa-sm fa-muted">
-                      {" "}
-                      ·{" "}
-                      {formatShort(
-                        new Date(booking.sessionAt),
-                        booking.timezone,
-                      )}
-                    </span>
-                  )}
-                </p>
-                {booking ? (
-                  <p
-                    className={`fa-xs ${active ? "fa-cyan fa-row fa-gap-6" : "fa-muted"}`}
-                  >
-                    {active && <Lock size={14} aria-hidden="true" />}
-                    {sessionNote(booking)}
-                  </p>
-                ) : (
-                  <p className="fa-xs fa-muted">Por agendar</p>
-                )}
-                {booking && (
-                  <button
-                    type="button"
-                    className="fa-link fa-link--sm"
-                    onClick={() => onOpenBooking(booking)}
-                  >
-                    Ver ticket <ChevronRight size={16} aria-hidden="true" />
-                  </button>
-                )}
-                {canBook && (
-                  <button
-                    type="button"
-                    className="fa-link fa-link--sm"
-                    onClick={() => onSchedule(module)}
-                  >
-                    Agendar <ChevronRight size={16} aria-hidden="true" />
-                  </button>
-                )}
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-
-      <Label as="h2">
-        <span className="fa-block fa-mt-8">Tus recursos</span>
-      </Label>
-      <div className="fa-card fa-card--tight fa-row fa-mt-12">
-        <span className="fa-muted">
-          <FileText size={24} />
-        </span>
-        <p className="fa-sm fa-muted">
-          {module.psychologist.name} compartirá aquí recursos elegidos para ti
-          después de cada sesión.
+    <Tarjeta className="fa-perfil-modulo" aria-label={module.skill}>
+      <div className="fa-perfil-modulo-cabecera">
+        <h2 className="fa-perfil-valor">
+          {module.skill} <LayerTag layer={module.layer} />
+        </h2>
+        <p className="fa-perfil-detalle">
+          {progress.released} de {progress.total} confirmadas
         </p>
       </div>
-    </section>
+      <ul className="fa-perfil-filas">
+        {rows.map((booking) => (
+          <li key={booking.id} className="fa-perfil-fila">
+            <div>
+              <p>
+                <b>Sesión {booking.sessionNumber}</b>
+              </p>
+              <p className="fa-perfil-detalle">
+                {formatShort(new Date(booking.sessionAt), timeZone)} ·{" "}
+                {module.psychologist.name}
+              </p>
+            </div>
+            <StateChip state={stateOf(booking)} />
+            <Boton
+              variante="secundario"
+              compacto
+              onClick={() => onOpenBooking(booking)}
+            >
+              Ver mi sesión
+            </Boton>
+          </li>
+        ))}
+      </ul>
+      {(missing > 0 || canBook) && (
+        <div className="fa-perfil-modulo-pie">
+          {missing > 0 && (
+            <p className="fa-perfil-detalle">
+              {missing === 1
+                ? "Falta agendar 1 sesión."
+                : `Faltan agendar ${missing} sesiones.`}
+            </p>
+          )}
+          {canBook && (
+            <Boton compacto onClick={() => onSchedule(module)}>
+              Agendar la sesión {progress.nextSessionNumber}
+            </Boton>
+          )}
+        </div>
+      )}
+    </Tarjeta>
   );
 }
 
+/** Mis sesiones, por módulo y con filtros por estado (tablero K). */
 export default function Sessions({
   modules: available = catalog,
   bookings,
+  timeZone,
+  onBack,
   onOpenBooking,
   onSchedule,
   onCatalog,
+  onCalendar,
 }: {
   modules?: TrainingModule[];
   bookings: Booking[];
+  timeZone?: string;
+  onBack: () => void;
   onOpenBooking: (booking: Booking) => void;
   onSchedule: (module: TrainingModule) => void;
   onCatalog: () => void;
+  onCalendar: () => void;
 }) {
+  const [filter, setFilter] = useState<Filter>("todas");
   const modules = available.filter(
     (module) => moduleProgress(bookings, module.id).sessions.length > 0,
   );
+  const current = modules.flatMap((module) =>
+    latestBySession(moduleProgress(bookings, module.id).sessions),
+  );
+  const count = (state: State) =>
+    current.filter((booking) => stateOf(booking) === state).length;
+  const options = [
+    { valor: "todas" as Filter, texto: `Todas (${current.length})` },
+    ...ORDER.filter(
+      (state) =>
+        count(state) > 0 || state === "programada" || state === "confirmada",
+    ).map((state) => ({
+      valor: state as Filter,
+      texto: `${NAMES[state].many} (${count(state)})`,
+    })),
+  ];
+
   return (
-    <main className="fa-main fa-with-tabs">
-      <div className="fa-page">
-        <Label>Sesiones</Label>
+    <main className="fa-main fa-with-tabs fa-perfil">
+      <TopBar title="Mi perfil" onBack={onBack} />
+      <div className="fa-page fa-pt-0">
+        <div className="fa-perfil-cabecera">
+          <h1 className="fa-h1">Mis sesiones</h1>
+          {modules.length > 0 && (
+            <Boton variante="secundario" compacto onClick={onCalendar}>
+              Ver en mi calendario
+            </Boton>
+          )}
+        </div>
         {modules.length === 0 ? (
-          <div className="fa-card fa-mt-16">
-            <h1 className="fa-h2">Aún no tienes sesiones.</h1>
-            <p className="fa-muted fa-mt-8">
-              Elige un módulo y agenda tu primera sesión 1 a 1.
-            </p>
-            <button
-              type="button"
-              className="fa-btn fa-btn--primary fa-mt-16"
-              onClick={onCatalog}
-            >
-              Ver módulos
-            </button>
-          </div>
+          <Vacio
+            titulo="Todavía no tienes sesiones"
+            accion={
+              <Boton compacto onClick={onCatalog}>
+                Ver módulos
+              </Boton>
+            }
+          >
+            Elige un módulo y agenda la primera.
+          </Vacio>
         ) : (
-          <div className="fa-stack-40 fa-mt-16">
+          <>
+            <Filtros
+              etiqueta="Filtrar por estado"
+              opciones={options}
+              valor={filter}
+              onCambiar={setFilter}
+            />
             {modules.map((module) => (
-              <ModuleTimeline
+              <ModuleSessions
                 key={module.id}
                 module={module}
                 bookings={bookings}
+                filter={filter}
+                timeZone={timeZone}
                 onOpenBooking={onOpenBooking}
                 onSchedule={onSchedule}
               />
             ))}
-          </div>
+            <p className="fa-perfil-detalle">
+              <b>Qué significa cada estado.</b> Programada: tiene fecha.
+              Confirmada: la confirmaste tú. En revisión: reportaste un problema
+              y lo estamos revisando.
+            </p>
+          </>
         )}
       </div>
     </main>

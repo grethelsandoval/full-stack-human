@@ -162,7 +162,7 @@ describe("2 · Cuestionario", () => {
 
   it("CP-B-05: repetir el check reemplaza el resultado anterior", async () => {
     seedAccount();
-    const user = openApp("#/perfil");
+    const user = openApp("#/datos");
     await user.click(button("Repetir el Human Stack Check"));
     await user.click(button("Haz el Human Stack Check"));
     await answer(user, 10, /Casi siempre/);

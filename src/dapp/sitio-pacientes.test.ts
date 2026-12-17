@@ -14,7 +14,6 @@ describe("Pacientes 1. Acceso", () => {
 
 describe("Pacientes 2. Pruebas psicológicas", () => {
   it.todo("CP-Q-06: enlace vencido o ya usado");
-  it.todo("CP-Q-08: el alumno recibe la devolución en sesión");
 });
 
 describe("Pacientes 3. Carpeta del paciente", () => {
