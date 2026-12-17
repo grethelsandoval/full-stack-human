@@ -31,6 +31,14 @@ export function useSesionesLocal(base: BaseLocal): DatosSesiones {
     estado: base.operacion,
     limpiar: () => setOperacion({ step: "idle", error: null }),
     async confirmar(reserva) {
+      if (reserva.status === "disputed") {
+        setOperacion({
+          step: "idle",
+          error:
+            "Esta sesión tiene un reporte abierto: no se puede confirmar hasta que el equipo lo resuelva.",
+        });
+        return false;
+      }
       if (!firmante) return false;
       let actual = reserva;
       try {
