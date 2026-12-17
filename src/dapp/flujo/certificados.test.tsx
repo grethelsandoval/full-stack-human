@@ -4,7 +4,7 @@ import {
   ANA,
   MARKED,
   MODULE,
-  WALLET,
+  NOW,
   booking,
   button,
   openApp,
@@ -16,8 +16,22 @@ import {
 } from "./preparar";
 import { saveBooking } from "../bookings";
 import { SESSIONS_PER_MODULE } from "../config";
-import { credentialId, firstName, saveName } from "../profile";
+import { credentialId, firstName, saveClaim, saveName } from "../profile";
 import { CredentialView } from "../screens/Credential";
+import type { CertificadoGuardado } from "../datos/certificados";
+
+/** El certificado ya tiene su página pública, como cuando lo emite el servidor. */
+function conVerificacion() {
+  const conEnlace: CertificadoGuardado = {
+    wallet: ANA,
+    moduleId: MODULE.id,
+    holder: "Ana Rojas",
+    claimedAt: NOW.toISOString(),
+    id: "FSH-2026-000123",
+    codigo: "codigo-secreto",
+  };
+  saveClaim(conEnlace);
+}
 
 describe("9 · Recibir el certificado", () => {
   beforeEach(seedAccount);
@@ -54,14 +68,27 @@ describe("9 · Recibir el certificado", () => {
     expect(screen.getByText(/Aún no tienes credenciales/)).toBeInTheDocument();
   });
 
-  it("CP-J-05: compartir copia el texto con el enlace de respaldo", async () => {
+  it("CP-J-05: compartir copia el texto con el enlace de verificación", async () => {
     seedClaim();
+    conVerificacion();
     const user = openApp(`#/credencial/${MODULE.id}`);
     await user.click(button("Compartir credencial"));
     expect(await screen.findByText("Enlace copiado")).toBeInTheDocument();
     const copied = await navigator.clipboard.readText();
     expect(copied).toContain("Completé Regulación de la autoconfianza");
-    expect(copied).toContain("h-release-5");
+    expect(copied).toContain(
+      `${window.location.origin}/verificar/FSH-2026-000123?c=codigo-secreto`,
+    );
+  });
+
+  it("CP-J-05: sin página de verificación comparte solo el texto", async () => {
+    seedClaim();
+    const user = openApp(`#/credencial/${MODULE.id}`);
+    await user.click(button("Compartir credencial"));
+    expect(await screen.findByText("Texto copiado")).toBeInTheDocument();
+    const copied = await navigator.clipboard.readText();
+    expect(copied).toContain("Completé Regulación de la autoconfianza");
+    expect(copied).not.toMatch(/https?:|h-release/);
   });
 
   it("CP-J-09: una sesión sin respuesta en 48 h cuenta para el certificado", () => {
@@ -105,20 +132,17 @@ describe("identificación", () => {
 
 describe("pantallas", () => {
   it("CP-J-03: renders the credential with skill, layer and verifiable record", () => {
-    const last = booking({
-      status: "released",
-      txHashes: { release: "abcdef1234567890" },
-    });
     render(
       <CredentialView
         module={MODULE}
-        claim={{
-          wallet: WALLET,
-          moduleId: MODULE.id,
-          holder: "Camila Rojas",
-          claimedAt: "2026-11-03T12:00:00.000Z",
+        certificado={{
+          moduloId: MODULE.id,
+          id: "FSH-2026-000123",
+          nombre: "Camila Rojas",
+          emitidoEn: "2026-11-03T12:00:00.000Z",
+          anulado: false,
+          enlace: null,
         }}
-        lastSession={last}
         onExplore={vi.fn()}
       />,
     );
@@ -128,6 +152,8 @@ describe("pantallas", () => {
         name: /Credencial de Regulación de la autoconfianza, capa Firewall \(Resiliencia emocional\)/,
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Verificado en blockchain")).toBeInTheDocument();
+    expect(screen.getByText("Certificado verificable")).toBeInTheDocument();
+    expect(screen.getByText("Verificado")).toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent(/blockchain|stellar/i);
   });
 });

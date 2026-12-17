@@ -1,19 +1,25 @@
-import { useState, type CSSProperties } from "react";
-import { Check, Download, Share2 } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Check, Copy, Download, Share2 } from "lucide-react";
+import { Aviso, Boton, BotonEnlace, Carita } from "../../ui";
+import { textoFaltan } from "../../dominio/certificados";
 import { LAYERS, layerLabel, type TrainingModule } from "../catalog";
-import type { Booking } from "../bookings";
-import { type CredentialClaim, credentialId } from "../profile";
+import type { CertificadoEmitido } from "../datos/certificados";
 import { formatDay } from "../scheduling";
-import { txUrl } from "../stellar";
-import {
-  Alert,
-  ExplorerLink,
-  Hash,
-  IconBlockchain,
-  Kv,
-  LayerTag,
-  RowLink,
-} from "../ui";
+import { Kv, LayerTag } from "../ui";
+import "../estilos/certificados.css";
+
+/** Cuántas sesiones del módulo ya cuentan para el certificado. */
+export interface Avance {
+  hechas: number;
+  total: number;
+}
+
+function textoAvance({ hechas, total }: Avance) {
+  const base = `${hechas} de ${total} sesiones confirmadas.`;
+  const faltan = total - hechas;
+  if (faltan <= 0) return base;
+  return `${base} ${faltan === 1 ? "Te falta 1." : `Te faltan ${faltan}.`}`;
+}
 
 function Emblem({
   module,
@@ -43,234 +49,330 @@ function Emblem({
   );
 }
 
+function Barras({ hechas, total }: Avance) {
+  return (
+    <span className="fa-certs-barras" aria-hidden="true">
+      {Array.from({ length: total }, (_, i) => (
+        <span key={i} className={i < hechas ? "is-hecha" : undefined} />
+      ))}
+    </span>
+  );
+}
+
 export function ClaimCredential({
   module,
   onClaim,
 }: {
   module: TrainingModule;
-  onClaim: () => void;
+  onClaim: () => Promise<void>;
+}) {
+  const [ocupado, setOcupado] = useState(false);
+  return (
+    <main className="fa-main fa-certs">
+      <div className="fa-page fa-certs-centro">
+        <Carita emocion="certificado" ancho={180} />
+        <h1 className="fa-h1">
+          ¡Completaste las {module.sessions} sesiones de {module.skill}!
+        </h1>
+        <p className="fa-muted">
+          Tu certificado verificable está listo. Llevará el nombre de tu perfil
+          y la fecha de hoy.
+        </p>
+        <Boton
+          ocupado={ocupado}
+          onClick={async () => {
+            setOcupado(true);
+            try {
+              await onClaim();
+            } finally {
+              setOcupado(false);
+            }
+          }}
+        >
+          Reclama tu credencial
+        </Boton>
+      </div>
+    </main>
+  );
+}
+
+export function CredentialLocked({
+  module,
+  avance,
+  onModule,
+}: {
+  module: TrainingModule;
+  avance: Avance;
+  onModule: () => void;
 }) {
   return (
-    <main className="fa-main fa-glow-coral">
-      <div className="fa-flow">
-        <div className="fa-flow-body fa-pt-40 fa-center-col">
-          <p className="fa-term fa-self-start">
-            <span className="fa-term-p">$</span> git commit -m{" "}
-            <span className="fa-term-o">"{module.skill.toLowerCase()}"</span>
+    <main className="fa-main fa-certs">
+      <div className="fa-page fa-certs-bloqueado">
+        <Carita emocion="camina" ancho={180} />
+        <div className="fa-certs-texto">
+          <h1 className="fa-h2">{textoFaltan(avance.total - avance.hechas)}</h1>
+          <p>
+            Llevas {avance.hechas} de {avance.total} en {module.skill}. Completa
+            las sesiones del módulo para reclamar tu credencial.
           </p>
-          <div className="fa-mt-40">
-            <Emblem module={module} size={160} />
-          </div>
-          <h1 className="fa-h1 fa-mt-24">Completaste tu módulo.</h1>
-          <p className="fa-muted fa-mt-12 fa-narrow">
-            {module.sessions} sesiones confirmadas de{" "}
-            <b className="fa-text">{module.skill}</b> ·{" "}
-            {layerLabel(module.layer)}.
+          <p className="fa-sm fa-muted">
+            También cuenta una sesión que tu profesional inició y que no
+            confirmaste en 48 horas. No cuentan las sesiones perdidas.
           </p>
-          <div className="fa-mt-24 fa-left">
-            <Alert tone="info" icon={<IconBlockchain size={20} />}>
-              Tu credencial queda respaldada por los pagos liberados en
-              blockchain y es permanente.
-            </Alert>
-          </div>
-        </div>
-        <div className="fa-cta">
-          <button
-            type="button"
-            className="fa-btn fa-btn--primary"
-            onClick={onClaim}
-          >
-            Reclama tu credencial
-          </button>
+          <Boton variante="secundario" onClick={onModule}>
+            Ver mi módulo
+          </Boton>
         </div>
       </div>
     </main>
   );
 }
 
+type Copiado = "texto" | "enlace" | "link" | null;
+
 export function CredentialView({
   module,
-  claim,
-  lastSession,
+  certificado,
   onExplore,
 }: {
   module: TrainingModule;
-  claim: CredentialClaim;
-  lastSession: Booking;
+  certificado: CertificadoEmitido;
   onExplore: () => void;
 }) {
-  const [shared, setShared] = useState(false);
-  const hash = lastSession.txHashes.release;
-  const id = credentialId(module.id, lastSession);
-  const alt = `Credencial de ${module.skill}, capa ${layerLabel(module.layer)}, emitida por Full Stack Human y verificada en blockchain`;
+  const [copiado, setCopiado] = useState<Copiado>(null);
+  const espera = useRef<number>(undefined);
+  useEffect(() => () => window.clearTimeout(espera.current), []);
+  const { enlace, anulado } = certificado;
+  const fecha = formatDay(new Date(certificado.emitidoEn));
+  const alt = `Credencial de ${module.skill}, capa ${layerLabel(module.layer)}, a nombre de ${certificado.nombre}, emitida por Full Stack Human el ${fecha}. ID ${certificado.id}`;
 
-  async function share() {
-    const text = `Completé ${module.skill} · ${layerLabel(module.layer)} en Full Stack Human: ${module.sessions} sesiones 1 a 1 con psicólogas.`;
-    const url = hash ? txUrl(hash) : window.location.href;
+  function avisar(que: Copiado) {
+    setCopiado(que);
+    window.clearTimeout(espera.current);
+    espera.current = window.setTimeout(() => setCopiado(null), 2500);
+  }
+
+  async function compartir() {
+    const texto = `Completé ${module.skill} · ${layerLabel(module.layer)} en Full Stack Human: ${module.sessions} sesiones individuales con mi profesional.`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: "Mi credencial FSH", text, url });
+        await navigator.share({
+          title: "Mi certificado de Full Stack Human",
+          text: texto,
+          ...(enlace ? { url: enlace } : {}),
+        });
       } else {
-        await navigator.clipboard.writeText(`${text} ${url}`);
-        setShared(true);
-        window.setTimeout(() => setShared(false), 1800);
+        await navigator.clipboard.writeText(
+          enlace ? `${texto} ${enlace}` : texto,
+        );
+        avisar(enlace ? "enlace" : "texto");
       }
     } catch {
-      /* the person closed the share sheet */
+      /* cerró el menú de compartir o el navegador no dejó copiar */
+    }
+  }
+
+  async function copiarLink() {
+    if (!enlace) return;
+    try {
+      await navigator.clipboard.writeText(enlace);
+      avisar("link");
+    } catch {
+      /* el navegador no dejó copiar */
     }
   }
 
   return (
-    <main className="fa-main fa-with-tabs">
-      <div className="fa-page">
-        <div className="fa-row fa-between">
-          <h1 className="fa-h2">Tu credencial</h1>
-          <span className="fa-row fa-gap-6 fa-mint fa-sm fa-semibold">
-            <IconBlockchain size={18} /> Emitida
+    <main className="fa-main fa-with-tabs fa-certs">
+      <div className="fa-page fa-certs-vista">
+        <div className="fa-certs-cabecera fa-noprint">
+          <h1 className="fa-h2">Tu certificado</h1>
+          <span
+            className={`fa-certs-estado ${anulado ? "is-anulado" : "is-valido"}`}
+          >
+            {anulado ? "Anulado" : "Creado"}
           </span>
         </div>
 
-        <article className="fa-cred fa-mt-16" role="img" aria-label={alt}>
-          <p className="fa-mono fa-xs fa-muted">ID · {id}</p>
-          <p className="fa-label fa-mt-14">
-            Credencial verificable en blockchain
-          </p>
-          <div className="fa-mt-8">
-            <Emblem module={module} />
-          </div>
-          <p className="fa-sm fa-muted fa-mt-18">Se certifica que</p>
-          <p className="fa-holder">{claim.holder}</p>
-          <p className="fa-sm fa-muted fa-mt-6">
-            completó el módulo de entrenamiento
-          </p>
-          <p className="fa-cred-skill">
-            <span className="fa-cyan">&lt;</span>
-            {module.skill}
-            <span className="fa-mint">&gt;</span>
-          </p>
-          <div className="fa-mt-12">
-            <LayerTag layer={module.layer} />
-          </div>
-          <dl className="fa-cred-kv">
-            <Kv k="Emisión">{formatDay(new Date(claim.claimedAt))}</Kv>
-            <Kv k="Metodología">
-              BESSI (Soto et al., 2022; Postigo et al., 2024)
-            </Kv>
-            <Kv k="Emisor">Full Stack Human</Kv>
-            <Kv k="Entrenó con">{module.psychologist.name} · psicóloga</Kv>
-          </dl>
-          {hash && (
-            <div className="fa-verified">
-              <span className="fa-mint">
-                <IconBlockchain size={20} />
+        {anulado && (
+          <Aviso tono="error">
+            <b>Este certificado ya no es válido</b>
+            <br />
+            Full Stack Human lo anuló y ya no se puede compartir. Si crees que
+            es un error, escríbenos desde Ayuda.
+          </Aviso>
+        )}
+
+        <div className="fa-certs-cuerpo">
+          <article
+            className={`fa-certs-documento ${anulado ? "is-anulado" : ""}`}
+            role="img"
+            aria-label={alt}
+          >
+            <div className="fa-certs-franja" aria-hidden="true" />
+            <div className="fa-certs-doc-cabecera">
+              <span className="fa-certs-marca">
+                <Emblem module={module} size={40} /> Full Stack Human
               </span>
-              <div>
-                <p className="fa-mono fa-xs fa-mint fa-caps">
-                  Verificado en blockchain
-                </p>
-                <p className="fa-xs fa-muted">
-                  tx <Hash value={hash} />
-                </p>
-              </div>
+              <span className="fa-mono fa-xs fa-muted">
+                ID {certificado.id}
+              </span>
+            </div>
+            <p className="fa-label fa-certs-tipo">Certificado verificable</p>
+            <p className="fa-certs-nombre">{certificado.nombre}</p>
+            <p className="fa-muted">completó el entrenamiento en</p>
+            <p className="fa-certs-habilidad">
+              {module.skill} <LayerTag layer={module.layer} />
+            </p>
+            <dl className="fa-certs-datos">
+              <Kv k="Entrenamiento">
+                {module.sessions} sesiones individuales en vivo
+              </Kv>
+              <Kv k="Fecha">{fecha}</Kv>
+              <Kv k="Metodología">Marco BESSI</Kv>
+              <Kv k="Con">
+                {module.psychologist.name}, profesional en psicología
+              </Kv>
+            </dl>
+            {!anulado && <span className="fa-certs-sello">Verificado</span>}
+          </article>
+
+          {!anulado && (
+            <div className="fa-certs-acciones fa-noprint">
+              {enlace && (
+                <BotonEnlace
+                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(enlace)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Compartir en LinkedIn
+                </BotonEnlace>
+              )}
+              <Boton
+                variante={enlace ? "secundario" : "principal"}
+                onClick={() => void compartir()}
+              >
+                {copiado === "texto" || copiado === "enlace" ? (
+                  <Check size={20} aria-hidden="true" />
+                ) : (
+                  <Share2 size={20} aria-hidden="true" />
+                )}
+                {copiado === "enlace"
+                  ? "Enlace copiado"
+                  : copiado === "texto"
+                    ? "Texto copiado"
+                    : "Compartir credencial"}
+              </Boton>
+              {enlace && (
+                <Boton variante="secundario" onClick={() => void copiarLink()}>
+                  <Copy size={20} aria-hidden="true" /> Copiar link
+                </Boton>
+              )}
+              <Boton variante="secundario" onClick={() => window.print()}>
+                <Download size={20} aria-hidden="true" /> Descargar PDF
+              </Boton>
+              <p role="status" className="fa-sm fa-certs-copiado">
+                {copiado === "link" &&
+                  "Link copiado. Quien lo abra verá la página pública de verificación."}
+              </p>
             </div>
           )}
-        </article>
-
-        {hash && (
-          <div className="fa-mt-8">
-            <ExplorerLink href={txUrl(hash)}>
-              Ver en el explorador de Stellar
-            </ExplorerLink>
-          </div>
-        )}
-        <div className="fa-stack fa-mt-8 fa-noprint">
-          <button
-            type="button"
-            className="fa-btn fa-btn--primary"
-            onClick={() => void share()}
-          >
-            {shared ? <Check size={20} /> : <Share2 size={20} />}
-            {shared ? "Enlace copiado" : "Compartir credencial"}
-          </button>
-          <button
-            type="button"
-            className="fa-btn fa-btn--secondary"
-            onClick={() => window.print()}
-          >
-            <Download size={20} /> Descargar PDF
-          </button>
         </div>
-        <p className="fa-xs fa-muted fa-mt-12">
-          Registro: transacción que liberó tu última sesión. La emisión con el
-          protocolo ACTA está en integración.
-        </p>
-        <div className="fa-mt-20 fa-noprint">
-          <RowLink onClick={onExplore}>
-            <span className="fa-label">Siguiente capa</span>
-            <span className="fa-sm fa-block fa-mt-4">
-              Explora otro módulo de tu stack.
-            </span>
-          </RowLink>
+
+        <div className="fa-noprint">
+          <Boton variante="secundario" onClick={onExplore}>
+            Explora otro módulo
+          </Boton>
         </div>
       </div>
     </main>
   );
 }
 
+export interface FilaCertificado {
+  module: TrainingModule;
+  avance: Avance;
+  certificado: CertificadoEmitido | null;
+}
+
 export function CredentialList({
-  items,
-  pending,
+  filas,
   onOpen,
   onCatalog,
 }: {
-  items: { module: TrainingModule; claim: CredentialClaim }[];
-  pending: TrainingModule[];
+  filas: FilaCertificado[];
   onOpen: (module: TrainingModule) => void;
   onCatalog: () => void;
 }) {
+  const ninguno = filas.every((fila) => !fila.certificado);
   return (
-    <main className="fa-main fa-with-tabs">
-      <div className="fa-page">
-        <p className="fa-label">Credenciales</p>
-        <h1 className="fa-h1 fa-mt-12">Lo que entrenaste, verificable.</h1>
-        <div className="fa-stack-16 fa-mt-20">
-          {pending.map((module) => (
-            <RowLink key={module.id} onClick={() => onOpen(module)}>
-              <span className="fa-label" style={{ color: "var(--fsh-mint)" }}>
-                Lista para reclamar
-              </span>
-              <b className="fa-block fa-mt-8">{module.skill}</b>
-            </RowLink>
-          ))}
-          {items.map(({ module, claim }) => (
-            <RowLink key={module.id} onClick={() => onOpen(module)}>
-              <span className="fa-row">
-                <Emblem module={module} size={56} />
-                <span>
-                  <b className="fa-block">{module.skill}</b>
-                  <span className="fa-xs fa-muted fa-block">
-                    {layerLabel(module.layer)} ·{" "}
-                    {formatDay(new Date(claim.claimedAt))}
-                  </span>
-                </span>
-              </span>
-            </RowLink>
-          ))}
-          {items.length === 0 && pending.length === 0 && (
-            <div className="fa-card">
-              <p className="fa-muted">
-                Aún no tienes credenciales. Completa las sesiones de un módulo
-                para reclamar la tuya.
-              </p>
-              <button
-                type="button"
-                className="fa-btn fa-btn--primary fa-mt-16"
-                onClick={onCatalog}
-              >
-                Ver módulos
-              </button>
-            </div>
-          )}
+    <main className="fa-main fa-with-tabs fa-certs">
+      <div className="fa-page fa-certs-lista-pagina">
+        <h1 className="fa-h1">Mis certificados</h1>
+        <p className="fa-muted">
+          Puedes crear el certificado de un módulo cuando completas todas sus
+          sesiones. Cada módulo tiene las suyas.
+        </p>
+        {ninguno && (
+          <p>
+            Aún no tienes credenciales. Ganas una por cada módulo que completes.
+          </p>
+        )}
+        {filas.length > 0 ? (
+          <ul className="fa-certs-lista" aria-label="Tus módulos">
+            {filas.map(({ module, avance, certificado }) => {
+              const listo = !certificado && avance.hechas >= avance.total;
+              const id = `fa-cert-${module.id}`;
+              return (
+                <li
+                  key={module.id}
+                  className="fa-certs-fila"
+                  aria-labelledby={id}
+                >
+                  <div className="fa-certs-fila-texto">
+                    <p className="fa-certs-fila-titulo">
+                      <b id={id}>{module.skill}</b>{" "}
+                      <LayerTag layer={module.layer} />
+                    </p>
+                    <Barras {...avance} />
+                    <p className="fa-sm fa-muted">
+                      {textoAvance(avance)}{" "}
+                      {certificado &&
+                        (certificado.anulado
+                          ? "Anulado: ya no es válido."
+                          : `Creado el ${formatDay(new Date(certificado.emitidoEn))}.`)}
+                    </p>
+                  </div>
+                  {certificado ? (
+                    <Boton
+                      variante="secundario"
+                      compacto
+                      onClick={() => onOpen(module)}
+                    >
+                      Ver certificado
+                    </Boton>
+                  ) : (
+                    listo && (
+                      <Boton compacto onClick={() => onOpen(module)}>
+                        Lista para reclamar
+                      </Boton>
+                    )
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <div>
+            <Boton onClick={onCatalog}>Ver módulos</Boton>
+          </div>
+        )}
+        <div className="fa-certs-pie">
+          <Carita emocion="cima" ancho={130} />
+          <p className="fa-sm fa-muted">
+            Después de crearlo, aquí lo encuentras siempre para verlo,
+            descargarlo en PDF o compartirlo.
+          </p>
         </div>
       </div>
     </main>

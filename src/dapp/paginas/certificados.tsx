@@ -3,9 +3,10 @@ import { useDatos } from "../datos/contexto";
 import {
   ClaimCredential,
   CredentialList,
+  CredentialLocked,
   CredentialView,
 } from "../screens/Credential";
-import { ModuloNoEncontrado, NoEncontrado } from "./comun";
+import { ModuloNoEncontrado } from "./comun";
 import { type PropsPagina, useDestinos } from "./navegacion";
 
 export default function PaginaCertificados({
@@ -15,20 +16,27 @@ export default function PaginaCertificados({
   const { catalogo, certificados, perfil, sesiones } = useDatos();
   const { aInicio, aModulo, aModulos } = useDestinos(navigate);
   const { emitidos } = certificados;
-  const avanceDe = (id: string) => moduleProgress(sesiones.reservas, id);
+  const avanceDe = (id: string) => {
+    const { released, total } = moduleProgress(sesiones.reservas, id);
+    return { hechas: Math.min(released, total), total };
+  };
+  const emitidoDe = (id: string) =>
+    emitidos.find((certificado) => certificado.moduloId === id) ?? null;
 
   if (route.name === "credenciales") {
+    const empezados = new Set([
+      ...sesiones.reservas.map((reserva) => reserva.moduleId),
+      ...emitidos.map((certificado) => certificado.moduloId),
+    ]);
     return (
       <CredentialList
-        items={emitidos.flatMap((claim) => {
-          const module = catalogo.buscar(claim.moduleId);
-          return module ? [{ claim, module }] : [];
-        })}
-        pending={catalogo.modulos.filter(
-          (modulo) =>
-            avanceDe(modulo.id).completed &&
-            !emitidos.some((claim) => claim.moduleId === modulo.id),
-        )}
+        filas={catalogo.modulos
+          .filter((modulo) => empezados.has(modulo.id))
+          .map((modulo) => ({
+            module: modulo,
+            avance: avanceDe(modulo.id),
+            certificado: emitidoDe(modulo.id),
+          }))}
         onOpen={(modulo) => navigate({ name: "credencial", id: modulo.id })}
         onCatalog={aModulos}
       />
@@ -37,33 +45,36 @@ export default function PaginaCertificados({
 
   const modulo = catalogo.buscar(route.id);
   if (!modulo) return <ModuloNoEncontrado onVolver={aInicio} />;
-  const avance = avanceDe(modulo.id);
-  if (!avance.completed || !avance.lastReleased) {
+
+  // Un certificado creado se ve siempre, con el nombre que tenía al crearlo.
+  const emitido = emitidoDe(modulo.id);
+  if (emitido) {
     return (
-      <NoEncontrado
-        texto="Completa las sesiones del módulo para reclamar tu credencial."
-        onVolver={() => aModulo(modulo)}
+      <CredentialView
+        module={modulo}
+        certificado={emitido}
+        onExplore={aModulos}
       />
     );
   }
-  const emitido = emitidos.find((claim) => claim.moduleId === modulo.id);
-  if (!emitido) {
+
+  const avance = avanceDe(modulo.id);
+  if (avance.hechas < avance.total) {
     return (
-      <ClaimCredential
+      <CredentialLocked
         module={modulo}
-        onClaim={async () => {
-          await certificados.emitir(modulo.id, perfil.nombre);
-          navigate({ name: "credencial", id: modulo.id });
-        }}
+        avance={avance}
+        onModule={() => aModulo(modulo)}
       />
     );
   }
   return (
-    <CredentialView
+    <ClaimCredential
       module={modulo}
-      claim={emitido}
-      lastSession={avance.lastReleased}
-      onExplore={aModulos}
+      onClaim={async () => {
+        await certificados.emitir(modulo.id, perfil.nombre);
+        navigate({ name: "credencial", id: modulo.id });
+      }}
     />
   );
 }
