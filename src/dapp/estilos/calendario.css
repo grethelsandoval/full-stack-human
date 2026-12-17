@@ -1,0 +1,437 @@
+/* Mi calendario (tablero K2) y Mis pagos (tablero K4). */
+
+/* En la computadora usan más ancho que las pantallas de celular. */
+.fa-main.fa-calendario,
+.fa-main.fa-pagos {
+  max-width: 1040px;
+}
+
+.fa-calendario .fa-page,
+.fa-pagos .fa-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.fa-calendario-cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fa-calendario-cuerpo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.fa-calendario-semana {
+  flex: 3 1 420px;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.fa-calendario-navegar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.fa-calendario-titulo-semana {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.fa-calendario-botones {
+  display: flex;
+  gap: 6px;
+}
+
+.fa-calendario-dias {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fa-calendario-dia {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 96px;
+  padding: 8px;
+  border: 1px solid var(--ui-borde);
+  border-radius: 12px;
+  background: var(--ui-tarjeta);
+}
+
+.fa-calendario-dia.is-hoy {
+  border-color: var(--ui-borde-destacado);
+}
+
+.fa-calendario-fecha {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ui-texto-2);
+}
+
+.fa-calendario-dia.is-hoy .fa-calendario-fecha {
+  font-weight: 800;
+  color: var(--ui-acento);
+}
+
+.fa-calendario-sesion {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--ui-tarjeta-suave);
+  color: var(--ui-texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fa-calendario-sesion.is-elegida {
+  border: 2px solid var(--ui-principal);
+}
+
+.fa-calendario-sesion:focus-visible {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 2px;
+}
+
+.fa-calendario-sesion .ui-estado {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.fa-calendario-hora {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.fa-calendario-nada {
+  margin: 12px 0 0;
+  color: var(--ui-texto-2);
+}
+
+.fa-calendario-detalle {
+  flex: 2 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.fa-calendario-detalle p {
+  margin: 0;
+}
+
+.fa-calendario-cuando {
+  font-weight: 700;
+}
+
+.fa-calendario-que {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.fa-calendario-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fa-calendario-agregar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid var(--ui-borde);
+}
+
+.fa-calendario-agregar-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.fa-calendario-listo {
+  font-weight: 600;
+  color: var(--ui-capa-runtime-tinta);
+}
+
+/* Si no caben los siete días en fila, van uno debajo del otro. */
+@container (max-width: 600px) {
+  .fa-calendario-dias {
+    grid-template-columns: 1fr;
+  }
+
+  .fa-calendario-dia {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: 0;
+  }
+
+  .fa-calendario-fecha {
+    flex: 0 0 64px;
+  }
+
+  .fa-calendario-sesion {
+    flex: 1 1 160px;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+/* ---------- Mis pagos ---------- */
+
+.fa-pagos header p {
+  margin: 4px 0 0;
+}
+
+.fa-pagos-resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.fa-pagos-resumen p {
+  margin: 0;
+}
+
+.fa-pagos-resumen-titulo {
+  font-weight: 700;
+}
+
+.fa-pagos-resumen-n {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.fa-pagos-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fa-pagos-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 16px;
+  border: 1px solid var(--ui-borde);
+  border-radius: 16px;
+  background: var(--ui-tarjeta);
+  color: var(--ui-texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fa-pagos-fila:hover {
+  border-color: var(--ui-borde-destacado);
+}
+
+.fa-pagos-fila:focus-visible {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 2px;
+}
+
+.fa-pagos-fila-texto {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fa-pagos-fila-titulo {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.fa-pagos-monto {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.fa-pagos-ver {
+  font-weight: 600;
+  color: var(--ui-acento);
+}
+
+.fa-pago-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Mismos tonos de estado del pago protegido (tablero G). */
+.fa-pago-estado--protegido {
+  background: #ddf3fa;
+  color: #0b4f66;
+}
+
+.fa-pago-estado--liberado {
+  background: #d7f5e9;
+  color: #05603f;
+}
+
+.fa-pago-estado--congelado {
+  background: #fff0c7;
+  color: #5c4300;
+}
+
+.fa-pago-estado--devuelto,
+.fa-pago-estado--creado {
+  background: #f1e8d8;
+  color: #3a3f4e;
+}
+
+.fa-pagos-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.fa-pagos-cabecera > div {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.fa-pagos-cabecera p {
+  margin: 0;
+}
+
+.fa-pagos-recorrido {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.fa-pagos-paso {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 15px;
+  border-radius: 14px;
+}
+
+.fa-pagos-paso-titulo {
+  font-weight: 800;
+}
+
+.fa-pagos-paso--hecho {
+  background: #d7f5e9;
+  color: #05603f;
+  border: 1px solid #079669;
+}
+
+.fa-pagos-paso--ahora {
+  background: #ddf3fa;
+  color: #0b4f66;
+  border: 2px solid #0a7fa0;
+}
+
+.fa-pagos-paso--alerta {
+  background: #fff0c7;
+  color: #5c4300;
+  border: 2px solid #b07a00;
+}
+
+.fa-pagos-paso--pendiente {
+  background: var(--ui-tarjeta-suave);
+  color: var(--ui-texto-2);
+  border: 1px dashed var(--ui-borde-control);
+}
+
+.fa-pagos-recibo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fa-pagos-recibo p {
+  margin: 0;
+}
+
+.fa-pagos-recibo-titulo {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.fa-pagos-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ui-borde);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* El comprobante se descarga como PDF desde «Imprimir». */
+@media print {
+  .fa-pagos-sin-imprimir,
+  .fa-tabbar,
+  .fa-pagos-cabecera .ui-carita {
+    display: none !important;
+  }
+
+  .fa-pagos-detalle {
+    padding: 0;
+  }
+
+  .fa-pagos-paso,
+  .fa-pago-estado {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fa-calendario-sesion,
+  .fa-pagos-fila {
+    transition: none;
+  }
+}

@@ -130,7 +130,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo/pagos.test.tsx`
+- Prueba: `flujo/pagos.test.tsx`, `paginas/pagos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 5. Pagar la sesión
 - Relacionado: CP-G-09
@@ -143,8 +143,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-G-11 · Módulo completo: se libera por sesión
 
 - Estado: automático
-- Resultado hoy: pasa. Aquí se prueba lo que ve en el panel y en «Mi módulo»; la liberación, en `src/dominio/pagos.test.ts`
-- Prueba: `paginas/panel.test.tsx`
+- Resultado hoy: pasa. Aquí se prueba lo que ve en el panel, en «Mi módulo» y en Mis pagos; la liberación, en `src/dominio/pagos.test.ts`
+- Prueba: `paginas/panel.test.tsx`, `paginas/pagos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 5. Pagar la sesión
 - Relacionado: CP-G-08, CP-H-07, CP-H-02

@@ -47,7 +47,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa, con cobertura parcial. Probado el lado del builder. El de la psicóloga espera su panel (M)
-- Prueba: `flujo/agenda.test.tsx`
+- Prueba: `flujo/agenda.test.tsx`, `paginas/calendario.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
 - Relacionado: Tablero F
