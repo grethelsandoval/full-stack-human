@@ -92,6 +92,8 @@ Respondidas el 17 de diciembre de 2026: se aceptaron todas las recomendaciones. 
 | P9 | ¿A dónde llegan los mensajes de empresas? | A «Por resolver», en administración. Sin correo por ahora |
 | P10 | ¿Por dónde llegan los avisos? | App y correo. El correo queda apagado hasta elegir proveedor |
 | P11 | ¿Se publica la landing nueva? | Sí, al terminar el build |
+| P12 | ¿En qué fecha cuentan las métricas el dinero liberado? | En la que se liberó, no en la que se pagó |
+| P13 | ¿La landing avisa que el pago también se libera si el builder falta y no repone la sesión? | No |
 
 Valores aprobados. Van en un solo archivo de configuración:
 

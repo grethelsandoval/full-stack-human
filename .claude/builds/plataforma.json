@@ -2509,14 +2509,16 @@
         "reglas-metricas"
       ],
       "definicion": "Administración ve cómo va la plataforma por fechas, sin ver datos sensibles.",
-      "descripcion": "Lee antes `.claude/builds/plataforma.md`.\n\nTarjetas y dinero por moneda, con rangos (todo, este mes, 7 días, personalizado). Cada cifra usa la regla de `src/dapp/admin.ts`: si la calculas en SQL, una prueba compara los dos resultados con los mismos datos.\n\nLas fechas filtran sesiones, pagos y faltas, en hora de Bolivia. La respuesta son solo números: ni nombres, ni correos, ni pruebas. Rango al revés: error claro. La pantalla se prueba contra el servidor en memoria (`pruebas/entorno.ts`).\n\n**De las tareas anteriores:**\n- Valida las fechas en la ruta: `inRange` lanza un error con una fecha mal escrita.",
+      "descripcion": "Lee antes `.claude/builds/plataforma.md`.\n\nTarjetas y dinero por moneda, con rangos (todo, este mes, 7 días, personalizado). Cada cifra usa la regla de `src/dapp/admin.ts`: si la calculas en SQL, una prueba compara los dos resultados con los mismos datos.\n\nLas fechas filtran sesiones, pagos y faltas, en hora de Bolivia. La respuesta son solo números: ni nombres, ni correos, ni pruebas. Rango al revés: error claro. La pantalla se prueba contra el servidor en memoria (`pruebas/entorno.ts`).\n\n**Decisiones que aplican:** P12, en la sección 7 del plan.\n\n**De las tareas anteriores:**\n- Valida las fechas en la ruta: `inRange` lanza un error con una fecha mal escrita.\n- Lo liberado cuenta en la fecha en que se liberó, no en la que se pagó (P12). Hoy `activity` usa la del pago: cambia la regla y su prueba. Cada `Payment` necesita la fecha y el monto de cada liberación, que están en la tabla `liberaciones`. Prueba un pago de octubre liberado en noviembre: lo liberado aparece solo en noviembre. Lo protegido sigue contando por la fecha del pago.",
       "archivos": [
         "servidor/metricas.ts",
         "servidor/metricas.rutas.ts",
         "servidor/metricas.test.ts",
         "src/admin/paginas/metricas.tsx",
         "src/admin/paginas/metricas.css",
-        "src/admin/paginas/metricas.test.tsx"
+        "src/admin/paginas/metricas.test.tsx",
+        "src/dapp/admin.ts",
+        "src/dapp/admin.test.ts"
       ],
       "referencias": [
         {
@@ -2553,7 +2555,7 @@
         {
           "caso": "CP-N-20",
           "archivo": "servidor/metricas.test.ts",
-          "espera": "Filtrar por fechas. Dado las métricas abiertas, cuando elige un rango de fechas, entonces las sesiones, los pagos y las faltas se calculan solo con ese rango, en la hora de Bolivia."
+          "espera": "Filtrar por fechas. Dado las métricas abiertas, cuando elige un rango de fechas, entonces las sesiones, los pagos y las faltas se calculan solo con ese rango, en la hora de Bolivia. Lo liberado cuenta en la fecha en que se liberó."
         },
         {
           "caso": "CP-N-21",

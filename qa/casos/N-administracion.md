@@ -268,7 +268,7 @@ Qué significa cada estado: [README](README.md).
 
 **Dado** las métricas abiertas,
 **cuando** elige un rango de fechas,
-**entonces** las sesiones, los pagos y las faltas se calculan solo con ese rango, en la hora de Bolivia.
+**entonces** las sesiones, los pagos y las faltas se calculan solo con ese rango, en la hora de Bolivia. El dinero liberado cuenta en la fecha en que se liberó.
 
 ## CP-N-21 · Dinero, faltas y módulos
 
