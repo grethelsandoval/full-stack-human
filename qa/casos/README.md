@@ -33,16 +33,16 @@ Las secciones 4 a 8 se prueban en las 5 sesiones del módulo, de la primera a la
 
 ## Recorrido de la psicóloga
 
-| Sección                                               | Automáticos                                                                        | Manuales | Por escribir                                         | Bloqueados       |
-| ----------------------------------------------------- | ---------------------------------------------------------------------------------- | -------- | ---------------------------------------------------- | ---------------- |
-| Psicóloga 1. Entrar con Google                        | —                                                                                  | —        | CP-M-02, CP-M-03, CP-M-04                            | —                |
-| Psicóloga 2. Completar sus datos (onboarding)         | —                                                                                  | —        | CP-M-05, CP-M-06, CP-M-07                            | —                |
-| Psicóloga 3. Crear y editar módulos                   | —                                                                                  | —        | CP-M-08, CP-M-09, CP-M-10, CP-M-11                   | —                |
-| Psicóloga 4. Perfil y cobros                          | —                                                                                  | —        | CP-M-12, CP-M-13                                     | CP-M-14, CP-M-15 |
-| Psicóloga 5. Inicio: sesiones de la semana            | —                                                                                  | —        | CP-M-16, CP-M-17, CP-M-18                            | —                |
-| Psicóloga 6. Calendario y disponibilidad              | CP-M-20 ⚠, CP-M-22 ⚠, CP-M-23 ⚠                                                 | —        | CP-M-01, CP-M-19, CP-M-21                            | —                |
-| Psicóloga 7. Estados de la sesión                     | CP-M-24 ⚠, CP-M-25 ⚠, CP-M-26 ⚠, CP-M-27 ⚠, CP-M-28 ⚠, CP-M-29 ⚠, CP-M-30 ⚠ | —        | CP-H-01, CP-M-37                                     | —                |
-| Psicóloga 8. Detalle de la sesión y perfil del alumno | —                                                                                  | —        | CP-M-31, CP-M-32, CP-M-33, CP-M-34, CP-M-35, CP-M-36 | —                |
+| Sección                                               | Automáticos                                                   | Manuales | Por escribir                                         | Bloqueados       |
+| ----------------------------------------------------- | ------------------------------------------------------------- | -------- | ---------------------------------------------------- | ---------------- |
+| Psicóloga 1. Entrar con Google                        | —                                                             | —        | CP-M-02, CP-M-03, CP-M-04                            | —                |
+| Psicóloga 2. Completar sus datos (onboarding)         | —                                                             | —        | CP-M-05, CP-M-06, CP-M-07                            | —                |
+| Psicóloga 3. Crear y editar módulos                   | —                                                             | —        | CP-M-08, CP-M-09, CP-M-10, CP-M-11                   | —                |
+| Psicóloga 4. Perfil y cobros                          | —                                                             | —        | CP-M-12, CP-M-13                                     | CP-M-14, CP-M-15 |
+| Psicóloga 5. Inicio: sesiones de la semana            | —                                                             | —        | CP-M-16, CP-M-17, CP-M-18                            | —                |
+| Psicóloga 6. Calendario y disponibilidad              | CP-M-20, CP-M-22, CP-M-23                                     | —        | CP-M-01, CP-M-19, CP-M-21                            | —                |
+| Psicóloga 7. Estados de la sesión                     | CP-M-24, CP-M-25, CP-M-26, CP-M-27, CP-M-28, CP-M-29, CP-M-30 | —        | CP-H-01, CP-M-37                                     | —                |
+| Psicóloga 8. Detalle de la sesión y perfil del alumno | —                                                             | —        | CP-M-31, CP-M-32, CP-M-33, CP-M-34, CP-M-35, CP-M-36 | —                |
 
 ## Panel de administración
 
@@ -112,16 +112,6 @@ Es un sitio aparte, solo para psicólogas, con una base de datos exclusiva para 
 | CP-J-08 | La app siempre pide 5 sesiones                                                                                                                               |
 | CP-K-01 | La función no existe. Falta definir el registro y qué pasa al borrar con sesiones pagadas                                                                    |
 | CP-K-05 | El perfil solo pide el nombre                                                                                                                                |
-| CP-M-20 | Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla                                                           |
-| CP-M-22 | Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla                                                           |
-| CP-M-23 | Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla                                                           |
-| CP-M-24 | Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla                                                           |
-| CP-M-25 | Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla                                                           |
-| CP-M-26 | Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla                                                           |
-| CP-M-27 | Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla                                                           |
-| CP-M-28 | Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla                                                           |
-| CP-M-29 | Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla                                                           |
-| CP-M-30 | Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla. Liberar el pago a las 48 h necesita un servidor          |
 | CP-N-10 | Falta programar la regla de monedas. Aquí se prueba la regla; la pantalla se prueba al construirla                                                           |
 | CP-N-11 | Falta programar la regla de monedas. Aquí se prueba la regla; la pantalla se prueba al construirla                                                           |
 | CP-N-12 | Falta programar la regla de monedas. Aquí se prueba la regla; la pantalla se prueba al construirla                                                           |

@@ -254,7 +254,7 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-20 · Marcar disponible (celeste)
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla
+- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
 - Prueba: `panel-psicologa.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 6. Calendario y disponibilidad
@@ -281,7 +281,7 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-22 · El alumno reserva (amarillo)
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla
+- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
 - Prueba: `panel-psicologa.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 6. Calendario y disponibilidad
@@ -295,7 +295,7 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-23 · La reserva se mueve (vuelve a celeste)
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla
+- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
 - Prueba: `panel-psicologa.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 6. Calendario y disponibilidad
@@ -309,7 +309,7 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-24 · Iniciar la sesión (naranja)
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla
+- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
 - Prueba: `panel-psicologa.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 7. Estados de la sesión
@@ -323,7 +323,7 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-25 · Iniciar fuera del margen
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla
+- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
 - Prueba: `panel-psicologa.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 7. Estados de la sesión
@@ -337,7 +337,7 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-26 · El alumno la completa (verde)
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla
+- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
 - Prueba: `panel-psicologa.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 7. Estados de la sesión
@@ -351,7 +351,7 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-27 · La psicóloga no la inició (rojo)
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla
+- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
 - Prueba: `panel-psicologa.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 7. Estados de la sesión
@@ -365,7 +365,7 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-28 · El alumno no se presentó (rojo)
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla
+- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
 - Prueba: `panel-psicologa.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 7. Estados de la sesión
@@ -379,7 +379,7 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-29 · No saltarse pasos
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla
+- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
 - Prueba: `panel-psicologa.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 7. Estados de la sesión
@@ -393,7 +393,7 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-30 · El alumno no responde en 48 h
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla. Liberar el pago a las 48 h necesita un servidor
+- Resultado hoy: pasa la regla; la pantalla se prueba al construirla. Liberar el pago a las 48 h necesita un servidor
 - Prueba: `panel-psicologa.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 7. Estados de la sesión
