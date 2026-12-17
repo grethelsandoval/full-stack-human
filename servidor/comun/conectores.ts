@@ -1,0 +1,201 @@
+/**
+ * Servicios externos. Cada uno tiene una versión simulada en memoria que no
+ * cobra, no envía y no sube nada.
+ */
+
+export type EstadoOperacion = "pendiente" | "hecha" | "rechazada";
+
+export interface Operacion {
+  /** Identificador de la operación en el proveedor. */
+  id: string;
+  estado: EstadoOperacion;
+}
+
+interface Importe {
+  /**
+   * Clave de idempotencia: repetirla devuelve la misma operación, sin mover
+   * dinero otra vez.
+   */
+  clave: string;
+  /** Entero, en centavos. */
+  monto: number;
+  moneda: string;
+}
+
+export interface Pasarela {
+  cobrar(datos: Importe): Promise<Operacion>;
+  /** Estado de una operación por su clave, o `null` si nunca llegó. */
+  consultar(clave: string): Promise<Operacion | null>;
+  /** Entrega a la profesional dinero de un cobro protegido. */
+  liberar(
+    datos: Importe & { cobroId: string; profesionalId: string },
+  ): Promise<Operacion>;
+  /** Devuelve al builder dinero de un cobro protegido. */
+  devolver(datos: Importe & { cobroId: string }): Promise<Operacion>;
+}
+
+export interface Mensaje {
+  /** Clave de idempotencia: el mismo aviso no se envía dos veces. */
+  clave: string;
+  para: string;
+  asunto: string;
+  texto: string;
+}
+
+export interface Correo {
+  enviar(mensaje: Mensaje): Promise<void>;
+}
+
+export interface Archivo {
+  ruta: string;
+  contenido: Uint8Array;
+  /** Tipo MIME ya comprobado. */
+  tipo: string;
+}
+
+export interface Archivos {
+  /** Guarda o reemplaza el archivo de esa ruta. */
+  guardar(archivo: Archivo): Promise<void>;
+  enlace(ruta: string): Promise<string>;
+}
+
+// ---------- Versiones simuladas ----------
+
+type TipoOperacion = "cobrar" | "liberar" | "devolver";
+
+/**
+ * Lo que hará la pasarela simulada en la próxima operación nueva:
+ * - `corte_antes`: falla y la operación nunca llegó.
+ * - `corte_despues`: la operación se hizo, pero la respuesta se perdió.
+ */
+export type Respuesta = EstadoOperacion | "corte_antes" | "corte_despues";
+
+export interface OperacionSimulada extends Operacion, Importe {
+  tipo: TipoOperacion;
+  cobroId?: string;
+  profesionalId?: string;
+}
+
+export interface PasarelaSimulada extends Pasarela {
+  /** Operaciones que movieron o intentaron mover dinero, en orden. */
+  readonly operaciones: readonly OperacionSimulada[];
+  /** Respuestas para las próximas operaciones nuevas. Sin nada, salen bien. */
+  programar(...respuestas: Respuesta[]): void;
+  /** Termina una operación que quedó pendiente. */
+  resolver(clave: string, estado: "hecha" | "rechazada"): void;
+}
+
+export function pasarelaSimulada(): PasarelaSimulada {
+  const operaciones: OperacionSimulada[] = [];
+  const programadas: Respuesta[] = [];
+  const buscar = (clave: string) => operaciones.find((o) => o.clave === clave);
+  const publica = ({ id, estado }: Operacion): Operacion => ({ id, estado });
+
+  async function operar(
+    datos: Omit<OperacionSimulada, "id" | "estado">,
+  ): Promise<Operacion> {
+    if (!Number.isSafeInteger(datos.monto) || datos.monto <= 0) {
+      throw new Error("El monto debe ser un entero positivo en centavos.");
+    }
+    const previa = buscar(datos.clave);
+    if (previa) {
+      const igual = (
+        ["tipo", "monto", "moneda", "cobroId", "profesionalId"] as const
+      ).every((campo) => previa[campo] === datos[campo]);
+      if (!igual) throw new Error("La clave ya se usó en otra operación.");
+      return publica(previa);
+    }
+    const respuesta = programadas.shift() ?? "hecha";
+    if (respuesta === "corte_antes") throw new Error("Pasarela sin conexión.");
+    const operacion: OperacionSimulada = {
+      ...datos,
+      id: `sim_${datos.clave}`,
+      estado: respuesta === "corte_despues" ? "hecha" : respuesta,
+    };
+    operaciones.push(operacion);
+    if (respuesta === "corte_despues") {
+      throw new Error("Se perdió la respuesta de la pasarela.");
+    }
+    return publica(operacion);
+  }
+
+  return {
+    operaciones,
+    cobrar: ({ clave, monto, moneda }) =>
+      operar({ tipo: "cobrar", clave, monto, moneda }),
+    liberar: ({ clave, monto, moneda, cobroId, profesionalId }) =>
+      operar({ tipo: "liberar", clave, monto, moneda, cobroId, profesionalId }),
+    devolver: ({ clave, monto, moneda, cobroId }) =>
+      operar({ tipo: "devolver", clave, monto, moneda, cobroId }),
+    async consultar(clave) {
+      const operacion = buscar(clave);
+      return operacion ? publica(operacion) : null;
+    },
+    programar: (...respuestas) => void programadas.push(...respuestas),
+    resolver(clave, estado) {
+      const operacion = buscar(clave);
+      if (operacion?.estado !== "pendiente") {
+        throw new Error("No hay una operación pendiente con esa clave.");
+      }
+      operacion.estado = estado;
+    },
+  };
+}
+
+/**
+ * Para un sitio publicado sin proveedor de pagos: rechaza todo, así nadie cree
+ * que pagó de verdad.
+ */
+export function pasarelaApagada(): Pasarela {
+  const rechazar = async (): Promise<never> => {
+    throw new Error("No hay proveedor de pagos configurado.");
+  };
+  return {
+    cobrar: rechazar,
+    consultar: rechazar,
+    liberar: rechazar,
+    devolver: rechazar,
+  };
+}
+
+export interface CorreoSimulado extends Correo {
+  readonly enviados: readonly Mensaje[];
+  /** Hace fallar los próximos `veces` envíos. */
+  fallar(veces: number): void;
+}
+
+export function correoSimulado(): CorreoSimulado {
+  const enviados: Mensaje[] = [];
+  let fallos = 0;
+  return {
+    enviados,
+    async enviar(mensaje) {
+      if (fallos > 0) {
+        fallos--;
+        throw new Error("Correo sin conexión.");
+      }
+      if (!enviados.some((m) => m.clave === mensaje.clave)) {
+        enviados.push(mensaje);
+      }
+    },
+    fallar: (veces) => void (fallos = veces),
+  };
+}
+
+export interface ArchivosSimulados extends Archivos {
+  readonly guardados: ReadonlyMap<string, Archivo>;
+}
+
+export function archivosSimulados(): ArchivosSimulados {
+  const guardados = new Map<string, Archivo>();
+  return {
+    guardados,
+    async guardar(archivo) {
+      guardados.set(archivo.ruta, archivo);
+    },
+    async enlace(ruta) {
+      if (!guardados.has(ruta)) throw new Error("El archivo no existe.");
+      return `https://archivos.ejemplo.com/${ruta}`;
+    },
+  };
+}
