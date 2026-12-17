@@ -41,7 +41,7 @@ Pasar de la app de prueba, que guarda todo en el navegador, a la plataforma comp
 - **Dinero y agenda en una transacción.** Dos peticiones a la vez no pueden reservar la misma hora, cobrar dos veces ni liberar dos veces: se garantiza con restricciones de la base, no con una consulta previa.
 - **Dinero en enteros** (centavos) con su moneda. Nunca se suman monedas distintas.
 - **Fechas en UTC** con zona horaria. La app las muestra en la zona de quien mira. Las métricas usan `America/La_Paz`.
-- **Servicios externos detrás de un conector** con una versión simulada: pagos, correo y archivos. Sin clave configurada se usa la simulada, que no envía ni cobra nada.
+- **Servicios externos detrás de un conector** con una versión simulada: pagos, correo y archivos. Sin clave configurada se usa la simulada, que no envía ni cobra nada. Excepción: en un sitio publicado, sin `PAGOS_SIMULADOS=si`, cobrar falla; nadie debe creer que pagó.
 - **Errores** con código estable y mensaje en español. No muestran detalles internos ni se registran datos personales en los logs.
 - **Migraciones** solo hacia adelante. Cada tarea usa el archivo que indica su issue. Una migración que borre o transforme datos guardados no se aplica sin el visto bueno del usuario.
 - **Dependencias:** las instala la tarea `cimientos`. Si falta otra, explica por qué en el PR.
@@ -61,6 +61,7 @@ Referencia: `docs/prototipos/`. Léelo con su README. El panel izquierdo de cada
 
 - Cada pantalla tiene sus estados: cargando, vacío, error con «Reintentar» y los de «Si algo sale distinto».
 - Los tableros son de escritorio (1440 × 900). Toda pantalla también debe funcionar a 375 px, sin desplazamiento horizontal.
+- Colores de capa: Runtime menta, API celeste, Merge lima, Firewall coral y Fork amarillo, como en los tableros. Están en `--ui-capa-*`.
 - El estado lleva texto, no solo color. Se usa con teclado y lector de pantalla, y respeta «reducir movimiento».
 - Usa los componentes y colores de la tarea `estilo-app`. Los estilos propios van en el archivo `.css` de tu pantalla.
 - Lo que está entre corchetes en un tablero, como `[PRECIO]`, no está definido. Si tiene valor en la base, se muestra; si no, se omite o dice «Por definir». Nunca se inventa.
