@@ -1,4 +1,5 @@
 import {
+  archivosApagados,
   archivosSimulados,
   correoSimulado,
   pasarelaApagada,
@@ -22,7 +23,11 @@ const conectores = {
       ? pasarelaSimulada()
       : pasarelaApagada(),
   correo: correoSimulado(),
-  archivos: archivosSimulados(),
+  // Sin esto, la foto no se guarda en memoria: se diría que quedó y se perdería.
+  archivos:
+    process.env.ARCHIVOS_SIMULADOS === "si"
+      ? archivosSimulados()
+      : archivosApagados(),
 };
 
 function abrirBase(): Db {

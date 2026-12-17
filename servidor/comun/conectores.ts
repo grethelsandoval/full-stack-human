@@ -199,3 +199,22 @@ export function archivosSimulados(): ArchivosSimulados {
     },
   };
 }
+
+/** El almacenamiento simulado no está: no hay que decir que la foto se guardó. */
+export class ArchivosNoDisponibles extends Error {
+  constructor() {
+    super("No hay almacenamiento de archivos configurado.");
+    this.name = "ArchivosNoDisponibles";
+  }
+}
+
+/**
+ * Para un sitio publicado sin archivos configurados. Guardar y pedir el enlace
+ * fallan: la foto se pierde al reiniciar si solo estaba en memoria.
+ */
+export function archivosApagados(): Archivos {
+  const rechazar = async (): Promise<never> => {
+    throw new ArchivosNoDisponibles();
+  };
+  return { guardar: rechazar, enlace: rechazar };
+}

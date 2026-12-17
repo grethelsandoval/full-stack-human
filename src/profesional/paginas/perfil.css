@@ -1,0 +1,73 @@
+/* Mi perfil: ficha de solo lectura. El formulario vive en bienvenida.css. */
+
+.prof-perfil {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+}
+
+.prof-perfil-ficha {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--ui-borde);
+  border-radius: 20px;
+  background: var(--ui-tarjeta);
+}
+
+.prof-perfil-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.prof-perfil-titulo {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.prof-perfil-titulo p,
+.prof-perfil-bio,
+.prof-perfil dd {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.prof-perfil-titulo p,
+.prof-perfil dt {
+  color: var(--ui-texto-2);
+}
+
+.prof-perfil-bio {
+  margin: 0;
+}
+
+.prof-perfil dl {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+}
+
+.prof-perfil dl > div {
+  padding: 11px 0;
+  border-top: 1px solid var(--ui-borde);
+}
+
+.prof-perfil dt {
+  font-size: 14px;
+}
+
+.prof-perfil dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+.prof-perfil a {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
