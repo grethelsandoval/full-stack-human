@@ -1,5 +1,5 @@
 /**
- * Filas de cada tabla de `supabase/app/migrations/0001_base.sql`, tal como
+ * Filas de cada tabla de `supabase/app/migrations`, tal como
  * llegan de `Db.consultar`: ids `uuid` como texto, montos en centavos como
  * número entero y fechas como `Date`. Es el contrato de las tareas de
  * servidor: si cambia una migración, cambia aquí.
@@ -277,6 +277,12 @@ export interface MensajeSalida {
   creado_en: Fecha;
   intentos: number;
   entregado_en: Fecha | null;
+}
+
+/** Id de un mensaje del sitio de pacientes que ya se aplicó. */
+export interface MensajeRecibido {
+  id: string;
+  en: Fecha;
 }
 
 export interface ContactoEmpresa {
