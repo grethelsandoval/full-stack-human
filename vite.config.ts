@@ -28,6 +28,10 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), dappEntry(), empaquetarApi()],
   test: {
     css: false,
+    // Varios archivos levantan a la vez su Postgres en memoria: en un equipo
+    // cargado, los 5 s de siempre no alcanzan ni para las pruebas de pantalla.
+    testTimeout: 30_000,
+    hookTimeout: 30_000,
     projects: [
       {
         extends: true,
@@ -52,9 +56,6 @@ export default defineConfig({
             "src/**",
             "pacientes/src/**",
           ],
-          // Cada archivo levanta su propio Postgres en memoria.
-          hookTimeout: 30_000,
-          testTimeout: 30_000,
         },
       },
     ],
