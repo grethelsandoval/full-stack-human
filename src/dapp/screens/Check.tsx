@@ -239,7 +239,7 @@ export function CheckResultView({
                 {isFocus && (
                   <p
                     className="fa-xs fa-focus-note"
-                    style={{ color: info.color }}
+                    style={{ color: `var(--ui-capa-${info.id}-tinta)` }}
                   >
                     <IconMeta size={16} /> Una capa para empezar a explorar
                   </p>

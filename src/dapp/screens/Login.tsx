@@ -34,10 +34,9 @@ export default function Login({
 }) {
   return (
     <main className="fa-main fa-login">
-      <div className="fa-blueprint" aria-hidden="true" />
       <div className="fa-login-body">
         <img
-          src="/brand/fsh-simbolo-color-dark.svg"
+          src="/brand/fsh-simbolo-color-light.svg"
           alt="Full Stack Human"
           width={224}
           height={120}

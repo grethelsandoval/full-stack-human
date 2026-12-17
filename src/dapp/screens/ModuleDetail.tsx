@@ -89,14 +89,17 @@ export default function ModuleDetail({
                 </p>
                 <p className="fa-muted fa-mt-6">({info.domain})</p>
               </div>
-              <span style={{ color: info.color }}>
+              <span style={{ color: `var(--ui-capa-${info.id}-tinta)` }}>
                 <ModuleGlyph icon={module.icon} size={48} />
               </span>
             </div>
           </div>
 
           <h1 className="fa-h1 fa-mt-24">{module.skill}</h1>
-          <p className="fa-sm fa-mt-6" style={{ color: info.color }}>
+          <p
+            className="fa-sm fa-mt-6"
+            style={{ color: `var(--ui-capa-${info.id}-tinta)` }}
+          >
             {module.skill} · {layerLabel(module.layer)}
           </p>
           <p className="fa-muted fa-mt-12">
