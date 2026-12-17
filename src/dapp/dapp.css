@@ -13,10 +13,10 @@
 
   /* Sobre fondo claro, los colores de marca se usan en su versión legible (AA).
      Los vivos, para barras y fondos, son --ui-capa-*. */
-  --fsh-mint: var(--ui-capa-merge-tinta);
-  --fsh-cyan: var(--ui-capa-runtime-tinta);
+  --fsh-mint: var(--ui-capa-runtime-tinta);
+  --fsh-cyan: var(--ui-capa-api-tinta);
   --fsh-coral: var(--ui-acento);
-  --fsh-warning: var(--ui-capa-firewall-tinta);
+  --fsh-warning: var(--ui-capa-fork-tinta);
   --fsh-danger: var(--ui-peligro);
   --fsh-disabled-text: #5c6a85;
   --fsh-grad-tech: linear-gradient(135deg, #22c8ee 0%, #3cf0b4 100%);

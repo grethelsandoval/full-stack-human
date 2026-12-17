@@ -7,7 +7,7 @@ export interface LayerInfo {
   id: Layer;
   name: string;
   domain: string;
-  /** Color del dominio (tokens --fsh-domain-*). */
+  /** Color de la capa: el mismo que --ui-capa-*. */
   color: string;
   description: string;
 }
@@ -17,7 +17,7 @@ export const LAYERS: Record<Layer, LayerInfo> = {
     id: "runtime",
     name: "Runtime",
     domain: "Autogestión",
-    color: "#22C8EE",
+    color: "#3CF0B4",
     description:
       "Relacionado con la autogestión: organización, gestión del tiempo, consistencia y regulación de la ejecución de tareas.",
   },
@@ -25,7 +25,7 @@ export const LAYERS: Record<Layer, LayerInfo> = {
     id: "api",
     name: "API",
     domain: "Participación social",
-    color: "#FF6B3D",
+    color: "#22C8EE",
     description:
       "Relacionado con la participación social: liderazgo, persuasión, expresión, conversación y energía.",
   },
@@ -33,7 +33,7 @@ export const LAYERS: Record<Layer, LayerInfo> = {
     id: "merge",
     name: "Merge",
     domain: "Cooperación",
-    color: "#3CF0B4",
+    color: "#B8F23A",
     description:
       "Relacionado con la cooperación: perspectiva de otras personas, confianza, calidez social y trabajo en equipo.",
   },
@@ -41,7 +41,7 @@ export const LAYERS: Record<Layer, LayerInfo> = {
     id: "firewall",
     name: "Firewall",
     domain: "Resiliencia emocional",
-    color: "#FFC857",
+    color: "#FF6B3D",
     description:
       "Relacionado con la regulación frente a presión: regulación del estrés, optimismo, manejo del enfado, autoconfianza e impulsos.",
   },
@@ -49,7 +49,7 @@ export const LAYERS: Record<Layer, LayerInfo> = {
     id: "fork",
     name: "Fork",
     domain: "Innovación",
-    color: "#B8F23A",
+    color: "#FFC857",
     description:
       "Relacionado con la innovación: ideas abstractas, creatividad, procesamiento de información y apertura a otras culturas.",
   },
