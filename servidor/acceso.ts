@@ -50,23 +50,25 @@ export async function yo({ db, identidad }: ConIdentidad): Promise<Yo> {
   };
 }
 
-export interface DatosPrimerAcceso {
-  nombre: string;
-  profesion: string | null;
-  edad: number | null;
+export interface DatosPrimerAcceso extends Perfil {
   versionTerminos: string;
 }
 
 const texto = (valor: unknown) =>
   typeof valor === "string" ? valor.trim() : null;
 
-/** Valida lo que llega del formulario. Lanza `no_valido` con el motivo. */
-export function leerPrimerAcceso(cuerpo: unknown): DatosPrimerAcceso {
-  const datos = (typeof cuerpo === "object" && cuerpo) || {};
-  const { nombre, profesion, edad, versionTerminos } = datos as Record<
-    string,
-    unknown
-  >;
+export interface Perfil {
+  nombre: string;
+  profesion: string | null;
+  edad: number | null;
+}
+
+const campos = (cuerpo: unknown) =>
+  ((typeof cuerpo === "object" && cuerpo) || {}) as Record<string, unknown>;
+
+/** Nombre, profesión y edad, como en el primer acceso y en el perfil. */
+export function leerPerfil(cuerpo: unknown): Perfil {
+  const { nombre, profesion, edad } = campos(cuerpo);
   const nombreLimpio = texto(nombre);
   if (
     !nombreLimpio ||
@@ -89,16 +91,21 @@ export function leerPrimerAcceso(cuerpo: unknown): DatosPrimerAcceso {
   ) {
     throw noValido("Escribe tu edad en años.");
   }
-  const version = texto(versionTerminos);
-  if (!version || !/^[\w.-]{1,40}$/.test(version)) {
-    throw noValido("Acepta los términos para continuar.");
-  }
   return {
     nombre: nombreLimpio,
     profesion: profesionLimpia || null,
     edad: (edad as number | null | undefined) ?? null,
-    versionTerminos: version,
   };
+}
+
+/** Valida lo que llega del formulario. Lanza `no_valido` con el motivo. */
+export function leerPrimerAcceso(cuerpo: unknown): DatosPrimerAcceso {
+  const perfil = leerPerfil(cuerpo);
+  const version = texto(campos(cuerpo).versionTerminos);
+  if (!version || !/^[\w.-]{1,40}$/.test(version)) {
+    throw noValido("Acepta los términos para continuar.");
+  }
+  return { ...perfil, versionTerminos: version };
 }
 
 /** Guarda el primer acceso una sola vez. */
