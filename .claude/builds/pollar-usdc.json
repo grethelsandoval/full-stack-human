@@ -301,20 +301,19 @@
       "dependencias": [
         "base-usdc"
       ],
-      "definicion": "La guía explica cómo dejar andando el ingreso con Pollar y los pagos USDC en testnet, y un script crea las cuentas de prueba.",
-      "descripcion": "Lee antes `.claude/builds/pollar-usdc.md`.\n\n- `docs/puesta-en-marcha.md`: la app ya no usa Google Cloud ni Supabase Auth (pacientes sí). Pasos nuevos: claves de Pollar de testnet, clave de Trustless Work de testnet, cuentas de la plataforma y del emisor, variables de la tabla del plan y `VITE_SERVIDOR=si` como último paso.\n- `scripts/cuentas-prueba.mjs`: crea dos cuentas de testnet (plataforma y emisor del token de prueba) y las financia con Friendbot. Escribe las claves en un archivo que el usuario elige, fuera del repositorio, y en pantalla solo las direcciones públicas. Se niega a correr si `STELLAR_RED` no es `testnet`.\n- `scripts/comprobar-entorno.mjs`: suma las variables nuevas a la lista de la app.\n- `AGENTS.md`: la regla «sin palabras de cripto» admite «USDC» solo en el flujo de pago (D6).",
+      "definicion": "La guía explica cómo dejar andando el ingreso con Pollar y los pagos USDC en testnet, usando el script que genera las variables.",
+      "descripcion": "Lee antes `.claude/builds/pollar-usdc.md`.\n\n- `docs/puesta-en-marcha.md`: la app ya no usa Google Cloud ni Supabase Auth (pacientes sí). Pasos nuevos: claves de Pollar de testnet, clave de Trustless Work de testnet, cuentas de la plataforma y del emisor, variables de la tabla del plan y `VITE_SERVIDOR=si` como último paso.\n- `scripts/generar-entorno.mjs` **ya existe**: genera `app.env` y `pacientes.env` con todas las claves que se pueden crear, incluidas las cuentas de testnet de la plataforma y del emisor (con `--friendbot` las financia), y deja vacías las que se copian de Supabase, Pollar y Trustless Work. No crees otro script de cuentas. La guía lo usa como paso de secretos, en lugar de los comandos `openssl` a mano.\n- `scripts/generar-entorno.test.ts`: pruebas de ese script, sin cambiar lo que hace.\n- `scripts/comprobar-entorno.mjs`: suma las variables nuevas a la lista de la app.\n- `AGENTS.md`: la regla «sin palabras de cripto» admite «USDC» solo en el flujo de pago (D6).",
       "archivos": [
         "docs/puesta-en-marcha.md",
-        "scripts/cuentas-prueba.mjs",
-        "scripts/cuentas-prueba.test.ts",
+        "scripts/generar-entorno.test.ts",
         "scripts/comprobar-entorno.mjs",
         "AGENTS.md"
       ],
       "referencias": [],
       "pruebas": [
         {
-          "archivo": "scripts/cuentas-prueba.test.ts",
-          "espera": "Con Friendbot simulado: crea dos cuentas, escribe el archivo con las claves y en pantalla no aparece ninguna clave secreta; con `STELLAR_RED=public` se niega; si Friendbot falla, no escribe nada."
+          "archivo": "scripts/generar-entorno.test.ts",
+          "espera": "Ejecutando el script en una carpeta temporal: crea los dos archivos con permisos 600; las claves de firma son iguales en los dos y las de trabajos distintas; la clave pública del pase verifica una firma hecha con la privada; las direcciones de testnet tienen formato StrKey válido; la salida en pantalla no contiene ningún valor secreto de los archivos; se niega dentro del repositorio, con una URL sin https y si los archivos ya existen sin --forzar. Sin red: no usa --friendbot."
         }
       ]
     },
