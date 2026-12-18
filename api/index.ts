@@ -2,9 +2,8 @@ import {
   archivosApagados,
   archivosSimulados,
   correoApagado,
-  pasarelaApagada,
-  pasarelaSimulada,
 } from "../servidor/comun/conectores.ts";
+import { pasarelaDeEntorno } from "../servidor/comun/pasarela-entorno.ts";
 import { dbPostgres, type Db } from "../servidor/comun/db.ts";
 import { ErrorApi } from "../servidor/comun/errores.ts";
 import {
@@ -19,13 +18,10 @@ import { rutas } from "../servidor/modulos.ts";
 let db: Db | undefined;
 // En producción no hay correo ni archivos simulados: parecería que el mensaje
 // salió o que la foto quedó guardada. El correo sigue apagado hasta elegir
-// proveedor (P10). Los pagos simulados solo corren si PAGOS_SIMULADOS=si.
+// proveedor (P10). La pasarela se elige en `pasarelaDeEntorno`.
 const publicado = process.env.VERCEL_ENV === "production";
 const conectores = {
-  pasarela:
-    process.env.PAGOS_SIMULADOS === "si"
-      ? pasarelaSimulada()
-      : pasarelaApagada(),
+  pasarela: pasarelaDeEntorno(),
   correo: correoApagado(),
   archivos:
     !publicado && process.env.ARCHIVOS_SIMULADOS === "si"

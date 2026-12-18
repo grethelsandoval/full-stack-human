@@ -35,16 +35,20 @@ type Edicion =
 
 type Resultado = { tono: "ok" | "error"; texto: string };
 
+// USDC ya es una moneda del dominio. Esta pantalla sigue mostrando solo las
+// que devuelve el servidor (hoy, bolivianos y pesos).
 const NOMBRE: Record<Moneda, string> = {
   BOB: "Bolivianos (Bs)",
   ARS: "Pesos argentinos (ARS)",
+  USDC: "USDC",
 };
 
-const UNIDAD: Record<Moneda, string> = { BOB: "Bs", ARS: "ARS" };
+const UNIDAD: Record<Moneda, string> = { BOB: "Bs", ARS: "ARS", USDC: "USDC" };
 
 const EN_PALABRAS: Record<Moneda, string> = {
   BOB: "bolivianos",
   ARS: "pesos argentinos",
+  USDC: "USDC",
 };
 
 const INESPERADO = "No pudimos guardar el cambio. Inténtalo otra vez.";

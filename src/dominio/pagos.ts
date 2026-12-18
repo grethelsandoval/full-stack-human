@@ -3,7 +3,7 @@
  * montos son centavos enteros y siempre llevan su moneda.
  */
 
-const MONEDAS = { BOB: "Bs", ARS: "ARS" } as const;
+const MONEDAS = { BOB: "Bs", ARS: "ARS", USDC: "USDC" } as const;
 
 export type Moneda = keyof typeof MONEDAS;
 
@@ -198,12 +198,16 @@ export function cambiarEstado(
   return hacia;
 }
 
-/** «100 Bs», «15.000 ARS», «99,50 Bs». */
+/** «100 Bs», «15.000 ARS», «99,50 Bs», «3,00 USDC». */
 export function formatear(monto: Monto): string {
   exigirMonto(monto);
   const enteros = Math.floor(monto.centavos / 100);
   const decimales = monto.centavos % 100;
   const miles = String(enteros).replace(/\B(?=(\d{3})+$)/g, ".");
-  const resto = decimales ? `,${String(decimales).padStart(2, "0")}` : "";
+  // USDC siempre lleva centavos. BOB y ARS los omiten cuando son cero.
+  const resto =
+    monto.moneda === "USDC" || decimales
+      ? `,${String(decimales).padStart(2, "0")}`
+      : "";
   return `${miles}${resto} ${MONEDAS[monto.moneda]}`;
 }

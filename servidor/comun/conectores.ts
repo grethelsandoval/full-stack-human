@@ -9,6 +9,11 @@ export interface Operacion {
   /** Identificador de la operación en el proveedor. */
   id: string;
   estado: EstadoOperacion;
+  /**
+   * Transacción que debe firmar el navegador. Solo cuando la operación queda
+   * `pendiente`.
+   */
+  firmar?: { xdr: string; red: "testnet" };
 }
 
 interface Importe {
@@ -20,6 +25,12 @@ interface Importe {
   /** Entero, en centavos. */
   monto: number;
   moneda: string;
+  /** Billetera del builder. */
+  pagador?: string;
+  /** Billetera de la profesional. */
+  destino?: string;
+  /** Comisión de la plataforma, en porcentaje. */
+  comisionPct?: number;
 }
 
 export interface Pasarela {
@@ -94,7 +105,8 @@ export function pasarelaSimulada(): PasarelaSimulada {
   const operaciones: OperacionSimulada[] = [];
   const programadas: Respuesta[] = [];
   const buscar = (clave: string) => operaciones.find((o) => o.clave === clave);
-  const publica = ({ id, estado }: Operacion): Operacion => ({ id, estado });
+  const publica = ({ id, estado, firmar }: Operacion): Operacion =>
+    firmar ? { id, estado, firmar } : { id, estado };
 
   async function operar(
     datos: Omit<OperacionSimulada, "id" | "estado">,
@@ -105,7 +117,16 @@ export function pasarelaSimulada(): PasarelaSimulada {
     const previa = buscar(datos.clave);
     if (previa) {
       const igual = (
-        ["tipo", "monto", "moneda", "cobroId", "profesionalId"] as const
+        [
+          "tipo",
+          "monto",
+          "moneda",
+          "cobroId",
+          "profesionalId",
+          "pagador",
+          "destino",
+          "comisionPct",
+        ] as const
       ).every((campo) => previa[campo] === datos[campo]);
       if (!igual) throw new Error("La clave ya se usó en otra operación.");
       return publica(previa);
@@ -117,6 +138,9 @@ export function pasarelaSimulada(): PasarelaSimulada {
       id: `sim_${datos.clave}`,
       estado: respuesta === "corte_despues" ? "hecha" : respuesta,
     };
+    if (operacion.estado === "pendiente") {
+      operacion.firmar = { xdr: `simulada:${datos.clave}`, red: "testnet" };
+    }
     operaciones.push(operacion);
     if (respuesta === "corte_despues") {
       throw new Error("Se perdió la respuesta de la pasarela.");
@@ -126,12 +150,9 @@ export function pasarelaSimulada(): PasarelaSimulada {
 
   return {
     operaciones,
-    cobrar: ({ clave, monto, moneda }) =>
-      operar({ tipo: "cobrar", clave, monto, moneda }),
-    liberar: ({ clave, monto, moneda, cobroId, profesionalId }) =>
-      operar({ tipo: "liberar", clave, monto, moneda, cobroId, profesionalId }),
-    devolver: ({ clave, monto, moneda, cobroId }) =>
-      operar({ tipo: "devolver", clave, monto, moneda, cobroId }),
+    cobrar: (datos) => operar({ tipo: "cobrar", ...datos }),
+    liberar: (datos) => operar({ tipo: "liberar", ...datos }),
+    devolver: (datos) => operar({ tipo: "devolver", ...datos }),
     async consultar(clave) {
       const operacion = buscar(clave);
       return operacion ? publica(operacion) : null;
@@ -143,6 +164,7 @@ export function pasarelaSimulada(): PasarelaSimulada {
         throw new Error("No hay una operación pendiente con esa clave.");
       }
       operacion.estado = estado;
+      delete operacion.firmar;
     },
   };
 }

@@ -50,9 +50,11 @@ const CUIDADO = [
   ["Se libera", "Recién ahí lo recibe tu profesional."],
 ];
 
+// El selector muestra `precios`, que todavía no incluye USDC.
 const NOMBRE_MONEDA: Record<Moneda, string> = {
   BOB: "Bolivianos (Bs)",
   ARS: "Pesos argentinos (ARS)",
+  USDC: "USDC",
 };
 
 function minutosQueQuedan(venceEn: string, ahora: Date) {

@@ -32,6 +32,14 @@ export interface Persona {
   codigo_paciente: Uuid;
 }
 
+/** Une el id de Pollar con la persona y, si ya la hay, su billetera. */
+export interface CuentaPollar {
+  pollar_id: string;
+  persona_id: Uuid;
+  billetera: string | null;
+  actualizada_en: Fecha;
+}
+
 export interface Administrador {
   correo: string;
   agregado_en: Fecha;
@@ -139,6 +147,11 @@ export interface Ajustes {
   id: true;
   /** Lo que recibe la profesional por sesión, en centavos de Bs. */
   pago_profesional_bs: Centavos | null;
+  /**
+   * Porcentaje de la comisión en USDC. Nulo hasta que administración lo fije.
+   * Es `numeric`: llega como texto, no como los centavos `bigint`.
+   */
+  comision_usdc_pct: string | null;
   actualizado_en: Fecha | null;
 }
 
@@ -159,6 +172,8 @@ export interface Pago {
   clave: string;
   referencia: string | null;
   error: string | null;
+  /** Id del contrato de escrow. Nulo hasta desplegarlo. */
+  escrow: string | null;
   creado_en: Fecha;
 }
 
