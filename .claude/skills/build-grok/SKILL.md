@@ -17,6 +17,9 @@ No programes las tareas tú: el script lanza a Grok y hace lo demás (reservar, 
 
 ## Pasos
 
+El build se elige con `FSH_BUILD=<slug>` (por defecto `plataforma`). Usa una carpeta propia por build con `FSH_GROK_DIR`.
+
+
 1. `grok revisar` y `grok probar`. Si uno falla, para y dilo: no lances trabajadores.
 2. `grok liberar <issues>`: solo para tareas «en curso» de agentes que el usuario confirmó detenidos.
 3. `grok lanzar 1 --tareas 1 --hasta 18:20`. Espera a ver «integrada».
