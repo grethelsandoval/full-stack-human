@@ -129,6 +129,10 @@ En cada vuelta:
 - Si todas las tareas están cerradas y el último trabajador no publicó, ejecuta `build.mjs publicar <slug>`.
 - Detente cuando solo quede trabajo en decisión o el build esté publicado. Entrega el enlace del PR y las tareas de riesgo alto. Si algo salió mal en producción, se deshace revirtiendo ese PR.
 
+### Agentes en un mismo equipo
+
+Los agentes de la nube tienen una máquina cada uno. Si varios trabajan en el mismo equipo, como los de `build-grok`, la suite completa debe correr una sola vez por tarea, al integrar, y con Vitest limitado a 4 procesos: varias suites a la vez saturaron una Mac de 15 núcleos y las pruebas empezaron a fallar por tiempo. Detalle en `.claude/skills/build-grok/SKILL.md`.
+
 ## Antes del primer build
 
 Lanza **un solo agente** y espera a que integre su primera tarea. Confirma que usa Opus y que `integrar` termina, y mide el gasto (ver «Gasto»). Si algo falla en el entorno, es mejor verlo una vez que en todos los agentes. Después lanza el resto.
