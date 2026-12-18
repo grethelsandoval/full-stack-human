@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import {
   ArrowLeft,
+  Bell,
   Check,
   ChevronRight,
   CircleAlert,
@@ -12,9 +13,17 @@ import {
   Info,
   LayoutGrid,
   TriangleAlert,
+  UserRound,
   X,
 } from "lucide-react";
-import { LAYERS, layerLabel, type Layer, type ModuleIcon } from "./catalog";
+import { IconoWhatsapp } from "../ui";
+import {
+  LAYER_ORDER,
+  LAYERS,
+  layerLabel,
+  type Layer,
+  type ModuleIcon,
+} from "./catalog";
 import { shortAddress, txUrl } from "./stellar";
 
 export type Tab = "inicio" | "modulos" | "sesiones" | "credenciales";
@@ -121,11 +130,7 @@ export function ModuleGlyph({
 export function BrandSymbol({ size = 44 }: { size?: number }) {
   return (
     <img
-      src={
-        size < 32
-          ? "/brand/fsh-simbolo-bold-color-dark.svg"
-          : "/brand/fsh-simbolo-color-dark.svg"
-      }
+      src="/brand/fsh-simbolo-color-light.svg"
       alt=""
       width={size}
       height={Math.round(size * 0.54)}
@@ -167,33 +172,77 @@ export function TopBar({
   );
 }
 
+/** Ayuda, avisos y perfil son enlaces: no dependen de quién dibuja la barra. */
 export function TabBar({
   active,
   onSelect,
+  avisos = 0,
+  inicial,
 }: {
-  active: Tab | null;
+  active: Tab | "ayuda" | "avisos" | "perfil" | null;
   onSelect: (tab: Tab) => void;
+  /** Cuántos avisos no leyó. */
+  avisos?: number;
+  /** Inicial del nombre. Si falta, se muestra un ícono. */
+  inicial?: string;
 }) {
   const items: [Tab, string, ReactNode][] = [
-    ["inicio", "Inicio", <House size={24} />],
+    ["inicio", "Panel", <House size={24} />],
     ["modulos", "Módulos", <LayoutGrid size={24} />],
-    ["sesiones", "Sesiones", <IconCalendario />],
-    ["credenciales", "Credenciales", <IconCredencial />],
+    ["credenciales", "Certificados", <IconCredencial />],
   ];
+  // Las sesiones se abren desde el panel.
+  const current = active === "sesiones" ? "inicio" : active;
+  const marca = (id: typeof active) =>
+    current === id
+      ? { className: "is-active", "aria-current": "page" as const }
+      : {};
+  const actual = (id: typeof active) => (current === id ? "page" : undefined);
   return (
-    <nav className="fa-tabbar" aria-label="Navegación principal">
-      {items.map(([tab, label, icon]) => (
-        <button
-          key={tab}
-          type="button"
-          className={active === tab ? "is-active" : ""}
-          aria-current={active === tab ? "page" : undefined}
-          onClick={() => onSelect(tab)}
+    <nav className="fa-nav" aria-label="Menú de la app">
+      <span className="fa-nav-marca">
+        <BrandSymbol size={44} /> Full Stack Human
+      </span>
+      <div className="fa-tabbar">
+        {items.map(([tab, label, icon]) => (
+          <button
+            key={tab}
+            type="button"
+            {...marca(tab)}
+            onClick={() => onSelect(tab)}
+          >
+            {icon}
+            <span>{label}</span>
+          </button>
+        ))}
+        <a href="#/ayuda" {...marca("ayuda")}>
+          <IconoWhatsapp size={22} />
+          <span>Ayuda</span>
+        </a>
+      </div>
+      <div className="fa-nav-cuenta">
+        <a
+          href="#/avisos"
+          className="fa-nav-icono"
+          aria-label={avisos ? `Mis avisos: ${avisos} sin leer` : "Mis avisos"}
+          aria-current={actual("avisos")}
         >
-          {icon}
-          <span>{label}</span>
-        </button>
-      ))}
+          <Bell size={23} aria-hidden="true" />
+          {avisos > 0 && <span className="fa-nav-contador">{avisos}</span>}
+        </a>
+        <a
+          href="#/perfil"
+          className="fa-nav-icono fa-nav-icono--perfil"
+          aria-label="Perfil"
+          aria-current={actual("perfil")}
+        >
+          {inicial ? (
+            <b>{inicial}</b>
+          ) : (
+            <UserRound size={22} aria-hidden="true" />
+          )}
+        </a>
+      </div>
     </nav>
   );
 }
@@ -209,8 +258,11 @@ export function Label({
   color?: string;
   as?: "p" | "span" | "h2";
 }) {
+  // El color vivo de una capa no se lee sobre fondo claro: se usa su tinta.
+  const layer = LAYER_ORDER.find((id) => LAYERS[id].color === color);
+  const ink = layer ? `var(--ui-capa-${layer}-tinta)` : color;
   return (
-    <Tag className="fa-label" style={color ? { color } : undefined}>
+    <Tag className="fa-label" style={ink ? { color: ink } : undefined}>
       {children}
     </Tag>
   );

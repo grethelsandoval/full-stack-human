@@ -17,7 +17,6 @@ import {
   FSH_PLATFORM_ADDRESS,
   FSH_TRAINER_ADDRESS,
   PLATFORM_FEE_PERCENT,
-  SESSION_MINUTES,
   SESSION_PRICE_USD,
   USDC,
 } from "./config";
@@ -41,7 +40,7 @@ export function buildEscrowPayload(
     signer: wallet,
     engagementId,
     title: `${module.skill} · Sesión ${sessionNumber}`,
-    description: `Sesión ${sessionNumber} (${SESSION_MINUTES} min, 1 a 1) de ${module.skill} · ${layerLabel(module.layer)} con ${module.psychologist.name}. Agendada para ${sessionAt}. El pago se libera cuando la sesión se confirma.`,
+    description: `Sesión ${sessionNumber} (${module.sessionMinutes} min, 1 a 1) de ${module.skill} · ${layerLabel(module.layer)} con ${module.psychologist.name}. Agendada para ${sessionAt}. El pago se libera cuando la sesión se confirma.`,
     roles: {
       approver: wallet,
       releaseSigner: wallet,

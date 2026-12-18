@@ -6,7 +6,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa, con cobertura parcial. Falta probar a mano una recarga justo en medio de la firma
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/pagos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 5. Pagar la sesión
 - Relacionado: PA-01, PA-02
@@ -20,7 +20,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/pagos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 5. Pagar la sesión
 - Relacionado: CC-3
@@ -34,7 +34,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `dapp.test.tsx`, `flujo-builder.test.tsx`
+- Prueba: `flujo/pagos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 5. Pagar la sesión
 - Relacionado: CC-3
@@ -48,7 +48,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/pagos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 5. Pagar la sesión
 - Relacionado: PA-03
@@ -62,7 +62,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `dapp.test.tsx`
+- Prueba: `flujo/pagos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 5. Pagar la sesión
 - Relacionado: R-G-06
@@ -76,7 +76,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/pagos.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 5. Pagar la sesión
 - Relacionado: R-G-01
@@ -101,8 +101,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-G-08 · Pagar por sesión o el módulo completo
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Se paga esa sesión o el módulo completo, sin descuento, y se ve cada total antes de pagar
+- Prueba: `src/dapp/paginas/pagar.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 5. Pagar la sesión
 - Relacionado: CP-G-11, CP-H-15, CP-H-16, RN-12
@@ -114,8 +115,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-G-09 · Un precio por moneda
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Cada moneda cobra su precio, sin dólares ni conversión, en la ficha y al pagar
+- Prueba: `src/dapp/paginas/pagar.test.tsx`, `src/dominio/pagos.test.ts`
 - Prioridad: alta
 - Sección del recorrido: 5. Pagar la sesión
 - Relacionado: CP-N-08, CP-N-10
@@ -129,7 +131,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/pagos.test.tsx`, `paginas/pagos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 5. Pagar la sesión
 - Relacionado: CP-G-09
@@ -141,8 +143,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-G-11 · Módulo completo: se libera por sesión
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Aquí se prueba lo que ve en el panel, en «Mi módulo» y en Mis pagos; la liberación, en `src/dominio/pagos.test.ts`
+- Prueba: `paginas/panel.test.tsx`, `paginas/pagos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 5. Pagar la sesión
 - Relacionado: CP-G-08, CP-H-07, CP-H-02

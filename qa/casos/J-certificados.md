@@ -4,8 +4,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-J-01 · Verificar un certificado
 
-- Estado: bloqueado
-- Motivo: Falta la página pública de verificación
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `servidor/certificados.test.ts`, `verificar/Verificar.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 9. Recibir el certificado
 - Relacionado: CC-6, R-J-05
@@ -17,8 +18,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-J-02 · Certificado falso
 
-- Estado: bloqueado
-- Motivo: Falta la página pública de verificación
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `servidor/certificados.test.ts`, `verificar/Verificar.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 9. Recibir el certificado
 - Relacionado: R-J-05
@@ -32,7 +34,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `dapp.test.tsx`, `flujo-builder.test.tsx`
+- Prueba: `flujo/certificados.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 9. Recibir el certificado
 - Relacionado: CC-6, R-J-01, R-J-02
@@ -46,7 +48,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/certificados.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 9. Recibir el certificado
 - Relacionado: BD-04
@@ -60,7 +62,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/certificados.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 9. Recibir el certificado
 - Relacionado: R-J-04
@@ -85,8 +87,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-J-07 · Certificado en otro dispositivo
 
-- Estado: bloqueado
-- Motivo: Falta la base de datos: hoy se guarda solo en el navegador
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `servidor/certificados.test.ts`
 - Prioridad: alta
 - Sección del recorrido: 9. Recibir el certificado
 - Relacionado: R-P-01
@@ -99,8 +102,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-J-08 · Módulos con otro número de sesiones
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. La app siempre pide 5 sesiones
-- Prueba: `flujo-builder.test.tsx`
+- Resultado hoy: pasa
+- Prueba: `flujo/certificados.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 9. Recibir el certificado
 - Relacionado: CP-M-08, CP-J-04
@@ -114,7 +117,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/certificados.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 9. Recibir el certificado
 - Relacionado: CP-H-02, CP-M-30

@@ -5,8 +5,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-I-01 · Abrir una disputa
 
 - Estado: automático
-- Resultado hoy: pasa, con cobertura parcial. El pago se congela; falta el panel del equipo (N)
-- Prueba: `flujo-builder.test.tsx`
+- Resultado hoy: pasa. El reporte con motivo congela el pago y el equipo lo ve para resolverlo
+- Prueba: `src/dapp/datos/servidor-sesiones.test.tsx`, `servidor/casos.test.ts`
 - Prioridad: alta
 - Sección del recorrido: 8. El builder confirma y se libera el pago
 - Relacionado: RN-07, N
@@ -19,8 +19,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-I-02 · La psicóloga no inició la sesión: reprogramar
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. La app no deja reprogramar después de la hora
-- Prueba: `flujo-builder.test.tsx`
+- Resultado hoy: pasa
+- Prueba: `flujo/problemas.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 8. El builder confirma y se libera el pago
 - Relacionado: CP-H-13, CP-M-27. Reemplaza la propuesta RN-04

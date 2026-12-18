@@ -1,0 +1,111 @@
+/* Agendar y reprogramar (tablero F). */
+
+.fa-agenda .fa-flow-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fa-agenda-actual {
+  margin: 0;
+  font-size: 15px;
+}
+
+.fa-agenda-herramientas,
+.fa-agenda-acciones,
+.fa-agenda-cercanos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fa-agenda-cercanos {
+  margin-top: 8px;
+}
+
+.fa-agenda-semana {
+  margin: 0;
+  font-weight: 600;
+}
+
+.fa-agenda-fila {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.fa-agenda-dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 6px 4px;
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 1px var(--ui-borde);
+  color: var(--fsh-disabled-text);
+  font-size: 13px;
+}
+
+.fa-agenda-dia b {
+  font-size: 17px;
+}
+
+.fa-agenda-dia.is-av {
+  color: var(--ui-texto);
+  background: var(--ui-tarjeta);
+  box-shadow: inset 0 0 0 1px var(--ui-borde-control);
+}
+
+.fa-app .fa-agenda-dia.is-sel {
+  background: var(--ui-seleccion);
+  color: var(--ui-seleccion-texto);
+  box-shadow: inset 0 0 0 2px var(--ui-principal);
+}
+
+.fa-agenda-dia:focus-visible,
+.fa-slot:focus-visible {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 2px;
+}
+
+.fa-agenda-dia-titulo {
+  margin: 8px 0 0;
+  font-size: 16px;
+}
+
+.fa-agenda .fa-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.fa-agenda-sub {
+  font-family: var(--fsh-font-body);
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.fa-agenda-resumen {
+  margin: 0;
+  font-size: 15px;
+}
+
+.fa-agenda-sin-cambio {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 400px) {
+  .fa-agenda-fila {
+    gap: 4px;
+  }
+
+  .fa-agenda-dia {
+    font-size: 12px;
+  }
+}

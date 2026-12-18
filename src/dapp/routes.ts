@@ -16,7 +16,17 @@ export type Route =
   | { name: "reclamar"; id: string }
   | { name: "credenciales" }
   | { name: "credencial"; id: string }
-  | { name: "perfil" };
+  | { name: "perfil" }
+  | { name: "mi-modulo"; id: string }
+  | { name: "problema"; id: string }
+  | { name: "calendario" }
+  | { name: "pagos" }
+  | { name: "avisos" }
+  | { name: "pruebas" }
+  | { name: "datos" }
+  | { name: "ayuda" }
+  | { name: "privacidad" }
+  | { name: "terminos" };
 
 export function parseRoute(hash: string): Route {
   const [name, id, action] = hash.replace(/^#\/?/, "").split("/");
@@ -26,28 +36,30 @@ export function parseRoute(hash: string): Route {
       if (id === "resultado") return { name: "check-resultado" };
       return { name: "check" };
     case "modulos":
-      return { name: "modulos" };
     case "sesiones":
-      return { name: "sesiones" };
     case "credenciales":
-      return { name: "credenciales" };
     case "perfil":
-      return { name: "perfil" };
+    case "calendario":
+    case "pagos":
+    case "avisos":
+    case "pruebas":
+    case "datos":
+    case "ayuda":
+    case "privacidad":
+    case "terminos":
+      return { name };
   }
   if (!id) return { name: "inicio" };
   switch (name) {
     case "modulo":
-      return { name: "modulo", id };
+    case "mi-modulo":
     case "agendar":
-      return { name: "agendar", id };
     case "pagar":
-      return { name: "pagar", id };
     case "recarga":
-      return { name: "recarga", id };
     case "reclamar":
-      return { name: "reclamar", id };
     case "credencial":
-      return { name: "credencial", id };
+    case "problema":
+      return { name, id };
     case "sesion":
       if (action === "reprogramar") return { name: "reprogramar", id };
       if (action === "confirmar") return { name: "confirmar", id };
@@ -71,6 +83,14 @@ export function routeToHash(route: Route): string {
     case "sesiones":
     case "credenciales":
     case "perfil":
+    case "calendario":
+    case "pagos":
+    case "avisos":
+    case "pruebas":
+    case "datos":
+    case "ayuda":
+    case "privacidad":
+    case "terminos":
       return `#/${route.name}`;
     case "reprogramar":
     case "confirmar":

@@ -1,0 +1,246 @@
+/* Ficha del builder y la entrada desde el detalle de la sesión. */
+
+.prof-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  max-width: 960px;
+}
+
+.prof-builder-volver {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ui-capa-api-tinta);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.prof-builder-volver:focus-visible,
+.prof-builder-nota a:focus-visible {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 3px;
+}
+
+.prof-builder-cuerpo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.prof-builder-principal {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.prof-builder-ficha,
+.prof-builder-bloque,
+.prof-sesion-builder {
+  min-width: 0;
+  padding: 20px 22px;
+  border: 1px solid var(--ui-borde);
+  border-radius: 20px;
+  background: var(--ui-tarjeta);
+}
+
+.prof-builder-ficha {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-width: 2px;
+  border-color: var(--ui-borde-destacado);
+}
+
+.prof-builder-persona {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.prof-builder-inicial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ui-seleccion);
+  color: var(--ui-seleccion-texto);
+  font-weight: 800;
+  font-size: 1.125rem;
+}
+
+.prof-builder h2,
+.prof-builder h3,
+.prof-builder p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.prof-builder h2 {
+  font-size: clamp(1.5rem, 4vw, 1.75rem);
+}
+
+.prof-builder-persona p,
+.prof-builder-detalle {
+  color: var(--ui-texto-2);
+}
+
+.prof-builder dl {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.prof-builder dl > div {
+  padding: 11px 0;
+  border-top: 1px solid var(--ui-borde);
+}
+
+.prof-builder dt {
+  color: var(--ui-texto-2);
+  font-size: 0.875rem;
+}
+
+.prof-builder dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.prof-builder-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prof-builder-ceja {
+  color: var(--ui-acento);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.prof-builder-puntos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prof-builder-puntos li {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ui-relleno);
+  color: var(--ui-texto);
+  font-weight: 800;
+}
+
+.prof-builder-puntos li[data-hecha="si"] {
+  background: var(--ui-capa-runtime);
+}
+
+.prof-builder-bloque > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prof-builder-bloque > ul > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.prof-builder-nombre {
+  flex: 1 1 160px;
+  font-weight: 700;
+}
+
+.prof-builder-detalle {
+  flex: 1 1 180px;
+}
+
+.prof-builder-estado {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.prof-builder-estado--completado {
+  background: #d7f5e9;
+  color: #05603f;
+}
+
+.prof-builder-estado--abandonado {
+  background: #f8b4ae;
+  color: #6b0f1a;
+}
+
+.prof-builder-estado--sin_completar {
+  background: var(--ui-relleno);
+  color: var(--ui-texto);
+}
+
+.prof-builder-nota {
+  flex: 1 1 220px;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.prof-builder-nota p {
+  color: var(--ui-texto-2);
+}
+
+.prof-builder-nota a {
+  color: var(--ui-capa-api-tinta);
+  font-weight: 600;
+}
+
+.prof-sesion-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 360px;
+  background: var(--ui-tarjeta-suave);
+}
+
+.prof-sesion-builder p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .prof-builder-nota {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}

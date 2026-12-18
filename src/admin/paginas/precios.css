@@ -1,0 +1,140 @@
+/* Pantalla de precios. Colores: --ui-* en src/brand/tokens.css. */
+
+.ad-precios {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 880px;
+  min-width: 0;
+}
+
+.ad-precios h2 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.ad-precios-monedas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.ad-precios-moneda,
+.ad-precios-profesional {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px 22px;
+  border-radius: 20px;
+  color: var(--ui-texto);
+}
+
+.ad-precios-moneda {
+  flex: 1 1 16rem;
+  background: var(--ui-tarjeta);
+  border: 2px solid var(--ui-borde-destacado);
+}
+
+.ad-precios-profesional {
+  background: var(--ui-tarjeta-suave);
+  border: 1px solid var(--ui-borde);
+}
+
+.ad-precios-moneda-cabecera,
+.ad-precios-profesional-fila,
+.ad-precios-acciones,
+.ad-precios-dialogo-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ad-precios-moneda h3,
+.ad-precios-profesional h3 {
+  margin: 0;
+  flex: 1 1 auto;
+  font-size: 1.125rem;
+}
+
+.ad-precios-estado {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ui-relleno);
+  color: var(--ui-texto);
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ad-precios-estado--activa {
+  background: #d7f5e9;
+  color: var(--ui-capa-runtime-tinta);
+}
+
+.ad-precios-monto {
+  margin: 0;
+  flex: 1 1 auto;
+  font-size: 1.875rem;
+  font-weight: 800;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.ad-precios-por {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.ad-precios-nota,
+.ad-precios-vale {
+  margin: 0;
+  color: var(--ui-texto-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.ad-precios-pausa {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fff0c7;
+  color: #5c4300;
+  line-height: 1.5;
+}
+
+.ad-precios-error {
+  margin: 0;
+  color: var(--ui-peligro);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.ad-precios-dialogo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ad-precios-dialogo-acciones {
+  justify-content: flex-end;
+}
+
+@media (max-width: 480px) {
+  .ad-precios h2 {
+    font-size: 1.5rem;
+  }
+
+  .ad-precios-moneda,
+  .ad-precios-profesional {
+    flex-basis: 100%;
+    padding: 16px;
+  }
+
+  .ad-precios-dialogo-acciones > * {
+    flex: 1 1 auto;
+  }
+}

@@ -5,7 +5,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 
 export default tseslint.config(
-  { ignores: ["dist", "node_modules"] },
+  { ignores: ["**/dist", "**/dist-api", "**/node_modules"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -19,5 +19,12 @@ export default tseslint.config(
         { allowConstantExport: true },
       ],
     },
+  },
+  {
+    files: [
+      "{api,servidor,compartido,pruebas,scripts}/**/*.{ts,js,mjs}",
+      "pacientes/{api,servidor,pruebas}/**/*.ts",
+    ],
+    languageOptions: { globals: globals.node },
   },
 );

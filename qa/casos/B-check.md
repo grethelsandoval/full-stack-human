@@ -5,8 +5,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-B-01 · Recargar a la mitad
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Hoy se pierden las respuestas, sin aviso
-- Prueba: `flujo-builder.test.tsx`
+- Resultado hoy: pasa. Las respuestas se guardan en cada paso y al volver se ofrece «Continuar» o «Empezar de nuevo»
+- Prueba: `flujo/check.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 2. Cuestionario
 - Relacionado: R-P-01, R-B-03
@@ -19,8 +19,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-B-02 · Resultado del check
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Las 5 capas están bien; falta el aviso nuevo, cuyo texto sigue en consulta legal (Q-19)
-- Prueba: `dapp.test.tsx`, `flujo-builder.test.tsx`
+- Resultado hoy: pasa. Muestra las 5 capas y el aviso nuevo; el texto sigue en consulta legal (Q-19)
+- Prueba: `flujo/check.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 2. Cuestionario
 - Relacionado: R-B-02, R-P-03
@@ -34,7 +34,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `dapp.test.tsx`, `flujo-builder.test.tsx`
+- Prueba: `flujo/check.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 2. Cuestionario
 - Relacionado: R-B-01
@@ -48,7 +48,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/check.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 2. Cuestionario
 - Relacionado: R-B-01
@@ -62,7 +62,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/check.test.tsx`, `pacientes/servidor/check.test.ts`
 - Prioridad: media
 - Sección del recorrido: 2. Cuestionario
 - Relacionado: R-B-05
@@ -76,7 +76,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `dapp.test.tsx`
+- Prueba: `flujo/check.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 2. Cuestionario
 - Relacionado: R-B-01
@@ -88,8 +88,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-B-07 · Dónde se guardan las respuestas
 
-- Estado: bloqueado
-- Motivo: Falta el sistema externo para datos sensibles
+- Estado: automático
+- Resultado hoy: pasa en el servidor. La pantalla del check aún guarda en el navegador hasta conectarla con `src/cliente/check.ts`
+- Prueba: `pacientes/servidor/check.test.ts`
 - Prioridad: alta
 - Sección del recorrido: 2. Cuestionario
 - Relacionado: CP-M-36

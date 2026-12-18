@@ -1,0 +1,175 @@
+/* Public test link. Fits 375px: nothing in this file assumes a wider screen. */
+
+.pa-pruebas {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.pa-pruebas-franja {
+  display: flex;
+  height: 5px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.pa-pruebas-franja > span {
+  flex: 1;
+}
+
+.pa-pruebas-franja > span:nth-child(1) {
+  background: var(--ui-capa-runtime);
+}
+.pa-pruebas-franja > span:nth-child(2) {
+  background: var(--ui-capa-api);
+}
+.pa-pruebas-franja > span:nth-child(3) {
+  background: var(--ui-capa-merge);
+}
+.pa-pruebas-franja > span:nth-child(4) {
+  background: var(--ui-capa-firewall);
+}
+.pa-pruebas-franja > span:nth-child(5) {
+  background: var(--ui-capa-fork);
+}
+
+.pa-pruebas-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.pa-pruebas-hero .ui-carita {
+  width: min(180px, 100%);
+  height: auto;
+}
+
+.pa-pruebas-texto {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pa-pruebas-texto h1,
+.pa-pruebas-texto h2,
+.pa-pruebas-texto p {
+  margin: 0;
+}
+
+.pa-pruebas-texto h1:focus {
+  outline: none;
+}
+
+.pa-pruebas-avance {
+  display: grid;
+  gap: 6px;
+}
+
+.pa-pruebas-avance p {
+  margin: 0;
+}
+
+.pa-pruebas-avance p:first-child {
+  font-weight: 700;
+}
+
+.pa-pruebas-barra {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ui-relleno);
+  overflow: hidden;
+}
+
+.pa-pruebas-barra > span {
+  display: block;
+  height: 100%;
+  background: var(--ui-capa-runtime);
+}
+
+.pa-pruebas-opciones {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.pa-pruebas-opciones legend {
+  margin-bottom: 4px;
+  padding: 0;
+  font-family: var(--fsh-font-display);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.pa-pruebas-opciones legend:focus {
+  outline: none;
+}
+
+.pa-pruebas-opcion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--ui-borde);
+  border-radius: 14px;
+  background: var(--ui-tarjeta);
+  cursor: pointer;
+}
+
+.pa-pruebas-opcion:focus-within {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 3px;
+}
+
+.pa-pruebas-opcion:has(:checked) {
+  border-color: var(--ui-principal);
+  background: var(--ui-seleccion);
+}
+
+.pa-pruebas-opcion input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.pa-pruebas-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pa-pruebas-nota {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ui-texto-2);
+  font-size: 15px;
+}
+
+@media (min-width: 700px) {
+  .pa-pruebas-hero {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (max-width: 599px) {
+  .pa-pruebas-nav .ui-boton {
+    flex: 1 1 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-pruebas-barra > span {
+    transition: none;
+  }
+}

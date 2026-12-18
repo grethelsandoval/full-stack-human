@@ -1,0 +1,165 @@
+/* Calendario de la profesional. Los colores de sesión son los de EstadoSesion. */
+
+.prof-cal {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.prof-cal-navegar,
+.prof-cal-botones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.prof-cal-navegar {
+  justify-content: space-between;
+}
+
+.prof-cal h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.prof-cal-ayuda {
+  margin: 0;
+  color: var(--ui-texto-2);
+}
+
+.prof-cal-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prof-cal-grilla {
+  display: grid;
+  grid-template-columns: 3rem repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+}
+
+.prof-cal-grilla [role="row"] {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  gap: 4px;
+}
+
+.prof-cal-grilla [role="columnheader"],
+.prof-cal-grilla [role="rowheader"] {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.prof-cal-grilla [role="columnheader"] {
+  padding-bottom: 4px;
+}
+
+.prof-cal-casilla {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 2px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+}
+
+.prof-cal-casilla--vacia {
+  background: #fff;
+  border: 1px dashed #cdbb95;
+  color: var(--ui-texto-2);
+}
+
+.prof-cal-casilla--vacia[aria-disabled="true"] {
+  background: #f3ede1;
+  border: 1px solid #efe6d4;
+  color: var(--ui-texto-3);
+  cursor: default;
+}
+
+.prof-cal-casilla--celeste {
+  background: #cdeffc;
+  border: 1px solid #6cc4e4;
+  color: #0b4f66;
+}
+
+.prof-cal-casilla--amarillo {
+  background: #ffe27a;
+  border: 1px solid #d9a900;
+  color: #4d3800;
+}
+
+.prof-cal-casilla--naranja {
+  background: #ffb066;
+  border: 1px solid #e07a1f;
+  color: #4a2000;
+}
+
+.prof-cal-casilla--verde {
+  background: #a9ebcb;
+  border: 1px solid #3daf7e;
+  color: #064d33;
+}
+
+.prof-cal-casilla--rojo {
+  background: #f8b4ae;
+  border: 1px solid #d0574f;
+  color: #6b0f1a;
+}
+
+.prof-cal-casilla[aria-disabled="true"] {
+  cursor: default;
+}
+
+.prof-cal-casilla:focus-visible {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 2px;
+}
+
+.prof-cal-palabra {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .prof-cal-palabra {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prof-cal-casilla {
+    transition: none;
+  }
+}

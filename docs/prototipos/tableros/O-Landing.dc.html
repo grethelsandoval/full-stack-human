@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O · Landing para computadora</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+.lp{position:relative;background:#FBF6EC;color:#0A0F1E;font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55;overflow:hidden}
+.lp p,.lp h1,.lp h2,.lp h3,.lp ul{margin:0}
+.lp img{max-width:100%}
+.lp a{color:#0A0F1E}.lp a:hover{color:#C2410C}
+.lp button{font-family:inherit;cursor:pointer}
+.lp a:focus-visible,.lp button:focus-visible,.lp input:focus-visible,.lp select:focus-visible,.lp textarea:focus-visible{outline:3px solid #0A7FA0;outline-offset:3px}
+.strip{display:flex;height:6px}.strip i{flex:1}
+.wrap{max-width:1244px;margin:0 auto;padding:0 32px}
+.stack{display:flex;flex-direction:column;gap:112px;padding-top:40px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:20px;padding-bottom:20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque',sans-serif;font-size:21px;font-weight:800;white-space:nowrap}
+.brand img{width:46px;height:auto;flex-shrink:0}
+.links{display:flex;gap:26px;align-items:center;font-size:15px;font-weight:500}
+.links a{text-decoration:none}
+.burger{display:none;width:46px;height:46px;border-radius:14px;border:1.5px solid #E3B48F;background:#FFFFFF;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.burger i{display:block;width:20px;height:2.5px;border-radius:2px;background:#6B3A1E}
+.mnav{display:flex;flex-direction:column;padding:8px 20px 18px;border-bottom:1px solid #EADFC9;background:#FFFAF0}
+.mnav a{padding:13px 0;font-weight:600;text-decoration:none;border-bottom:1px solid #F0E6D3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 24px;border-radius:999px;font-size:16px;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;border:1.5px solid transparent}
+.lp .btn.pri{background:#C2410C;color:#FFFFFF}.lp .btn.pri:hover{background:#9C3A16;color:#FFFFFF}
+.lp .btn.alt{background:#FFFFFF;color:#6B3A1E;border-color:#6B3A1E}.lp .btn.alt:hover{background:#FFF1E8}
+.lp .btn.wa{background:#25D366;color:#0A0F1E;border-color:#25D366;font-weight:700}.lp .btn.wa:hover{background:#1FBF5B}
+.btn.big{font-size:18px;padding:19px 30px}
+.waic{width:22px;height:22px;flex-shrink:0}
+.wanote{padding:12px 16px;background:#E3F8EA;border:1px solid #9ADBB2;border-radius:12px;font-size:14px;line-height:1.45;color:#0A3D20}
+.h2{font-family:'Bricolage Grotesque',sans-serif;font-size:46px;line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.lead{font-size:19px;color:#3A3F4E;max-width:720px;text-wrap:pretty}
+.blk{display:flex;flex-direction:column;gap:28px;scroll-margin-top:24px}
+.head{display:flex;flex-direction:column;gap:12px}
+.hero{display:flex;gap:48px;align-items:center;padding-top:24px}
+.hero>div:first-child{flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.kick{font-size:17px;font-weight:600;color:#9C3A16}
+.h1{font-family:'Bricolage Grotesque',sans-serif;font-size:78px;line-height:.98;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.small{font-size:15px;color:#4A4F5E}
+.art{flex:1 1 400px;min-width:0;position:relative;display:flex;justify-content:center}
+.blob{width:100%;max-width:470px;aspect-ratio:1;background:#FFE3D6;border-radius:46% 54% 42% 58%/55% 45% 55% 45%;display:flex;align-items:center;justify-content:center;padding:24px}
+.blob img{width:100%;animation:bob 4.5s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(6px)}to{transform:translateY(-8px)}}
+.cap{position:absolute;left:0;bottom:24px;padding:12px 16px;background:#FFFFFF;border-radius:14px;box-shadow:0 10px 30px rgba(107,58,30,.14);font-size:15px;line-height:1.4;font-weight:600;max-width:240px}
+.h1 span{display:block}
+.sym{position:absolute;font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-weight:700;font-size:26px;opacity:.4}
+.card{background:#FFFAF0;border:1px solid #EADFC9;border-radius:22px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.feel{padding:20px 20px 26px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
+.feel img{width:180px}
+.feel b{font-size:15px;color:#9C3A16}
+.feel p{font-size:18px;font-weight:600;line-height:1.35;text-wrap:balance}
+.turn{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;line-height:1.2;font-weight:800;text-align:center;text-wrap:balance}
+.trail{position:relative;padding-top:24px}
+.trail>svg{position:absolute;inset:24px 0 0 0;width:100%;height:calc(100% - 24px)}
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:end}
+.step{padding:20px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.step>img{width:100%;height:176px;object-fit:contain}
+.step>div{display:flex;flex-direction:column;gap:7px}
+.step b{font-size:14px;color:#9C3A16}
+.step h3{font-size:20px;line-height:1.25;font-weight:700}
+.step p{font-size:15px;line-height:1.5;color:#3A3F4E}
+.s2{margin-bottom:56px}.s3{margin-bottom:112px}.s4{margin-bottom:168px;border:2px solid #C2410C;background:#FFFFFF}
+.duo{display:flex;gap:48px;align-items:center;padding:48px;border-radius:32px}
+.duo>div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:18px}
+.h2.m{font-size:40px}
+.ex{padding:18px 20px;background:#FBF6EC;border-radius:16px;font-size:16px;line-height:1.6}
+.fine{font-size:13.5px;line-height:1.5;color:#4A4F5E}
+.lay{display:flex;flex-direction:column;gap:12px}
+.lay>div{display:flex;gap:32px;align-items:center;padding:20px 28px;border-radius:18px}
+.lay h3{width:360px;flex-shrink:0;font-family:'Bricolage Grotesque',sans-serif;font-size:26px;line-height:1.15;font-weight:800}
+.lay h3 span{font-family:Inter,sans-serif;font-size:16px;font-weight:500}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mod{overflow:hidden;background:#FFFFFF;border:1.5px solid #E3B48F;display:flex;flex-direction:column}
+.mod>i{display:block;height:10px}
+.mod>div{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1;align-items:flex-start}
+.chip{padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.mod h3{font-size:22px;line-height:1.2;font-weight:800}
+.mod p{color:#3A3F4E;font-size:16px}
+.mod .meta{font-size:14px;color:#4A4F5E}
+.mod .btn{margin-top:auto}
+.row{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.emo{display:flex;gap:24px;align-items:center;padding:32px;border-radius:28px}
+.emo figure{margin:0;flex:0 0 220px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:15px;line-height:1.4;font-weight:600}
+.emo figure img{height:190px}
+.emo>svg{flex-shrink:0}
+.emo>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.trust{padding:26px;display:flex;flex-direction:column;gap:10px}
+.trust img{height:120px;align-self:flex-start;margin-left:-8px}
+.trust h3{font-family:'Bricolage Grotesque',sans-serif;font-size:24px;line-height:1.15;font-weight:800}
+.trust p{font-size:16px;color:#3A3F4E}
+.faq{display:grid;grid-template-columns:360px minmax(0,1fr);gap:56px;align-items:start;scroll-margin-top:24px}
+.faq>div:first-child{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.faq>div:first-child>img{width:170px}
+.qs{display:flex;flex-direction:column;gap:10px}
+.q{background:#FFFAF0;border:1px solid #EADFC9;border-radius:18px}
+.q>button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;border:none;background:transparent;text-align:left;font-size:18px;line-height:1.3;font-weight:600;color:#0A0F1E;border-radius:18px}
+.q .sg{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:#FFE3D6;color:#9C3A16;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
+.q>p{padding:0 22px 20px;font-size:16px;color:#3A3F4E;max-width:680px}
+.emp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;padding:48px;border-radius:32px;align-items:start;scroll-margin-top:24px}
+.emp>div:first-child{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.emp>div:first-child>img{width:100%;max-width:380px}
+.form{display:flex;flex-direction:column;gap:16px;padding:28px;background:#FFFFFF;border:1.5px solid #E3B48F;border-radius:24px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld label{font-size:15px;font-weight:600}
+.fld label span{font-weight:400;color:#4A4F5E}
+.fld input,.fld select,.fld textarea{width:100%;padding:13px 14px;border:1px solid #B9A67E;border-radius:12px;font-size:16px;font-family:inherit;background:#FFFFFF;color:#0A0F1E}
+.lp .fld input.bad{border:2px solid #B42318}
+.lp .err{font-size:14px;line-height:1.4;color:#B42318;font-weight:600}
+.sent{display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding:32px;background:#FFFFFF;border:1.5px solid #3DAF7E;border-radius:24px;overflow-wrap:anywhere}
+.sent img{width:170px}
+.sent h3{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;line-height:1.1;font-weight:800}
+.end{position:relative;margin-top:112px;background:#FFE3D6}
+.end>svg{display:block;width:100%;height:90px;margin-bottom:-1px;background:#FBF6EC}
+.end .wrap{display:flex;gap:40px;align-items:center;padding-top:24px;padding-bottom:64px}
+.end .wrap>img{width:190px;flex-shrink:0}
+.end .wrap>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.foot{padding:40px 0 110px;background:#4A2614;color:#FBEBDD}
+.foot .wrap{display:flex;flex-direction:column;gap:22px}
+.lp .foot a{color:#FFFFFF}.lp .foot a:hover{color:#FFC857}
+.foot ul{display:flex;flex-wrap:wrap;gap:10px 26px;padding:0;list-style:none;font-size:15px}
+.foot li a{display:inline-block;padding:4px 0}
+.foot .brand span{padding:5px 8px;background:#FBF6EC;border-radius:10px;display:flex}
+.foot .brand img{width:40px}
+.foot .fine{color:#EBD3BF;max-width:860px}
+.float{position:fixed;right:24px;bottom:24px;z-index:20;display:flex;flex-direction:column;gap:10px;align-items:flex-end;max-width:320px}
+.float .btn{box-shadow:0 10px 26px rgba(107,58,30,.28)}
+@media (min-width:1041px){.mnav{display:none}}
+@media (max-width:1040px){
+.links{display:none}.burger{display:flex}
+.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.steps{grid-template-columns:minmax(0,1fr)}.steps .step{margin-bottom:0;flex-direction:row;align-items:center}.step>img{width:130px;height:130px;flex-shrink:0}.trail>svg{display:none}.trail{padding-top:0}
+.h1{font-size:52px}.hero{gap:28px}.cap{bottom:-34px;max-width:200px;font-size:14px}.end .wrap{flex-wrap:wrap}.end .wrap>img{width:150px}.end .wrap>div{flex:1 1 400px}.three{grid-template-columns:minmax(0,1fr)}
+.duo,.emp,.faq{display:flex;flex-direction:column;align-items:stretch}.duo>div{flex:none}
+.emo{flex-wrap:wrap;justify-content:center}.emo>div{flex-basis:100%}
+}
+@media (max-width:640px){
+.lp{font-size:16px}.wrap{padding:0 20px}.stack{gap:72px;padding-top:12px}.nav{padding-top:14px;padding-bottom:14px}.brand{font-size:19px}.brand img{width:40px}
+.hero{flex-direction:column;align-items:stretch;gap:28px;padding-top:12px}.hero>div:first-child{flex:none;gap:18px}.art{flex:none}.h1{font-size:42px;line-height:1.02}.kick{font-size:16px}.lead{font-size:17px}.cta{width:100%;flex-direction:column}.btn.big{width:100%;font-size:17px;padding:17px 20px}
+.blob{max-width:300px;padding:16px}.cap{bottom:-22px;font-size:14px;max-width:210px}.sym{font-size:20px}
+.h2,.h2.m{font-size:33px}.blk{gap:20px}.four{gap:12px}.feel{padding:12px 12px 18px;gap:4px}.feel img{width:118px}.feel p{font-size:15px}.feel b{font-size:14px}.turn{font-size:23px}
+.steps{gap:12px}.step{padding:16px;gap:14px}.step>img{width:92px;height:104px}.step h3{font-size:18px}
+.duo{padding:20px 20px 26px;gap:16px;border-radius:24px}
+.lay>div{flex-direction:column;align-items:flex-start;gap:4px;padding:16px 20px}.lay h3{width:auto;font-size:23px}.lay p{font-size:15.5px}
+.mod>div{padding:18px 20px 20px}.mod .btn,.row .btn{width:100%}
+.emo{padding:20px;gap:8px;flex-wrap:nowrap;flex-direction:column;border-radius:24px}.emo figure{flex:none;max-width:240px}.emo figure img{height:140px}.emo>svg{transform:rotate(90deg);width:56px}.emo>div{flex:none;margin-top:10px}
+.trust{padding:20px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px 14px}.trust img{height:84px;grid-row:span 2;margin:0;width:84px;object-fit:contain;align-self:center}.trust h3{font-size:20px;align-self:end}.trust p{font-size:15px}
+.faq{gap:22px}.faq>div:first-child>img{width:120px}.q>button{font-size:16.5px;padding:15px 16px}.q>p{padding:0 16px 16px;font-size:15.5px}.faq .btn{width:100%}
+.emp{padding:20px;gap:22px;border-radius:24px}.emp .btn{width:100%}.form{padding:18px}.two{grid-template-columns:minmax(0,1fr)}
+.end{margin-top:72px}.end>svg{height:44px}.end .wrap{flex-direction:column;align-items:flex-start;gap:16px;padding-top:12px;padding-bottom:44px}.end .wrap>div{flex:none}.end .wrap>img{width:130px}
+.float{right:16px;bottom:16px;max-width:280px}.float .btn span{display:none}.float .btn{width:58px;height:58px;padding:0}.float .waic{width:30px;height:30px}
+}
+@media (prefers-reduced-motion:reduce){.blob img{animation:none}html{scroll-behavior:auto}}
+</style>
+</helmet>
+<div class="lp">
+  <div class="strip" aria-hidden="true"><i style="background: #3CF0B4"></i><i style="background: #22C8EE"></i><i style="background: #B8F23A"></i><i style="background: #FF6B3D"></i><i style="background: #FFC857"></i></div>
+  <header>
+    <div class="wrap nav">
+      <p class="brand"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%222.90%2015.90%2058.20%2032.20%22%3E%3Cpath%20d%3D%22M15%2018%20L5%2032%20L15%2046%22%20fill%3D%22none%22%20stroke%3D%22%230A7FA0%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M49%2018%20L59%2032%20L49%2046%22%20fill%3D%22none%22%20stroke%3D%22%23079669%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%224.0%22%2F%3E%3Cpath%20d%3D%22M25.6%2031.8%20Q27.5%2029.2%2029.4%2031.8%20M34.6%2031.8%20Q36.5%2029.2%2038.4%2031.8%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28.2%2036.5%20Q32%2041.1%2035.8%2036.5%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true">Full Stack Human</p>
+      <nav class="links" aria-label="Menú"><a href="#camino">Cómo funciona</a><a href="#modulos">Módulos</a><a href="#preguntas">Preguntas</a><a href="#empresas">Para empresas</a><a href="A-Cuenta-e-ingreso.dc.html">Ingresar</a><a class="btn pri" href="A-Cuenta-e-ingreso.dc.html">Haz tu check gratis</a></nav>
+      <button type="button" class="burger" aria-label="Menú" aria-expanded="{{ menuTxt }}" onClick="{{ menu }}"><i></i><i></i><i></i></button>
+    </div>
+    <sc-if value="{{ menuOn }}" hint-placeholder-val="{{ false }}"><nav class="mnav" aria-label="Menú para celular"><a href="#camino" onClick="{{ menu }}">Cómo funciona</a><a href="#modulos" onClick="{{ menu }}">Módulos</a><a href="#preguntas" onClick="{{ menu }}">Preguntas</a><a href="#empresas" onClick="{{ menu }}">Para empresas</a><a href="A-Cuenta-e-ingreso.dc.html">Ingresar</a></nav></sc-if>
+  </header>
+  <main class="wrap stack">
+    <section class="hero">
+      <div>
+        <p class="kick">Entrenamiento personalizado de habilidades blandas</p>
+        <h1 class="h1"><span>Tu código compila.</span> <span>¿Tu comunicación también?</span></h1>
+        <p class="lead">Sesiones individuales en vivo con profesionales en psicología que te acompañan paso a paso, adaptadas a tu forma de ser.</p>
+        <div class="cta"><a class="btn pri big" href="A-Cuenta-e-ingreso.dc.html">Haz tu Human Stack Check gratis</a><a class="btn alt big" href="#modulos">Ver módulos</a></div>
+        <p class="small">10 preguntas, 1 minuto. Entras con tu cuenta de Google.</p>
+      </div>
+      <div class="art"><span class="sym" aria-hidden="true" style="left: 2%; top: 8%; color: #0A7FA0">&lt;/&gt;</span><span class="sym" aria-hidden="true" style="right: 0; bottom: 12%; color: #079669">{{ llaves }}</span><div class="blob"><img src="/_blob/8be14d14cae5a1a690e5192e242e708c" alt="Carita, el personaje de Full Stack Human, presenta su código con confianza"></div><p class="cap">Imagínate presentando tu próxima demo con calma.</p></div>
+    </section>
+    <section class="blk"><h2 class="h2">¿Te ha pasado?</h2><div class="four"><div class="card feel"><img src="/_blob/2702a3d1877506665bd839c56c7a70f7" alt="Carita con miedo, tapándose la boca"><b>Pánico</b><p>Un bug en producción y no sabes por dónde empezar.</p></div><div class="card feel"><img src="/_blob/199672cbc365d1c7c8e7221e5c54abca" alt="Carita enojada, con fuego en la cabeza"><b>Enojo</b><p>Critican tu código y te lo tomas personal.</p></div><div class="card feel"><img src="/_blob/ae74b9a0b0ea646e981d38b9c1ef0539" alt="Carita triste, con lágrimas"><b>Tristeza</b><p>Recibes feedback y te desanima toda la semana.</p></div><div class="card feel"><img src="/_blob/d3725b5a68a0ed2379b860f4a6d32084" alt="Carita agotada, con un café y la batería baja"><b>Agotamiento</b><p>Llegas al viernes sin energía para nada más.</p></div></div><p class="turn">No es falta de talento. Son habilidades, y se pueden entrenar.</p></section>
+    <section class="blk" id="camino"><div class="head"><h2 class="h2">Cómo funciona</h2><p class="lead">Es un camino con sesiones definidas desde el inicio. Caminamos contigo durante todo el proceso.</p></div>
+      <div class="trail"><svg viewBox="0 0 1180 420" preserveAspectRatio="none" aria-hidden="true"><path d="M0 420 L300 300 L520 340 L860 120 L1000 170 L1180 20 L1180 420 Z" fill="#F3E7CF"></path><path d="M40 400 C300 360 420 320 600 260 S 960 120 1140 50" fill="none" stroke="#D9B48F" stroke-width="3" stroke-dasharray="10 10"></path></svg><div class="steps"><div class="card step s1"><img src="/_blob/d8c195666bcd8785afb2636fc973ec35" alt="Carita empieza a caminar con su mochila"><div><b>Paso 1. Empiezas</b><h3>Haz tu Human Stack Check</h3><p>Son 10 preguntas y toma 1 minuto. Te muestra qué capa conviene entrenar primero.</p></div></div><div class="card step s2"><img src="/_blob/965b85cfb9aa3505029a1b4240e89996" alt="La guía de Carita, con audífonos y su plan"><div><b>Paso 2. Te conocen</b><h3>Elige tu módulo</h3><p>Lo da quien lo diseñó. En la primera sesión respondes dos pruebas y arman tu plan.</p></div></div><div class="card step s3"><img src="/_blob/377544d4235f30e77f2d96034d85657b" alt="Carita y su guía chocan las manos"><div><b>Paso 3. Entrenas con compañía</b><h3>Sesiones individuales en vivo</h3><p>Por Google Meet, siempre con quien diseñó tu módulo.</p></div></div><div class="card step s4"><img src="/_blob/cae215cd6c6f4a3d243beca5475fb11f" alt="Carita con capa y la bandera de la cima"><div><b>Paso 4. Llegas a la cima</b><h3>Recibe tu certificado verificable</h3><p>Lo obtienes al completar las sesiones de tu módulo. Cualquier empresa puede comprobarlo con un enlace.</p></div></div></div></div></section>
+    <section class="card duo"><div><img src="/_blob/243786ac72f531289bf64c2c699775b1" alt="Carita y su guía caminan de la mano hacia la montaña"></div><div><h2 class="h2 m">La misma habilidad no se entrena igual en dos personas</h2><p>Tu profesional usa tu check y las pruebas de la primera sesión para ajustar el módulo a tus circunstancias, tu forma de ser y tus objetivos.</p><p class="ex">Ana y Bruno quieren liderar mejor. A Ana le encantan las ideas nuevas: entrena cómo convertirlas en decisiones. Bruno prefiere lo conocido: entrena cómo proponer cambios con seguridad.</p><p class="fine">Se aplicará el BESSI, una prueba científica que mide 32 habilidades, y una prueba de personalidad basada en el modelo de los Cinco Grandes (Big Five). Licencia comercial del BESSI en gestión.</p></div></section>
+    <section class="blk"><div class="head"><h2 class="h2">Tu stack humano tiene 5 capas</h2><p class="lead">Como en el software, cada capa cumple una función. Entrenas la que más necesitas.</p></div><div class="lay"><div style="background: #3CF0B4"><h3>Runtime <span>(Autogestión)</span></h3><p>Organizar tu tiempo, cumplir lo que te propones y terminar lo que empiezas.</p></div><div style="background: #22C8EE"><h3>API <span>(Participación social)</span></h3><p>Expresar tus ideas con claridad, hablar en público y liderar conversaciones.</p></div><div style="background: #B8F23A"><h3>Merge <span>(Cooperación)</span></h3><p>Trabajar en equipo, comprender a los demás y generar confianza.</p></div><div style="background: #FF8A63"><h3>Firewall <span>(Resiliencia emocional)</span></h3><p>Manejar el estrés y el enojo, y confiar en ti incluso cuando algo sale mal.</p></div><div style="background: #FFC857"><h3>Fork <span>(Innovación)</span></h3><p>Adaptarte a los cambios, aprender rápido y proponer ideas nuevas.</p></div></div></section>
+    <section class="blk" id="modulos"><div class="head"><h2 class="h2">Empieza con uno de estos módulos</h2><p class="lead">Cada módulo entrena una habilidad. Eliges el módulo y te acompaña quien lo diseñó.</p></div><div class="three"><div class="card mod"><i style="background: #3CF0B4"></i><div><span class="chip" style="background: #3CF0B4">Runtime</span><h3>Regulación de metas</h3><p>Ponerte metas claras y cumplirlas paso a paso.</p><p class="meta">5 sesiones de 45 minutos</p><a class="btn alt" href="D-Catalogo-y-psicologa.dc.html" aria-label="Ver el módulo Regulación de metas">Ver módulo</a></div></div><div class="card mod"><i style="background: #B8F23A"></i><div><span class="chip" style="background: #B8F23A">Merge</span><h3>Habilidad para el trabajo en equipo</h3><p>Colaborar, sumar y generar confianza en tu equipo.</p><p class="meta">5 sesiones de 45 minutos</p><a class="btn alt" href="D-Catalogo-y-psicologa.dc.html" aria-label="Ver el módulo Habilidad para el trabajo en equipo">Ver módulo</a></div></div><div class="card mod"><i style="background: #FF8A63"></i><div><span class="chip" style="background: #FF8A63">Firewall</span><h3>Manejo del enfado</h3><p>Reconocer tu enojo a tiempo y responder con calma.</p><p class="meta">5 sesiones de 45 minutos</p><a class="btn alt" href="D-Catalogo-y-psicologa.dc.html" aria-label="Ver el módulo Manejo del enfado">Ver módulo</a></div></div></div><div class="row"><p><b>8 módulos más</b> llegarán próximamente. Puedes pedir que te avisemos.</p><a class="btn pri" href="D-Catalogo-y-psicologa.dc.html">Ver todos los módulos</a></div></section>
+    <section class="blk"><div class="head"><h2 class="h2">¿Qué significa entrenar tus emociones?</h2><p class="lead">No se trata de dejar de sentir. Se trata de reconocer qué te pasa y elegir cómo responder.</p></div>
+      <div class="card emo"><figure><img src="/_blob/199672cbc365d1c7c8e7221e5c54abca" alt="Antes: Carita enojada"><figcaption>Critican tu código y sientes enojo</figcaption></figure><svg width="90" height="40" viewBox="0 0 90 40" aria-hidden="true"><path d="M6 20 L78 20 M64 8 L80 20 L64 32" fill="none" stroke="#C2410C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg><figure><img src="/_blob/c6da9ed8196da426dd12f8e98c94005c" alt="Después: Carita respira con calma"><figcaption>Pausas, entiendes la crítica y respondes sin atacar</figcaption></figure><div><p class="ex"><b>Cuando una entrega se atrasa</b> y sube el estrés: aprendes a ordenar lo urgente y seguir avanzando.</p><p class="ex"><b>Cuando llega un bug a producción</b>: aprendes a mantener la calma y decidir el siguiente paso.</p></div></div></section>
+    <section class="three" aria-label="Por qué confiar en Full Stack Human"><div class="card trust"><img src="/_blob/965b85cfb9aa3505029a1b4240e89996" alt="Carita guía con audífonos"><h3>Profesionales en psicología</h3><p>Diseñan cada módulo y te acompañan en todas tus sesiones.</p></div><div class="card trust"><img src="/_blob/90a2c4af35a803d8466da50255f867c5" alt="Carita cuida tu pago con un candado"><h3>Pago protegido</h3><p>Pagas por sesión o el módulo completo, en bolivianos o pesos argentinos. Tu pago se libera cuando confirmas cada sesión. Precio: en evaluación.</p></div><div class="card trust"><img src="/_blob/6f91a0e1d02973c69274761cb84dd7c2" alt="Carita abraza un corazón"><h3>Acompañamiento emocional</h3><p>Un espacio confidencial para lo que va más allá de entrenar una habilidad. Lo solicitas y te proponemos profesional y horario.</p></div></section>
+    <section class="faq" id="preguntas"><div><img src="/_blob/5be88232b59a87512fc3ab171e3c7e8b" alt="Carita escribe desde su celular"><h2 class="h2 m">Preguntas frecuentes</h2><p>¿Te quedó otra duda? Escríbenos y te respondemos.</p><button type="button" class="btn wa" onClick="{{ wa.faq }}"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%230A0F1E%22%20d%3D%22M17.472%2014.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94%201.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198%200-.52.074-.792.372-.272.297-1.04%201.016-1.04%202.479%200%201.462%201.065%202.875%201.213%203.074.149.198%202.096%203.2%205.077%204.487.709.306%201.262.489%201.694.625.712.227%201.36.195%201.871.118.571-.085%201.758-.719%202.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421%207.403h-.004a9.87%209.87%200%2001-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86%209.86%200%2001-1.51-5.26c.001-5.45%204.436-9.884%209.888-9.884%202.64%200%205.122%201.03%206.988%202.898a9.825%209.825%200%20012.893%206.994c-.003%205.45-4.437%209.884-9.885%209.884m8.413-18.297A11.815%2011.815%200%200012.05%200C5.495%200%20.16%205.335.157%2011.892c0%202.096.547%204.142%201.588%205.945L.057%2024l6.305-1.654a11.882%2011.882%200%20005.683%201.448h.005c6.554%200%2011.89-5.335%2011.893-11.893a11.821%2011.821%200%2000-3.48-8.413z%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" class="waic">Escríbenos por WhatsApp</button><sc-if value="{{ waOn.faq }}" hint-placeholder-val="{{ false }}"><p role="status" class="wanote">Se abre WhatsApp en el número de Full Stack Human <b>[NÚMERO POR DEFINIR]</b> con este mensaje listo: «{{ waText }}»</p></sc-if></div><div class="qs"><sc-for list="{{ qs }}" as="q" hint-placeholder-count="7"><div class="q"><button type="button" aria-expanded="{{ q.ex }}" onClick="{{ q.tog }}">{{ q.t }}<span class="sg" aria-hidden="true">{{ q.sg }}</span></button><sc-if value="{{ q.on }}" hint-placeholder-val="{{ false }}"><p>{{ q.a }}</p></sc-if></div></sc-for></div></section>
+    <section class="card emp" id="empresas"><div><img src="/_blob/18b6e51ceca61fdc69f87925eecab0c8" alt="Un equipo de tres Caritas celebrando"><h2 class="h2 m">¿Tu empresa o comunidad quiere entrenar a su equipo?</h2><p>Cuéntanos qué necesitan y conversemos. También puedes escribirnos directo.</p><button type="button" class="btn wa" onClick="{{ wa.emp }}"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%230A0F1E%22%20d%3D%22M17.472%2014.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94%201.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198%200-.52.074-.792.372-.272.297-1.04%201.016-1.04%202.479%200%201.462%201.065%202.875%201.213%203.074.149.198%202.096%203.2%205.077%204.487.709.306%201.262.489%201.694.625.712.227%201.36.195%201.871.118.571-.085%201.758-.719%202.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421%207.403h-.004a9.87%209.87%200%2001-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86%209.86%200%2001-1.51-5.26c.001-5.45%204.436-9.884%209.888-9.884%202.64%200%205.122%201.03%206.988%202.898a9.825%209.825%200%20012.893%206.994c-.003%205.45-4.437%209.884-9.885%209.884m8.413-18.297A11.815%2011.815%200%200012.05%200C5.495%200%20.16%205.335.157%2011.892c0%202.096.547%204.142%201.588%205.945L.057%2024l6.305-1.654a11.882%2011.882%200%20005.683%201.448h.005c6.554%200%2011.89-5.335%2011.893-11.893a11.821%2011.821%200%2000-3.48-8.413z%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" class="waic">Escríbenos por WhatsApp</button><sc-if value="{{ waOn.emp }}" hint-placeholder-val="{{ false }}"><p role="status" class="wanote">Se abre WhatsApp en el número de Full Stack Human <b>[NÚMERO POR DEFINIR]</b> con este mensaje listo: «{{ waText }}»</p></sc-if></div><div><sc-if value="{{ formOn }}" hint-placeholder-val="{{ true }}"><div class="form"><div class="two"><div class="fld"><label for="nom">Tu nombre</label><input id="nom" type="text" autocomplete="name" value="{{ v.nom }}" onChange="{{ set.nom }}" class="{{ cls.nom }}" aria-describedby="nom-e"><sc-if value="{{ bad.nom }}" hint-placeholder-val="{{ false }}"><p class="err" id="nom-e" role="alert">Escribe tu nombre.</p></sc-if></div><div class="fld"><label for="org">Empresa o comunidad</label><input id="org" type="text" autocomplete="organization" value="{{ v.org }}" onChange="{{ set.org }}" class="{{ cls.org }}" aria-describedby="org-e"><sc-if value="{{ bad.org }}" hint-placeholder-val="{{ false }}"><p class="err" id="org-e" role="alert">Escribe el nombre de tu empresa o comunidad.</p></sc-if></div></div><div class="two"><div class="fld"><label for="cor">Correo</label><input id="cor" type="email" autocomplete="email" value="{{ v.cor }}" onChange="{{ set.cor }}" class="{{ cls.cor }}" aria-describedby="cor-e"><sc-if value="{{ bad.cor }}" hint-placeholder-val="{{ false }}"><p class="err" id="cor-e" role="alert">Escribe un correo válido, como nombre@empresa.com.</p></sc-if></div><div class="fld"><label for="tam">Tamaño del equipo</label><select id="tam" value="{{ v.tam }}" onChange="{{ set.tam }}"><option value="1 a 10">1 a 10 personas</option><option value="11 a 50">11 a 50 personas</option><option value="51 a 200">51 a 200 personas</option><option value="más de 200">Más de 200 personas</option></select></div></div><div class="fld"><label for="nec">¿Qué necesita tu equipo? <span>(opcional)</span></label><textarea id="nec" rows="3" maxlength="600" value="{{ v.nec }}" onChange="{{ set.nec }}" placeholder="Por ejemplo, recibir feedback sin conflictos"></textarea></div><button type="button" class="btn pri" onClick="{{ enviar }}">Enviar mensaje</button><p class="fine">Usamos estos datos solo para responderte. <a href="K6-Privacidad-y-terminos.dc.html">Lee nuestra privacidad</a>.</p></div></sc-if><sc-if value="{{ sentOn }}" hint-placeholder-val="{{ false }}"><div class="sent" role="status"><img src="/_blob/46318ab9fd3dca4688098d31195d8146" alt="Carita feliz con los brazos arriba"><h3>Recibimos tu mensaje</h3><p>Gracias, {{ v.nom }}. Te escribiremos a <b>{{ v.cor }}</b> en [PLAZO POR DEFINIR].</p><button type="button" class="btn alt" onClick="{{ otro }}">Enviar otro mensaje</button></div></sc-if></div></section>
+  </main>
+  <section class="end"><svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 L0 66 L210 22 L360 58 L600 10 L800 62 L1010 28 L1210 64 L1440 18 L1440 90 Z" fill="#FFE3D6"></path></svg><div class="wrap"><img src="/_blob/fe237e8e0f2b6d3cd310b69da80bcdf4" alt="Carita saluda"><div><h2 class="h2 m">Empieza por saber dónde estás</h2><p class="lead">10 preguntas, 1 minuto. Caminamos contigo durante todo el proceso.</p></div><a class="btn pri big" href="A-Cuenta-e-ingreso.dc.html">Haz tu Human Stack Check gratis</a></div></section>
+  <footer class="foot"><div class="wrap"><p class="brand"><span><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%222.90%2015.90%2058.20%2032.20%22%3E%3Cpath%20d%3D%22M15%2018%20L5%2032%20L15%2046%22%20fill%3D%22none%22%20stroke%3D%22%230A7FA0%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M49%2018%20L59%2032%20L49%2046%22%20fill%3D%22none%22%20stroke%3D%22%23079669%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%224.0%22%2F%3E%3Cpath%20d%3D%22M25.6%2031.8%20Q27.5%2029.2%2029.4%2031.8%20M34.6%2031.8%20Q36.5%2029.2%2038.4%2031.8%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28.2%2036.5%20Q32%2041.1%2035.8%2036.5%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true"></span>Full Stack Human</p><ul><li><a href="J-Certificados.dc.html">Comprobar un certificado</a></li><li><a href="K3-Ayuda.dc.html">Ayuda</a></li><li><a href="K6-Privacidad-y-terminos.dc.html">Privacidad</a></li><li><a href="K6-Privacidad-y-terminos.dc.html" onClick="{{ term }}">Términos</a></li></ul><p class="fine">El Human Stack Check es una evaluación rápida creada por Full Stack Human. No es el BESSI ni un diagnóstico: solo te orienta sobre por dónde empezar.</p></div></footer>
+  <div class="float"><sc-if value="{{ waOn.flo }}" hint-placeholder-val="{{ false }}"><p role="status" class="wanote">Se abre WhatsApp en el número de Full Stack Human <b>[NÚMERO POR DEFINIR]</b> con este mensaje listo: «{{ waText }}»</p></sc-if><button type="button" class="btn wa" aria-label="Escríbenos por WhatsApp" onClick="{{ wa.flo }}"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%230A0F1E%22%20d%3D%22M17.472%2014.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94%201.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198%200-.52.074-.792.372-.272.297-1.04%201.016-1.04%202.479%200%201.462%201.065%202.875%201.213%203.074.149.198%202.096%203.2%205.077%204.487.709.306%201.262.489%201.694.625.712.227%201.36.195%201.871.118.571-.085%201.758-.719%202.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421%207.403h-.004a9.87%209.87%200%2001-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86%209.86%200%2001-1.51-5.26c.001-5.45%204.436-9.884%209.888-9.884%202.64%200%205.122%201.03%206.988%202.898a9.825%209.825%200%20012.893%206.994c-.003%205.45-4.437%209.884-9.885%209.884m8.413-18.297A11.815%2011.815%200%200012.05%200C5.495%200%20.16%205.335.157%2011.892c0%202.096.547%204.142%201.588%205.945L.057%2024l6.305-1.654a11.882%2011.882%200%20005.683%201.448h.005c6.554%200%2011.89-5.335%2011.893-11.893a11.821%2011.821%200%2000-3.48-8.413z%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" class="waic"><span>¿Dudas? Escríbenos</span></button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7286}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { f: 'form', wa: '', q: 0, menu: false, err: false, nom: '', org: '', cor: '', tam: '1 a 10', nec: '' }; }
+  renderVals() {
+    const S = this.state, F = ['nom', 'org', 'cor'];
+    const okMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.cor.trim());
+    const falta = { nom: !S.nom.trim(), org: !S.org.trim(), cor: !okMail };
+    const bad = {}, cls = {}, set = {};
+    F.forEach((k) => { bad[k] = S.err && falta[k]; cls[k] = bad[k] ? 'bad' : 'ok'; });
+    ['nom', 'org', 'cor', 'tam', 'nec'].forEach((k) => { set[k] = (e) => this.setState({ [k]: e.target.value }); });
+    const guardar = (k, v) => () => { try { window.sessionStorage.setItem(k, v); } catch (e) {} };
+    const Q = [
+      ['¿Cuánto dura un módulo?', 'Cada módulo indica cuántas sesiones individuales tiene y cuánto dura cada una. Tú eliges las fechas según los horarios disponibles.'],
+      ['¿Puedo elegir a mi profesional?', 'Eliges el módulo. Te acompaña quien lo diseñó, en todas las sesiones. Verás su información antes de agendar.'],
+      ['¿Y si no puedo asistir?', 'Puedes cambiar la fecha gratis hasta 24 horas antes. Si faltas por primera vez, puedes reponer la sesión en 48 horas sin pagar de nuevo. Si falta tu profesional, eliges otra fecha sin costo.'],
+      ['¿Cómo se protege mi pago?', 'Pagas cada sesión por separado. El dinero queda retenido y se libera cuando tu profesional y tú confirman que la sesión se realizó.'],
+      ['¿Los módulos son terapia?', 'No. Cada módulo entrena una habilidad. Si lo que te pasa va más allá, puedes solicitar una sesión de acompañamiento emocional.'],
+      ['¿Quién ve mis respuestas?', 'Las pruebas las respondes durante tu primera sesión y las ve tu profesional. La app no guarda tus respuestas ni tus resultados.'],
+      ['¿Para qué sirve el certificado?', 'Muestra que completaste todas las sesiones de tu módulo. Puedes compartir el enlace y cualquier empresa puede comprobar que es auténtico.'],
+    ];
+    const abre = (k) => () => this.setState({ wa: S.wa === k ? '' : k });
+    return {
+      llaves: '{ }', v: S, bad, cls, set,
+      menuOn: S.menu, menuTxt: S.menu ? 'true' : 'false', menu: () => this.setState({ menu: !S.menu }),
+      formOn: S.f === 'form', sentOn: S.f === 'sent',
+      enviar: () => (falta.nom || falta.org || falta.cor ? this.setState({ err: true }) : this.setState({ f: 'sent', err: false })),
+      otro: () => this.setState({ f: 'form', err: false, nec: '' }),
+      wa: { faq: abre('faq'), emp: abre('emp'), flo: abre('flo') }, waOn: { faq: S.wa === 'faq', emp: S.wa === 'emp', flo: S.wa === 'flo' },
+      waText: S.wa === 'emp' ? 'Hola, quiero entrenar a mi equipo con Full Stack Human.' : 'Hola, tengo una pregunta sobre Full Stack Human.',
+      qs: Q.map(([t, a], i) => ({ t, a, on: S.q === i, ex: S.q === i ? 'true' : 'false', sg: S.q === i ? '−' : '+', tog: () => this.setState({ q: S.q === i ? -1 : i }) })),
+      term: guardar('fsh-legal', 't2'),
+    };
+  }
+}
+</script>
+</body>
+</html>

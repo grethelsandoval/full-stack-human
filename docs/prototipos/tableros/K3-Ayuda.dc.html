@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ayuda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0A0F1E}a:hover{color:#C2410C}a:focus-visible,button:focus-visible{outline:3px solid #0A7FA0;outline-offset:3px}
+button{font-family:inherit;cursor:pointer}
+.fsh-frame{position:relative;isolation:isolate}
+.fsh-deco{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.fsh-deco img,.fsh-deco span{position:absolute}
+.fsh-float{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-weight:700;font-size:22px;opacity:0;animation:fshUp 17s linear infinite}
+@keyframes fshUp{0%{transform:translateY(0);opacity:0}15%{opacity:.3}80%{opacity:.2}100%{transform:translateY(-560px);opacity:0}}
+.fsh-cloud{animation:fshDrift 75s linear infinite}
+@keyframes fshDrift{from{transform:translateX(-240px)}to{transform:translateX(1200px)}}
+.fsh-walk{bottom:16px;width:50px;height:auto;animation:fshWalk 40s linear infinite,fshBob .7s ease-in-out infinite alternate}
+@keyframes fshWalk{0%{left:-70px}100%{left:100%}}
+@keyframes fshBob{from{margin-bottom:0}to{margin-bottom:3px}}
+.fsh-spark{animation:fshTw 3.4s ease-in-out infinite}
+@keyframes fshTw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.8;transform:scale(1)}}
+.fsh-confetti{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.fsh-confetti span{position:absolute;top:-30px;font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-weight:700;font-size:20px;animation:fshFall 3.8s ease-in forwards}
+@keyframes fshFall{0%{transform:translateY(0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translateY(820px) rotate(300deg);opacity:0}}
+.fsh-spin{animation:fshSpin 1.6s ease-in-out infinite}
+@keyframes fshSpin{0%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(0)}100%{transform:scale(1) rotate(0)}}
+.fsh-dots span{display:inline-block;width:8px;height:8px;margin:0 4px;border-radius:50%;animation:fshDot 1.2s ease-in-out infinite}
+@keyframes fshDot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.fsh-float,.fsh-cloud,.fsh-walk,.fsh-spark,.fsh-confetti span,.fsh-spin,.fsh-dots span{animation:none}.fsh-float{opacity:.2}.fsh-confetti{display:none}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; display: flex; background: #FBF6EC; color: #0A0F1E; font-family: Inter, system-ui, sans-serif">
+  <aside style="width: 420px; flex-shrink: 0; box-sizing: border-box; padding: 28px; background: #0A0F1E; color: #FBF6EC; display: flex; flex-direction: column; gap: 12px; overflow: auto">
+    <a href="Main.dc.html" style="color: #B9C0D0; font-size: 14px; text-decoration: none">← Todos los casos</a>
+    <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #3CF0B4">Caso de uso K</p>
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; line-height: 1.05; font-weight: 800">Ayuda</h1>
+    <p style="margin: 0; font-size: 14px; color: #B9C0D0">Actor: Builder</p>
+    <p style="margin: 0; padding: 14px 16px; background: #1A2236; border-radius: 14px; font-size: 14px; line-height: 1.5">Como builder, quiero encontrar ayuda desde cualquier pantalla, para resolver mis dudas sin perder mi sesión.</p>
+    <p style="margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B9C0D0">Paso a paso</p>
+    <sc-for list="{{ steps }}" as="x" hint-placeholder-count="3">
+      <button type="button" onClick="{{ x.go }}" style="{{ x.st }}">{{ x.n }}. {{ x.t }}</button>
+    </sc-for>
+    <p style="margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B9C0D0">Si algo sale distinto</p>
+    <sc-for list="{{ alts }}" as="x" hint-placeholder-count="1">
+      <button type="button" onClick="{{ x.go }}" style="{{ x.st }}">{{ x.t }}</button>
+    </sc-for>
+    <p style="margin: auto 0 0; font-size: 12px; line-height: 1.5; color: #8F97AA">Pantalla nueva. Faltan definir el número de WhatsApp, el horario de atención y las líneas de ayuda por país.</p>
+  </aside>
+  <main style="flex: 1; min-width: 0; box-sizing: border-box; padding: 28px; display: flex">
+    <div class="fsh-frame" style="flex: 1; background: #FBF6EC; border: 1px solid #EADFC9; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(10,15,30,0.08)"><div class="fsh-deco" aria-hidden="true"><span style="top: 0; left: 0; right: 0; height: 5px; display: flex"><i style="flex: 1; background: #3CF0B4"></i><i style="flex: 1; background: #22C8EE"></i><i style="flex: 1; background: #B8F23A"></i><i style="flex: 1; background: #FF6B3D"></i><i style="flex: 1; background: #FFC857"></i></span><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%223.85%2016.85%2056.30%2030.30%22%3E%3Cpath%20d%3D%22M15%2018%20L5%2032%20L15%2046%22%20fill%3D%22none%22%20stroke%3D%22%230A0F1E%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M49%2018%20L59%2032%20L49%2046%22%20fill%3D%22none%22%20stroke%3D%22%230A0F1E%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%230A0F1E%22%20stroke-width%3D%222.3%22%2F%3E%3Cpath%20d%3D%22M25.6%2031.8%20Q27.5%2029.2%2029.4%2031.8%20M34.6%2031.8%20Q36.5%2029.2%2038.4%2031.8%22%20fill%3D%22none%22%20stroke%3D%22%230A0F1E%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28.2%2036.5%20Q32%2041.1%2035.8%2036.5%22%20fill%3D%22none%22%20stroke%3D%22%230A0F1E%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="" style="right: -60px; top: 34%; width: 400px; opacity: .045"><span class="fsh-float" style="left: 7%; bottom: 70px; animation-delay: 0s; color: #0A7FA0">&lt;/&gt;</span><span class="fsh-float" style="left: 31%; bottom: 70px; animation-delay: -6s; color: #079669">{ }</span><span class="fsh-float" style="left: 63%; bottom: 70px; animation-delay: -11s; color: #D24A17">&lt; &gt;</span><span class="fsh-float" style="left: 88%; bottom: 70px; animation-delay: -3s; color: #B07A00">( )</span><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20120%22%20preserveAspectRatio%3D%22none%22%3E%3Cstyle%3E.p%7Bstroke-dasharray%3A6%2010%3Banimation%3Am%202.6s%20linear%20infinite%7D%40keyframes%20m%7Bto%7Bstroke-dashoffset%3A-32%7D%7D%40media%20%28prefers-reduced-motion%3Areduce%29%7B.p%7Banimation%3Anone%7D%7D%3C%2Fstyle%3E%3Cpath%20d%3D%22M0%20120%20L0%2074%20L110%2040%20L220%2070%20L350%2024%20L490%2066%20L610%2036%20L750%2070%20L870%2042%20L1000%2064%20L1000%20120Z%22%20fill%3D%22%23F4E9D4%22%2F%3E%3Cpath%20d%3D%22M0%20120%20L0%2096%20L150%2072%20L300%2094%20L470%2066%20L640%2096%20L800%2074%20L1000%2092%20L1000%20120Z%22%20fill%3D%22%23EFE2C8%22%2F%3E%3Cpath%20class%3D%22p%22%20d%3D%22M10%20114%20Q240%2088%20480%20102%20T990%2086%22%20stroke%3D%22%23C9B48A%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E" alt="" style="left: 0; bottom: 0; width: 100%; height: 110px"></div>
+      <nav aria-label="Menú de la app" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 28px; border-bottom: 1px solid #EADFC9">
+        <p style="margin: 0; display: flex; align-items: center; gap: 10px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 20px; font-weight: 800"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%222.90%2015.90%2058.20%2032.20%22%3E%3Cpath%20d%3D%22M15%2018%20L5%2032%20L15%2046%22%20fill%3D%22none%22%20stroke%3D%22%230A7FA0%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M49%2018%20L59%2032%20L49%2046%22%20fill%3D%22none%22%20stroke%3D%22%23079669%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%224.0%22%2F%3E%3Cpath%20d%3D%22M25.6%2031.8%20Q27.5%2029.2%2029.4%2031.8%20M34.6%2031.8%20Q36.5%2029.2%2038.4%2031.8%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28.2%2036.5%20Q32%2041.1%2035.8%2036.5%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" style="width: 44px; height: auto; flex-shrink: 0">Full Stack Human</p>
+        <div style="display: flex; gap: 22px; align-items: center; font-size: 15px">
+          <a href="C-Panel-principal.dc.html" style="text-decoration: none">Panel</a>
+          <a href="D-Catalogo-y-psicologa.dc.html" style="text-decoration: none">Módulos</a>
+          <a href="E-Terapia.dc.html" style="text-decoration: none">Terapia</a>
+          <a href="J-Certificados.dc.html" style="text-decoration: none">Certificados</a>
+          <a href="K3-Ayuda.dc.html" style="display: inline-flex; align-items: center; gap: 6px; padding: 9px 0; font-weight: 700; text-decoration: none"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%23128C4A%22%20d%3D%22M17.472%2014.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94%201.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198%200-.52.074-.792.372-.272.297-1.04%201.016-1.04%202.479%200%201.462%201.065%202.875%201.213%203.074.149.198%202.096%203.2%205.077%204.487.709.306%201.262.489%201.694.625.712.227%201.36.195%201.871.118.571-.085%201.758-.719%202.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421%207.403h-.004a9.87%209.87%200%2001-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86%209.86%200%2001-1.51-5.26c.001-5.45%204.436-9.884%209.888-9.884%202.64%200%205.122%201.03%206.988%202.898a9.825%209.825%200%20012.893%206.994c-.003%205.45-4.437%209.884-9.885%209.884m8.413-18.297A11.815%2011.815%200%200012.05%200C5.495%200%20.16%205.335.157%2011.892c0%202.096.547%204.142%201.588%205.945L.057%2024l6.305-1.654a11.882%2011.882%200%20005.683%201.448h.005c6.554%200%2011.89-5.335%2011.893-11.893a11.821%2011.821%200%2000-3.48-8.413z%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" style="width: 18px; height: 18px; flex-shrink: 0">Ayuda</a>
+          <a href="K5-Mis-avisos.dc.html" aria-label="Mis avisos" style="position: relative; width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; text-decoration: none"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236B3A1E%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%209a6%206%200%200%201%2012%200c0%206%202.500%207%202.500%207h-17S6%2015%206%209%22/%3E%3Cpath%20d%3D%22M10%2020a2.200%202.200%200%200%200%204%200%22/%3E%3C/svg%3E" alt="" aria-hidden="true" style="width: 23px; height: 23px"></a>
+          <a href="K-Perfil.dc.html" aria-label="Perfil" style="width: 36px; height: 36px; border-radius: 50%; background: #FFE3D6; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: #9C3A16; text-decoration: none">B</a>
+        </div>
+      </nav>
+      <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 24px 28px; overflow: auto">
+        <div style="display: flex; align-items: center; gap: 24px"><img src="/_blob/5be88232b59a87512fc3ab171e3c7e8b" alt="Carita escribe desde su celular" style="width: 130px; height: auto"><div style="display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px">¿En qué te ayudamos?</h2><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A3F4E">Elige un tema. Te mostramos la respuesta y, si la necesitas, escribimos el mensaje por ti.</p></div></div>
+        <div style="display: flex; gap: 18px; align-items: flex-start">
+          <div role="group" aria-label="Temas de ayuda" style="width: 320px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px"><sc-for list="{{ topics }}" as="q" hint-placeholder-count="5"><button type="button" onClick="{{ q.pick }}" aria-pressed="{{ q.on }}" style="{{ q.st }}">{{ q.t }}</button></sc-for></div>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; padding: 24px; background: #FFFFFF; border: 2px solid #E3B48F; border-radius: 20px">
+            <p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px">{{ cur.t }}</p>
+            <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A3F4E">{{ cur.a }}</p>
+            <a href="{{ cur.href }}" onClick="{{ agRe }}" style="padding: 12px 18px; font-size: 15px; border: 1.5px solid #6B3A1E; border-radius: 999px; background: #FFFFFF; color: #6B3A1E; font-weight: 600; text-decoration: none">{{ cur.cta }}</a>
+            <sc-if value="{{ is.e1 }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 12px 16px; background: #FFF0C7; border-radius: 12px; font-size: 15px; line-height: 1.5; color: #5C4300"><b>Ahora estamos fuera de horario.</b> Atendemos [HORARIO POR DEFINIR]. Déjanos tu mensaje y te respondemos al volver.</p></sc-if>
+            <div><button type="button" onClick="{{ open }}" style="display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px; border: none; border-radius: 999px; background: #25D366; color: #0A0F1E; font-size: 18px; font-weight: 700; "><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%230A0F1E%22%20d%3D%22M17.472%2014.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94%201.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198%200-.52.074-.792.372-.272.297-1.04%201.016-1.04%202.479%200%201.462%201.065%202.875%201.213%203.074.149.198%202.096%203.2%205.077%204.487.709.306%201.262.489%201.694.625.712.227%201.36.195%201.871.118.571-.085%201.758-.719%202.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421%207.403h-.004a9.87%209.87%200%2001-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86%209.86%200%2001-1.51-5.26c.001-5.45%204.436-9.884%209.888-9.884%202.64%200%205.122%201.03%206.988%202.898a9.825%209.825%200%20012.893%206.994c-.003%205.45-4.437%209.884-9.885%209.884m8.413-18.297A11.815%2011.815%200%200012.05%200C5.495%200%20.16%205.335.157%2011.892c0%202.096.547%204.142%201.588%205.945L.057%2024l6.305-1.654a11.882%2011.882%200%20005.683%201.448h.005c6.554%200%2011.89-5.335%2011.893-11.893a11.821%2011.821%200%2000-3.48-8.413z%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" style="width: 26px; height: 26px; flex-shrink: 0">Escríbenos por WhatsApp</button></div>
+            <sc-if value="{{ waOpen }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; padding: 12px 16px; background: #E3F8EA; border: 1px solid #9ADBB2; border-radius: 12px; font-size: 14px; line-height: 1.45; color: #0A3D20">Se abre WhatsApp en el número de Full Stack Human <b>[NÚMERO POR DEFINIR]</b> con este mensaje listo: «{{ waText }}»</p></sc-if>
+          </div>
+        </div>
+        <p style="margin: 0; padding: 14px 18px; background: #FBE4E1; border-radius: 14px; font-size: 15px; line-height: 1.5; color: #7A1522"><b>Este canal no atiende emergencias.</b> Si tú u otra persona está en peligro, llama al número de emergencias de tu país. [LÍNEAS DE AYUDA POR DEFINIR] <a href="E-Terapia.dc.html" onClick="{{ ahora }}" style="font-weight: 700; color: #7A1522">Necesito ayuda ahora</a></p>
+      </div>
+
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { s: 'a1', q: 0 }; }
+  renderVals() {
+    const { s, q } = this.state;
+    const go = (k) => () => this.setState({ s: k });
+    const base = 'display: block; width: 100%; text-align: left; padding: 10px 14px; border-radius: 12px; font-size: 14px; line-height: 1.35; ';
+    const ON = base + 'background: #3CF0B4; color: #0A0F1E; border: 1px solid #3CF0B4; font-weight: 700';
+    const OFF = base + 'background: transparent; color: #E4E7EE; border: 1px solid #2E3850; font-weight: 500';
+    const chip = 'display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; ';
+    const ST = {
+      prog: { t: '● Programada', st: chip + 'background: #FFE27A; color: #4D3800; box-shadow: inset 0 0 0 1px #D9A900' },
+      marc: { t: '▶ Iniciada', st: chip + 'background: #FFB066; color: #4A2000; box-shadow: inset 0 0 0 1px #E07A1F' },
+      conf: { t: '✓ Confirmada', st: chip + 'background: #A9EBCB; color: #064D33; box-shadow: inset 0 0 0 1px #3DAF7E' },
+    };
+    const STEPS = [['a1', 'Toca «Ayuda» en el menú, elige un tema y lee la respuesta'], ['a2', 'Si la necesita, escribe por WhatsApp con el mensaje listo']];
+    const ALTS = [['e1', 'Escribe fuera del horario de atención']];
+    const mk = (a) => a.map(([k, t], i) => ({ n: i + 1, t, go: go(k), st: k === s ? ON : OFF }));
+    const is = {};
+    [...STEPS, ...ALTS].forEach(([k]) => { is[k] = k === s; });
+    const Q = [
+      ['Entrar a mi sesión', 'En tu sesión hay un botón de Google Meet. Se activa 10 minutos antes y queda abierto hasta que termina.', 'H-Sesion-y-confirmacion.dc.html', 'Ver mi sesión', 'No puedo entrar a mi sesión.'],
+      ['Cambiar la fecha', 'Gratis hasta 24 horas antes. Con menos de 24 horas puedes hacerlo una vez y cuenta como tu primera falta.', 'F-Agenda.dc.html', 'Reprogramar', 'Quiero cambiar la fecha de mi sesión.'],
+      ['Falté a mi sesión', 'La primera vez puedes reponerla sin pagar de nuevo, si eliges otro horario en 48 horas. Después, la sesión se pierde.', 'F-Agenda.dc.html', 'Reponer mi sesión', 'Falté a mi sesión y quiero reponerla.'],
+      ['Mi pago', 'Queda protegido y se libera cuando confirmas la sesión. Si no respondes en 48 horas, se libera solo.', 'K-Perfil.dc.html', 'Ver mis sesiones', 'Tengo una pregunta sobre mi pago.'],
+      ['Mis pruebas', 'Las respondes durante tu primera sesión. Tu profesional te envía el enlace en ese momento.', 'K-Perfil.dc.html', 'Ir a mi perfil', 'Tengo una pregunta sobre mis pruebas.'],
+      ['Tuve un problema en mi sesión', 'Repórtalo aquí. Tu pago queda congelado mientras lo revisamos.', 'I-Problemas.dc.html', 'Reportar un problema', 'Tuve un problema en mi sesión.'],
+    ].map(([t, a, href, cta, w]) => ({ t, a, href, cta, w }));
+    const ag = (v) => () => { try { window.sessionStorage.setItem('fsh-agenda', v); } catch (e) {} };
+    const tp = (v) => () => { try { window.sessionStorage.setItem('fsh-terapia', v); } catch (e) {} };
+    return {
+      ahora: tp('r1'),
+      steps: mk(STEPS), alts: mk(ALTS), is, cur: Q[q], agRe: q === 1 ? ag('3|Regulación de metas|mover') : q === 2 ? ag('3|Regulación de metas|repone') : () => {},
+      topics: Q.map((x, i) => ({ t: x.t, on: i === q ? 'true' : 'false', pick: () => this.setState({ q: i, s: s === 'a2' ? 'a1' : s }), st: 'padding: 14px 18px; text-align: left; border-radius: 14px; font-size: 16px; font-weight: 600; ' + (i === q ? 'background: #FFE3D6; color: #7A2E0E; border: 1px solid #C2410C; box-shadow: inset 0 0 0 1px #C2410C' : 'background: #FFFAF0; color: #0A0F1E; border: 1px solid #D9C7A3') })),
+      waOpen: s === 'a2', open: () => this.setState({ s: 'a2' }), waText: 'Hola, soy Builder Ejemplo. ' + Q[q].w,
+    };
+  }
+}
+</script>
+</body>
+</html>

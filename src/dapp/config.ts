@@ -31,6 +31,7 @@ export const FSH_TRAINER_ADDRESS =
 
 /** Precio estimado por sesión en USDC, gas incluido. Precio final: por definir. */
 export const SESSION_PRICE_USD = 3;
+/** Valores de los módulos iniciales. Las pantallas usan los de cada módulo. */
 export const SESSIONS_PER_MODULE = 5;
 export const SESSION_MINUTES = 45;
 export const RESCHEDULE_NOTICE_HOURS = 24;

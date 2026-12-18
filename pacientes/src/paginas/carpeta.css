@@ -1,0 +1,92 @@
+/* Folder: check, tests and notes. At 375 px the three cards stack. */
+
+.pa-carpeta {
+  min-width: 0;
+}
+
+.pa-volver {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ui-capa-api-tinta);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pa-volver:focus-visible,
+.pa-carpeta a:focus-visible {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 3px;
+}
+
+.pa-pruebas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
+  min-width: 0;
+}
+
+.pa-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px 22px;
+  border: 1px solid var(--ui-borde);
+  border-radius: 20px;
+  background: var(--ui-tarjeta-suave);
+}
+
+.pa-bloque p,
+.pa-nota p,
+.pa-notas-bloque h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.pa-ceja {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ui-acento);
+}
+
+.pa-notas-bloque {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pa-notas-bloque h2 {
+  font-family: var(--fsh-font-display);
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.pa-notas {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pa-nota {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 16px 20px;
+  border: 2px solid var(--ui-borde-destacado);
+  border-radius: 20px;
+  background: var(--ui-tarjeta);
+}
+
+.pa-anterior {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--ui-relleno);
+  color: var(--ui-texto-3);
+  font-size: 14px;
+}

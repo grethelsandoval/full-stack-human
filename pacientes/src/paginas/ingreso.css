@@ -1,0 +1,42 @@
+/* Ingreso: Google, código de 6 números y alta con QR. Cabe en 375 px. */
+
+.pa-ingreso {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  width: min(440px, 100%);
+  margin: 48px auto 0;
+}
+
+.pa-ingreso h1,
+.pa-ingreso h2,
+.pa-ingreso p {
+  margin: 0;
+}
+
+.pa-ingreso h2 {
+  font-family: var(--fsh-font-display);
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.pa-ingreso-codigo,
+.pa-ingreso-qr {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.pa-ingreso-qr img {
+  width: min(220px, 100%);
+  height: auto;
+}
+
+.pa-ingreso-qr code {
+  overflow-wrap: anywhere;
+}
+
+.pa-ingreso .ui-boton {
+  max-width: 100%;
+}

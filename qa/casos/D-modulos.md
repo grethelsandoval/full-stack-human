@@ -6,7 +6,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/modulos.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 3. Inscribirse a un programa (módulo)
 - Relacionado: Doc. 12, tablero D
@@ -19,8 +19,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-D-02 · Módulo «próximamente»
 
 - Estado: automático
-- Resultado hoy: pasa, con cobertura parcial. No se puede agendar, pero el botón «Avísame» todavía está desactivado
-- Prueba: `flujo-builder.test.tsx`
+- Resultado hoy: pasa
+- Prueba: `flujo/modulos.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 3. Inscribirse a un programa (módulo)
 - Relacionado: Doc. 12, tablero D
@@ -34,7 +34,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `dapp.test.tsx`
+- Prueba: `flujo/modulos.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 3. Inscribirse a un programa (módulo)
 - Relacionado: R-D-03
@@ -48,7 +48,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `dapp.test.tsx`, `flujo-builder.test.tsx`
+- Prueba: `flujo/modulos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 3. Inscribirse a un programa (módulo)
 - Relacionado: CC-2
@@ -62,7 +62,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/modulos.test.tsx`
 - Prioridad: baja
 - Sección del recorrido: 3. Inscribirse a un programa (módulo)
 - Relacionado: —
@@ -75,8 +75,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-D-06 · Ficha con los datos de la psicóloga
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Todos los módulos dicen 5 sesiones de 45 min y no hay pautas
-- Prueba: `flujo-builder.test.tsx`
+- Resultado hoy: pasa
+- Prueba: `flujo/modulos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 3. Inscribirse a un programa (módulo)
 - Relacionado: CP-M-08
@@ -89,8 +89,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-D-07 · Conocer a la psicóloga
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Solo se ven el nombre y las iniciales
-- Prueba: `flujo-builder.test.tsx`
+- Resultado hoy: pasa
+- Prueba: `flujo/modulos.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 3. Inscribirse a un programa (módulo)
 - Relacionado: R-D-06, CP-M-05
@@ -102,8 +102,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-D-08 · Solo la última versión del módulo
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `paginas/modulos.test.tsx`, `servidor/modulos-revision.test.ts`
 - Prioridad: alta
 - Sección del recorrido: 3. Inscribirse a un programa (módulo)
 - Relacionado: CP-M-10, CP-M-11
