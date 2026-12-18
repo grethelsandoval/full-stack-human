@@ -1,9 +1,6 @@
 @import "tailwindcss";
 @import "./brand/tokens.css";
 
-/* La documentación no aporta clases a la app. */
-@source not "../docs";
-
 /* Landing Full Stack Human · manual de marca v1.0
    Escala 1.25 (base 16 px), Bricolage en titulares, Inter en cuerpo,
    JetBrains Mono en etiquetas. Un color por capa BESSI. */

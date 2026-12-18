@@ -167,9 +167,6 @@ describe("Administración 2. Psicólogas", () => {
   it.todo("CP-N-05: correo no válido o repetido");
   it.todo("CP-N-06: dar de baja a una psicóloga");
   it.todo("CP-N-07: baja con sesiones pendientes");
-  it.todo("CP-N-28: ficha de una psicóloga");
-  it.todo("CP-N-29: cancelar la baja programada");
-  it.todo("CP-N-30: la baja se completa sola");
 });
 
 describe("Administración 3. Precios y monedas", () => {
@@ -191,28 +188,9 @@ describe("Administración 5. Métricas", () => {
 
 describe("Administración 6. Por resolver", () => {
   it.todo("CP-N-24: sesiones sin iniciar");
-  it.todo("CP-N-31: pedir la versión de la psicóloga");
-  it.todo("CP-N-32: la psicóloga no responde");
-  it.todo("CP-N-33: decidir sin motivo");
-  it.todo("CP-N-34: el plazo se detiene durante la revisión");
 });
 
 describe("Administración 7. Historial y datos", () => {
   it.todo("CP-N-25: historial de cambios");
   it.todo("CP-N-26: los mismos datos en las tres partes");
-});
-
-describe("Administración 8. Alumnos", () => {
-  it.todo("CP-N-35: buscar a un alumno");
-  it.todo("CP-N-36: ficha del alumno solo para mirar");
-  it.todo("CP-N-37: alumno con cuenta eliminada");
-});
-
-describe("Administración 9. Accesos y equipo", () => {
-  it.todo("CP-N-38: dar y quitar el acceso al sitio de pacientes");
-  it.todo("CP-N-39: acceso a una psicóloga de baja");
-  it.todo("CP-N-40: solo la persona principal maneja el equipo");
-  it.todo("CP-N-41: ceder el rol principal");
-  it.todo("CP-N-42: la principal no se quita a sí misma");
-  it.todo("CP-N-43: agregar un administrador con otro rol");
 });
