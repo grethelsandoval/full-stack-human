@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>A · Cuenta e ingreso</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0A0F1E}a:hover{color:#C2410C}a:focus-visible,button:focus-visible{outline:3px solid #0A7FA0;outline-offset:3px}
+button{font-family:inherit;cursor:pointer}
+.fsh-frame{position:relative;isolation:isolate}
+.fsh-deco{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.fsh-deco img,.fsh-deco span{position:absolute}
+.fsh-float{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-weight:700;font-size:22px;opacity:0;animation:fshUp 17s linear infinite}
+@keyframes fshUp{0%{transform:translateY(0);opacity:0}15%{opacity:.3}80%{opacity:.2}100%{transform:translateY(-560px);opacity:0}}
+.fsh-cloud{animation:fshDrift 75s linear infinite}
+@keyframes fshDrift{from{transform:translateX(-240px)}to{transform:translateX(1200px)}}
+.fsh-walk{bottom:16px;width:50px;height:auto;animation:fshWalk 40s linear infinite,fshBob .7s ease-in-out infinite alternate}
+@keyframes fshWalk{0%{left:-70px}100%{left:100%}}
+@keyframes fshBob{from{margin-bottom:0}to{margin-bottom:3px}}
+.fsh-spark{animation:fshTw 3.4s ease-in-out infinite}
+@keyframes fshTw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.8;transform:scale(1)}}
+.fsh-confetti{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.fsh-confetti span{position:absolute;top:-30px;font-family:'JetBrains Mono',ui-monospace,Consolas,monospace;font-weight:700;font-size:20px;animation:fshFall 3.8s ease-in forwards}
+@keyframes fshFall{0%{transform:translateY(0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translateY(820px) rotate(300deg);opacity:0}}
+.fsh-spin{animation:fshSpin 1.6s ease-in-out infinite}
+@keyframes fshSpin{0%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(0)}100%{transform:scale(1) rotate(0)}}
+.fsh-dots span{display:inline-block;width:8px;height:8px;margin:0 4px;border-radius:50%;animation:fshDot 1.2s ease-in-out infinite}
+@keyframes fshDot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.fsh-float,.fsh-cloud,.fsh-walk,.fsh-spark,.fsh-confetti span,.fsh-spin,.fsh-dots span{animation:none}.fsh-float{opacity:.2}.fsh-confetti{display:none}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; display: flex; background: #FBF6EC; color: #0A0F1E; font-family: Inter, system-ui, sans-serif">
+  <aside style="width: 420px; flex-shrink: 0; box-sizing: border-box; padding: 28px 28px; background: #0A0F1E; color: #FBF6EC; display: flex; flex-direction: column; gap: 14px; overflow: auto">
+    <a href="Main.dc.html" style="color: #B9C0D0; font-size: 14px; text-decoration: none">← Todos los casos</a>
+    <p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #3CF0B4">Caso de uso A</p>
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; line-height: 1.05; font-weight: 800">Cuenta e ingreso</h1>
+    <p style="margin: 0; font-size: 14px; color: #B9C0D0">Actor: Builder · Equipo de psicología · Administración</p>
+    <p style="margin: 0; padding: 14px 16px; background: #1A2236; border-radius: 14px; font-size: 14px; line-height: 1.5">Como builder que entra por primera vez, quiero ingresar con mi cuenta de Google en un clic, para empezar sin crear contraseñas ni configurar nada técnico.</p>
+    <p style="margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B9C0D0">Paso a paso</p>
+    <sc-for list="{{ steps }}" as="x" hint-placeholder-count="4">
+      <button type="button" onClick="{{ x.go }}" style="{{ x.st }}">{{ x.n }}. {{ x.t }}</button>
+    </sc-for>
+    <p style="margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B9C0D0">Si algo sale distinto</p>
+    <sc-for list="{{ alts }}" as="x" hint-placeholder-count="3">
+      <button type="button" onClick="{{ x.go }}" style="{{ x.st }}">{{ x.t }}</button>
+    </sc-for>
+    <p style="margin: auto 0 0; font-size: 12px; line-height: 1.5; color: #8F97AA">Requerimientos: R-A-01 a R-A-07. Pendiente: ingreso con correo (doc. 03) e ingreso por rol.</p>
+  </aside>
+  <main style="flex: 1; min-width: 0; box-sizing: border-box; padding: 28px; display: flex">
+    <div class="fsh-frame" style="flex: 1; background: #FBF6EC; border: 1px solid #EADFC9; border-radius: 24px; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 50px rgba(10,15,30,0.08)"><div class="fsh-deco" aria-hidden="true"><span style="top: 0; left: 0; right: 0; height: 5px; display: flex"><i style="flex: 1; background: #3CF0B4"></i><i style="flex: 1; background: #22C8EE"></i><i style="flex: 1; background: #B8F23A"></i><i style="flex: 1; background: #FF6B3D"></i><i style="flex: 1; background: #FFC857"></i></span><span class="fsh-float" style="left: 7%; bottom: 70px; animation-delay: 0s; color: #0A7FA0">&lt;/&gt;</span><span class="fsh-float" style="left: 31%; bottom: 70px; animation-delay: -6s; color: #079669">{ }</span><span class="fsh-float" style="left: 63%; bottom: 70px; animation-delay: -11s; color: #D24A17">&lt; &gt;</span><span class="fsh-float" style="left: 88%; bottom: 70px; animation-delay: -3s; color: #B07A00">( )</span><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%223.85%2016.85%2056.30%2030.30%22%3E%3Cpath%20d%3D%22M15%2018%20L5%2032%20L15%2046%22%20fill%3D%22none%22%20stroke%3D%22%230A0F1E%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M49%2018%20L59%2032%20L49%2046%22%20fill%3D%22none%22%20stroke%3D%22%230A0F1E%22%20stroke-width%3D%222.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%230A0F1E%22%20stroke-width%3D%222.3%22%2F%3E%3Cpath%20d%3D%22M25.6%2031.8%20Q27.5%2029.2%2029.4%2031.8%20M34.6%2031.8%20Q36.5%2029.2%2038.4%2031.8%22%20fill%3D%22none%22%20stroke%3D%22%230A0F1E%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28.2%2036.5%20Q32%2041.1%2035.8%2036.5%22%20fill%3D%22none%22%20stroke%3D%22%230A0F1E%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="" style="right: -60px; top: 34%; width: 400px; opacity: .045"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20120%22%20preserveAspectRatio%3D%22none%22%3E%3Cstyle%3E.p%7Bstroke-dasharray%3A6%2010%3Banimation%3Am%202.6s%20linear%20infinite%7D%40keyframes%20m%7Bto%7Bstroke-dashoffset%3A-32%7D%7D%40media%20%28prefers-reduced-motion%3Areduce%29%7B.p%7Banimation%3Anone%7D%7D%3C%2Fstyle%3E%3Cpath%20d%3D%22M0%20120%20L0%2074%20L110%2040%20L220%2070%20L350%2024%20L490%2066%20L610%2036%20L750%2070%20L870%2042%20L1000%2064%20L1000%20120Z%22%20fill%3D%22%23F4E9D4%22%2F%3E%3Cpath%20d%3D%22M0%20120%20L0%2096%20L150%2072%20L300%2094%20L470%2066%20L640%2096%20L800%2074%20L1000%2092%20L1000%20120Z%22%20fill%3D%22%23EFE2C8%22%2F%3E%3Cpath%20class%3D%22p%22%20d%3D%22M10%20114%20Q240%2088%20480%20102%20T990%2086%22%20stroke%3D%22%23C9B48A%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E" alt="" style="left: 0; bottom: 0; width: 100%; height: 110px"></div>
+
+      <sc-if value="{{ is.a1 }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; align-items: center; gap: 56px; padding: 48px">
+          <img src="/_blob/fe237e8e0f2b6d3cd310b69da80bcdf4" alt="Carita saluda" style="width: 260px; height: auto">
+          <div style="display: flex; flex-direction: column; gap: 18px; max-width: 420px">
+            <p style="margin: 0; display: flex; align-items: center; gap: 12px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%222.90%2015.90%2058.20%2032.20%22%3E%3Cpath%20d%3D%22M15%2018%20L5%2032%20L15%2046%22%20fill%3D%22none%22%20stroke%3D%22%230A7FA0%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M49%2018%20L59%2032%20L49%2046%22%20fill%3D%22none%22%20stroke%3D%22%23079669%22%20stroke-width%3D%224.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%224.0%22%2F%3E%3Cpath%20d%3D%22M25.6%2031.8%20Q27.5%2029.2%2029.4%2031.8%20M34.6%2031.8%20Q36.5%2029.2%2038.4%2031.8%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M28.2%2036.5%20Q32%2041.1%2035.8%2036.5%22%20fill%3D%22none%22%20stroke%3D%22%23D24A17%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" alt="" aria-hidden="true" style="width: 54px; height: auto; flex-shrink: 0">Full Stack Human</p>
+            <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em">Tu arquitectura técnica ya es fuerte. Ahora fortalece tu arquitectura humana.</h2>
+            <button type="button" onClick="{{ go.a2 }}" style="align-self: flex-start; display: flex; align-items: center; gap: 12px; padding: 16px 26px; border: none; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 17px; font-weight: 600"><span style="display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; color: #0A0F1E; align-items: center; justify-content: center; font-weight: 800">G</span>Continuar con Google</button>
+            <p style="margin: 0; font-size: 16px; line-height: 1.45; color: #4A4F5E">Sin contraseñas ni instalaciones. Funciona en tu celular y en tu computador.</p>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.a2 }}" hint-placeholder-val="{{ false }}">
+        <div style="width: 420px; background: #FFFFFF; border-radius: 18px; box-shadow: 0 24px 60px rgba(10,15,30,0.18); padding: 28px; display: flex; flex-direction: column; gap: 14px">
+          <p style="margin: 0; font-size: 14px; color: #4A4F5E">Ventana de Google (simulada)</p>
+          <p style="margin: 0; font-size: 22px; font-weight: 700">Elige una cuenta</p>
+          <p style="margin: 0; font-size: 16px; line-height: 1.45; color: #4A4F5E">para continuar a Full Stack Human</p>
+          <button type="button" onClick="{{ go.a3 }}" style="display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid #E3E7EE; border-radius: 12px; background: #FFFFFF; text-align: left; font-size: 15px"><span style="width: 36px; height: 36px; border-radius: 50%; background: #FFE3D6; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: #9C3A16">B</span><span><b>Builder Ejemplo</b><br><span style="color: #4A4F5E">builder@ejemplo.com</span></span></button>
+          <button type="button" onClick="{{ go.e1 }}" style="align-self: flex-end; padding: 10px 16px; border: none; background: transparent; color: #4A4F5E; font-size: 14px">Cerrar ventana</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ show3 }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; gap: 48px; padding: 48px">
+          <img src="/_blob/46318ab9fd3dca4688098d31195d8146" alt="Carita feliz con los brazos arriba" style="width: 230px; height: auto">
+          <div style="display: flex; flex-direction: column; gap: 16px; width: 420px">
+            <p style="margin: 0; padding: 6px 12px; align-self: flex-start; background: #3CF0B4; border-radius: 999px; font-size: 13px; font-weight: 700">Cuenta creada</p>
+            <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; line-height: 1.1; font-weight: 800">¿Cómo quieres que aparezca tu nombre en tus certificados?</h2>
+            <label for="nombre" style="font-size: 14px; font-weight: 600">Nombre y apellido</label>
+            <input id="nombre" type="text" value="{{ nom }}" onChange="{{ setNom }}" maxlength="60" style="padding: 14px 16px; border: 1px solid #D9C7A3; border-radius: 12px; font-size: 17px; background: #FFFFFF; font-family: inherit"><sc-if value="{{ corto }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 14px; font-weight: 600; color: #9B1C2C">Escribe al menos 2 letras.</p></sc-if>
+            <p style="margin: 0; font-size: 14px; color: #4A4F5E">Puedes cambiarlo después desde Perfil.</p>
+            <div style="display: flex; gap: 12px"><div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><label for="aprof" style="font-size: 14px; font-weight: 600">Profesión (opcional)</label><input id="aprof" type="text" value="" placeholder="Por ejemplo, diseño" style="box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1px solid #D9C7A3; border-radius: 12px; font-size: 16px; background: #FFFFFF; font-family: inherit"></div><div style="width: 130px; display: flex; flex-direction: column; gap: 6px"><label for="aedad" style="font-size: 14px; font-weight: 600">Edad (opcional)</label><input id="aedad" type="text" inputmode="numeric" maxlength="3" value="" placeholder="Años" style="box-sizing: border-box; width: 100%; padding: 12px 14px; border: 1px solid #D9C7A3; border-radius: 12px; font-size: 16px; background: #FFFFFF; font-family: inherit"></div></div>
+            <p style="margin: 0; font-size: 14px; line-height: 1.45; color: #4A4F5E">Solo las ve tu profesional, para conocerte mejor.</p>
+            <div style="display: flex; align-items: center; gap: 12px"><button type="button" role="checkbox" aria-checked="{{ ck }}" aria-label="Acepto los Términos y la Política de privacidad" onClick="{{ tog }}" style="{{ ckSt }}">{{ ckM }}</button><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3A3F4E">Acepto los <a href="K6-Privacidad-y-terminos.dc.html" onClick="{{ terms }}">Términos</a> y la <a href="K6-Privacidad-y-terminos.dc.html" onClick="{{ priv }}">Política de privacidad</a>.</p></div>
+            <sc-if value="{{ can }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ go.a4 }}" style="align-self: flex-start; padding: 16px 26px; border: none; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 17px; font-weight: 600">Guardar y continuar</button></sc-if><sc-if value="{{ cant }}" hint-placeholder-val="{{ true }}"><button type="button" disabled style="align-self: flex-start; padding: 13px 22px; border: 1px solid #D9C7A3; border-radius: 999px; background: #F1E8D8; color: #4A4F5E; font-size: 16px; font-weight: 600; cursor: not-allowed">Guardar y continuar</button></sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.a4 }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; gap: 48px; padding: 48px">
+          <img src="/_blob/d8c195666bcd8785afb2636fc973ec35" alt="Carita empieza a caminar con su mochila hacia la montaña" style="width: 280px; height: auto">
+          <div style="display: flex; flex-direction: column; gap: 16px; max-width: 420px">
+            <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 38px; line-height: 1.05; font-weight: 800">¡Hola, Builder! Empieza por saber dónde estás.</h2>
+            <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #3A3F4E">Haz el Human Stack Check: 10 preguntas, cerca de 1 minuto.</p>
+            <a href="B-Human-Stack-Check.dc.html" style="align-self: flex-start; padding: 16px 26px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 17px; font-weight: 600; text-decoration: none">Haz tu Human Stack Check →</a>
+            <p style="margin: 0; font-size: 14px; color: #4A4F5E">Lleva al prototipo B.</p>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.e1 }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; max-width: 480px">
+          <img src="/_blob/c6da9ed8196da426dd12f8e98c94005c" alt="Carita tranquila, respirando" style="width: 200px; height: auto">
+          <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 800">Ingreso cancelado</h2>
+          <p style="margin: 0; font-size: 17px; color: #3A3F4E">Vuelve a intentarlo cuando quieras.</p>
+          <button type="button" onClick="{{ go.a1 }}" style="padding: 14px 24px; border: none; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 16px; font-weight: 600">Continuar con Google</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.e2 }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; max-width: 480px">
+          <img src="/_blob/32c491d29955c5a9864e231c9ada7ee8" alt="Carita con un cable desconectado" style="width: 200px; height: auto">
+          <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 800">Se cortó la conexión</h2>
+          <p style="margin: 0; font-size: 17px; color: #3A3F4E">No perdiste nada. Revisa tu internet y vuelve a intentarlo.</p>
+          <button type="button" onClick="{{ go.a2 }}" style="padding: 14px 24px; border: none; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 16px; font-weight: 600">Reintentar</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.e4 }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; max-width: 480px">
+          <img src="/_blob/fe237e8e0f2b6d3cd310b69da80bcdf4" alt="Carita saluda" style="width: 220px; height: auto; flex-shrink: 0; ">
+          <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 32px; line-height: 1.1">Cerraste tu sesión</h2>
+          <p style="margin: 0; font-size: 17px; color: #3A3F4E">Tu avance queda guardado. ¡Hasta pronto!</p>
+          <button type="button" onClick="{{ go.a2 }}" style="padding: 13px 22px; font-size: 16px; border: none; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-weight: 600; text-decoration: none">Volver a entrar con Google</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ is.e3 }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; max-width: 520px">
+          <img src="/_blob/8be14d14cae5a1a690e5192e242e708c" alt="Carita guiña un ojo" style="width: 220px; height: auto">
+          <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 32px; font-weight: 800">¡Qué bueno verte de nuevo!</h2>
+          <p style="margin: 0; font-size: 17px; color: #3A3F4E">Como ya hiciste tu check, te llevamos directo a tu Panel, con todo igual que lo dejaste (en cualquier dispositivo).</p>
+          <a href="C-Panel-principal.dc.html" style="padding: 14px 24px; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">Ir a mi Panel →</a>
+        </div>
+      </sc-if>
+
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { s: 'a1', ck: false, nom: 'Builder Ejemplo' };
+    try { const v = window.sessionStorage.getItem('fsh-cuenta'); if (v) { this.state.s = v; window.sessionStorage.removeItem('fsh-cuenta'); } } catch (e) {}
+  }
+  renderVals() {
+    const { s, ck } = this.state, nom = s === 'e5' && this.state.nom.length > 1 && !this.state.ed ? 'B' : this.state.nom, okN = nom.trim().length >= 2;
+    const legal = (v) => () => { try { window.sessionStorage.setItem('fsh-legal', v); window.sessionStorage.setItem('fsh-cuenta', 'a3'); } catch (e) {} };
+    const go = (k) => () => this.setState({ s: k });
+    const base = 'display: block; width: 100%; text-align: left; padding: 11px 14px; border-radius: 12px; font-size: 14px; line-height: 1.35; ';
+    const ON = base + 'background: #3CF0B4; color: #0A0F1E; border: 1px solid #3CF0B4; font-weight: 700';
+    const OFF = base + 'background: transparent; color: #E4E7EE; border: 1px solid #2E3850; font-weight: 500';
+    const STEPS = [['a1', 'Ve la bienvenida y presiona Continuar con Google'], ['a2', 'Elige su cuenta de Google'], ['a3', 'Se crea su cuenta, escribe su nombre, si quiere su profesión y edad, y acepta los términos'], ['a4', 'Si es nueva, va al Human Stack Check']];
+    const ALTS = [['e1', 'Cierra la ventana de Google: «Ingreso cancelado»'], ['e2', 'Falla la conexión: botón Reintentar'], ['e3', 'Ya tiene cuenta y check: va a su Panel'], ['e4', 'Cerró su sesión desde el perfil'], ['e5', 'Escribe un nombre de menos de 2 letras']];
+    const mk = (a) => a.map(([k, t], i) => ({ n: i + 1, t, go: go(k), st: k === s ? ON : OFF }));
+    const is = {}, nav = {};
+    [...STEPS, ...ALTS].forEach(([k]) => { is[k] = k === s; nav[k] = go(k); });
+    return { steps: mk(STEPS), alts: mk(ALTS), is, go: nav, show3: s === 'a3' || s === 'e5', nom, setNom: (e) => this.setState({ nom: e.target.value, ed: true }), corto: !okN, can: ck && okN, cant: !(ck && okN), ck: ck ? 'true' : 'false', ckM: ck ? '✓' : '', tog: () => this.setState({ ck: !ck }), terms: legal('t2'), priv: legal('t1'),
+      ckSt: 'width: 28px; height: 28px; flex-shrink: 0; padding: 0; border-radius: 7px; border: 2px solid #C2410C; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; color: #FFFFFF; background: ' + (ck ? '#C2410C' : '#FFFFFF') };
+  }
+}
+</script>
+</body>
+</html>

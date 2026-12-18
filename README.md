@@ -1,5 +1,7 @@
 # Full Stack Human — FSH Hub
 
+> **Para construir la versión nueva, empieza en [`docs/README.md`](docs/README.md).** Ahí están las pantallas aprobadas, las reglas y lo que falta definir. Este archivo describe la app de prueba actual.
+
 A responsive Spanish-language Web3 talent landing page built with React, TypeScript, Tailwind CSS, Vite, and Lucide. Includes a custom orbital hero, impact cards, keyboard-accessible BESSI tabs, three training modules, a credential preview, trainer methodology, and responsive navigation.
 
 The `/app` route hosts the FSH Hub dApp MVP on **Stellar testnet**: Google
