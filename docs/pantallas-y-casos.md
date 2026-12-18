@@ -2,38 +2,33 @@
 
 Dónde está cada cosa. Antes de programar un caso, abre su archivo en `qa/casos/`, la pantalla en `prototipos/capturas/` y el código que ya existe.
 
-Los 162 casos se compararon uno por uno con los prototipos el 17 de diciembre de 2026. Se comparó la regla con la pantalla; el diseño no prueba que la app cumpla el caso.
+Los 162 casos se compararon uno por uno con los prototipos el 17 de diciembre de 2026. Se comparó la regla con la pantalla; el diseño no prueba que la app cumpla el caso. Al 18 de diciembre de 2026 la app, los paneles y el sitio de pacientes ya tienen código. Las rutas de `src/dapp/` están en `paginas/`; `screens/` son las vistas.
 
 ## Mapa
 
-Los archivos de código están en `src/dapp/`, salvo que se diga otra cosa.
+| Tablero | Casos | Código |
+| --- | --- | --- |
+| A · Cuenta e ingreso | CP-A | `src/dapp/paginas/acceso.test.tsx`, `servidor/acceso.ts` |
+| B · Human Stack Check | CP-B, CP-Q-15 | `src/dapp/paginas/check.tsx`, `pacientes/servidor/check.ts` |
+| C · Panel principal, C2 · Mi módulo | CP-C, CP-G-11, CP-H-16, CP-H-17 | `src/dapp/paginas/panel.tsx`, `src/dapp/paginas/mi-modulo.tsx` |
+| D · Catálogo y módulo | CP-D, CP-G-09 | `src/dapp/paginas/modulos.tsx`, `src/dapp/catalog.ts` |
+| E · Terapia | Sin casos | Fuera de este build |
+| F · Agenda | CP-F, CP-H-13, CP-H-14, CP-I-02 | `src/dapp/paginas/agendar.tsx`, `servidor/reservas.ts`, `servidor/disponibilidad.ts` |
+| F2 · Cambio de tu profesional | Sin casos | Fuera de este build |
+| G · Pago protegido | CP-G, CP-N-12 | `src/dapp/paginas/pagar.tsx`, `servidor/pagos.ts`, `src/dominio/pagos.ts` |
+| H · Sesión y confirmación | CP-H | `src/dapp/paginas/sesion.tsx`, `servidor/confirmacion.ts` |
+| I · Problemas | CP-I, CP-H-14, CP-H-15 | `src/dapp/paginas/problema.tsx`, `servidor/casos.ts` |
+| J · Certificados | CP-J | `src/dapp/paginas/certificados.tsx`, `src/verificar/`, `src/dominio/certificados.ts` |
+| K · Perfil | CP-K | `src/dapp/paginas/perfil.tsx`, `servidor/datos-personales.ts` |
+| K2 a K6 · Calendario, ayuda, pagos, avisos, privacidad | CP-H, CP-G-11, CP-L, CP-K-06 | `src/dapp/paginas/calendario.tsx`, `ayuda.tsx`, `pagos.tsx`, `avisos.tsx`, `legal.tsx` |
+| L · Avisos | CP-L, CP-N-13, CP-N-14 | `servidor/avisos.ts`, `src/dapp/paginas/avisos.tsx` |
+| M · Profesional | CP-M, CP-H-01 | `src/profesional/paginas/` |
+| N · Administración | CP-N, CP-O-01 | `src/admin/paginas/` |
+| O · Landing | CP-O, CP-D-08, CP-G-08, CP-H-14, CP-J-08 | `src/landing/`, `src/App.tsx`, `src/data.ts` |
+| Q · Sitio de pacientes | CP-Q | `pacientes/src/paginas/`, `pacientes/servidor/` |
+| Q2 · Pruebas por enlace | CP-Q-05 a CP-Q-08 | `pacientes/servidor/enlaces.ts`. Las preguntas del BESSI y del Big Five siguen fuera |
 
-| Tablero                                                               | Casos                                    | Código que existe hoy                                                 |
-| --------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------- |
-| A · Cuenta e ingreso                                                  | CP-A                                     | `screens/Login.tsx`, `screens/NameStep.tsx`, `useWallet.ts`           |
-| B · Human Stack Check                                                 | CP-B, CP-Q-15                            | `screens/Check.tsx`, `humanStackCheck.ts`                             |
-| C · Panel principal, C2 · Mi módulo                                   | CP-C, CP-G-11, CP-H-16, CP-H-17          | `screens/Home.tsx`, `screens/Sessions.tsx`                            |
-| D · Catálogo y módulo                                                 | CP-D, CP-G-09                            | `screens/Catalog.tsx`, `screens/ModuleDetail.tsx`, `catalog.ts`       |
-| E · Terapia                                                           | Sin casos                                | Nada                                                                  |
-| F · Agenda, F2 · Cambio de tu profesional                             | CP-F, CP-H-13, CP-H-14, CP-I-02          | `screens/Schedule.tsx`, `scheduling.ts`                               |
-| G · Pago protegido                                                    | CP-G, CP-N-12                            | `screens/Payment.tsx`, `escrow.ts`, `bookings.ts`                     |
-| H · Sesión y confirmación                                             | CP-H                                     | `screens/Session.tsx`, `bookings.ts`                                  |
-| I · Problemas                                                         | CP-I, CP-H-14, CP-H-15                   | Solo el reporte, en `screens/Session.tsx`                             |
-| J · Certificados                                                      | CP-J                                     | `screens/Credential.tsx`                                              |
-| K · Perfil                                                            | CP-K                                     | `screens/Profile.tsx`, `profile.ts`                                   |
-| K2 · Calendario, K3 · Ayuda, K4 · Pagos, K5 · Avisos, K6 · Privacidad | CP-H, CP-G-11, CP-L, CP-K-06             | Nada                                                                  |
-| L · Notificaciones                                                    | CP-L, CP-N-13, CP-N-14                   | Nada                                                                  |
-| M · Profesional: cuenta, perfil y cobros                              | CP-M-02 a CP-M-07, CP-M-12 a CP-M-15     | Nada                                                                  |
-| M2 · Profesional: módulos                                             | CP-M-08 a CP-M-11, CP-N-14               | Nada                                                                  |
-| M3 · Profesional: agenda y sesiones                                   | CP-M-01, CP-M-16 a CP-M-37, CP-H-01      | Solo pruebas: `panel-psicologa.test.ts`                               |
-| N · Administración: acceso y profesionales                            | CP-N-02 a CP-N-07                        | Nada                                                                  |
-| N2 · Administración: precios y módulos                                | CP-N-08 a CP-N-14, CP-N-27               | Solo pruebas: `panel-admin.test.ts`                                   |
-| N3 · Administración: métricas y pendientes                            | CP-N-01, CP-N-15 a CP-N-25, CP-O-01      | Solo pruebas: `panel-admin.test.ts`                                   |
-| O · Landing, O2 · Landing en celular                                  | CP-O, CP-D-08, CP-G-08, CP-H-14, CP-J-08 | `src/App.tsx`, `src/data.ts`, `src/index.css`. Es la landing anterior |
-| Q · Sitio de pacientes                                                | CP-Q                                     | Solo pruebas: `sitio-pacientes.test.ts`                               |
-| Q2 · Pruebas por enlace                                               | CP-Q-05 a CP-Q-08                        | Nada                                                                  |
-
-CP-P-01 (sin palabras de cripto) vale para todas las pantallas.
+CP-P-01 (sin palabras de cripto, «sesiones individuales» y el precio en la moneda del alumno) vale para todas las pantallas.
 
 ## Qué cambió en las pantallas al compararlas
 

@@ -1,6 +1,6 @@
 /**
  * Panel de administración. Cada prueba lleva el ID de su caso en qa/casos/.
- * Las pantallas están como `it.todo`; su prueba se escribe al empezar cada una.
+ * Las pantallas del panel viven en `src/admin/paginas/`.
  */
 import { describe, expect, it } from "vitest";
 import {
@@ -106,29 +106,4 @@ describe("Cálculo de las métricas", () => {
     ];
     expect(metrics({ ...EMPTY, enrollments }).takingModules).toBe(2);
   });
-});
-
-describe("Administración 1. Acceso", () => {
-  it.todo("CP-N-02: entrar como administrador");
-});
-
-describe("Administración 3. Precios y monedas", () => {
-  it.todo("CP-N-08: fijar el precio por moneda");
-  it.todo("CP-N-09: precio no válido");
-  it.todo("CP-N-27: fijar cuánto cobra la psicóloga");
-});
-
-describe("Administración 5. Métricas", () => {
-  it.todo("CP-N-20: filtrar por fechas");
-  it.todo("CP-N-21: dinero, faltas y módulos");
-  it.todo("CP-N-22: métricas sin datos sensibles");
-});
-
-describe("Administración 6. Por resolver", () => {
-  it.todo("CP-N-24: sesiones sin iniciar");
-});
-
-describe("Administración 7. Historial y datos", () => {
-  it.todo("CP-N-25: historial de cambios");
-  it.todo("CP-N-26: los mismos datos en las tres partes");
 });

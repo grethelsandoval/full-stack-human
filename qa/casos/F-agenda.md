@@ -5,8 +5,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-F-01 · Dos builders y el mismo horario
 
 - Estado: automático
-- Resultado hoy: pasa, con cobertura parcial. En el servidor, de dos reservas a la vez solo una se consigue y la otra recibe otros horarios. En la versión local, el aviso y los 3 horarios cercanos. Que dos peticiones a la vez no reserven la misma hora lo garantiza la base de datos (R-P-01); la pantalla se prueba al conectarla
-- Prueba: `servidor/reservas.test.ts`, `paginas/agendar.test.tsx`
+- Resultado hoy: pasa. De dos reservas a la vez solo una se consigue; la otra recibe el aviso y horarios cercanos
+- Prueba: `servidor/reservas.test.ts`, `src/dapp/datos/servidor-sesiones.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
 - Relacionado: R-F-03, plan de QA sección 6
@@ -47,8 +47,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-F-04 · Builder y psicóloga en países distintos
 
 - Estado: automático
-- Resultado hoy: pasa, con cobertura parcial. Probado el lado del builder. El de la psicóloga espera su panel (M)
-- Prueba: `flujo/agenda.test.tsx`, `paginas/calendario.test.tsx`
+- Resultado hoy: pasa. Cada quien ve la hora en su zona, el builder y la profesional
+- Prueba: `src/dominio/horarios.test.ts`, `src/dapp/paginas/calendario.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
 - Relacionado: Tablero F
@@ -89,8 +89,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-F-07 · Ver el cambio de horario en otro dispositivo
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Vuelve a aparecer el horario viejo: el cambio solo se guarda en el primer navegador. La versión local no comparte datos entre dispositivos; pasa cuando se conecte el servidor, con la preparación nueva (P1)
-- Prueba: `flujo/agenda.test.tsx`
+- Resultado hoy: pasa. En otro dispositivo, sin la copia local, se ve el horario reprogramado
+- Prueba: `src/dapp/datos/servidor-sesiones.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 4. Elegir horario
 - Relacionado: R-H-06, R-P-01

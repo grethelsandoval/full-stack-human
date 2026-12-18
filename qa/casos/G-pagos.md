@@ -101,8 +101,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-G-08 · Pagar por sesión o el módulo completo
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Se paga esa sesión o el módulo completo, sin descuento, y se ve cada total antes de pagar
+- Prueba: `src/dapp/paginas/pagar.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 5. Pagar la sesión
 - Relacionado: CP-G-11, CP-H-15, CP-H-16, RN-12
@@ -115,8 +116,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-G-09 · Un precio por moneda
 
 - Estado: automático
-- Resultado hoy: pasa, con cobertura parcial. En la ficha del módulo: precio por sesión en cada moneda activa, sin dólares. Elegir la moneda al pagar es de la pantalla de pago
-- Prueba: `paginas/modulos.test.tsx`
+- Resultado hoy: pasa. Cada moneda cobra su precio, sin dólares ni conversión, en la ficha y al pagar
+- Prueba: `src/dapp/paginas/pagar.test.tsx`, `src/dominio/pagos.test.ts`
 - Prioridad: alta
 - Sección del recorrido: 5. Pagar la sesión
 - Relacionado: CP-N-08, CP-N-10

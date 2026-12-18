@@ -4,8 +4,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-01 · Entrar al sitio de pacientes
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `pacientes/servidor/acceso.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 1. Acceso
 - Relacionado: CP-M-02
@@ -17,8 +18,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-02 · Quién no puede entrar
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `pacientes/servidor/acceso.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 1. Acceso
 - Relacionado: CP-N-03, CP-N-22
@@ -30,8 +32,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-03 · Solo sus alumnos
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `pacientes/servidor/carpeta.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 1. Acceso
 - Relacionado: CP-M-35
@@ -43,8 +46,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-04 · Pierde el acceso al darla de baja
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `pacientes/servidor/acceso.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 1. Acceso
 - Relacionado: CP-N-06
@@ -69,8 +73,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-06 · Enlace vencido o ya usado
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Un enlace vencido o ya usado no abre la prueba
+- Prueba: `pacientes/servidor/enlaces.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 2. Pruebas psicológicas
 - Relacionado: CP-Q-05
@@ -111,8 +116,9 @@ Cada prueba se responde una sola vez (aprobado el 17/12/2026). Con las dos prueb
 
 ## CP-Q-09 · Carpeta del paciente
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `pacientes/src/paginas/carpeta.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 3. Carpeta del paciente
 - Relacionado: CP-B-07, CP-Q-07
@@ -124,8 +130,9 @@ Cada prueba se responde una sola vez (aprobado el 17/12/2026). Con las dos prueb
 
 ## CP-Q-10 · Escribir una nota
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `pacientes/src/paginas/notas.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 3. Carpeta del paciente
 - Relacionado: CP-Q-09
@@ -137,8 +144,9 @@ Cada prueba se responde una sola vez (aprobado el 17/12/2026). Con las dos prueb
 
 ## CP-Q-11 · Corregir una nota
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `pacientes/src/paginas/notas.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 3. Carpeta del paciente
 - Relacionado: CP-Q-10
@@ -178,8 +186,9 @@ Cada prueba se responde una sola vez (aprobado el 17/12/2026). Con las dos prueb
 
 ## CP-Q-14 · Registro de accesos
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. El registro dice quién, cuándo y qué carpeta, sin el contenido clínico
+- Prueba: `servidor/accesos-pacientes.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 4. Protección de los datos
 - Relacionado: R-P-05
@@ -218,8 +227,9 @@ Cada prueba se responde una sola vez (aprobado el 17/12/2026). Con las dos prueb
 
 ## CP-Q-17 · Un alumno con dos psicólogas
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Las dos ven las pruebas y ninguna ve las notas de la otra
+- Prueba: `pacientes/servidor/notas.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 3. Carpeta del paciente
 - Relacionado: CP-Q-03, CP-Q-09, CP-Q-10

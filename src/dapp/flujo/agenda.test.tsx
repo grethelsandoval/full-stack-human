@@ -133,36 +133,6 @@ describe("4 · Elegir horario", () => {
     expect(screen.getByText(/faltan menos de 24 h/)).toBeInTheDocument();
   });
 
-  it.fails(
-    "CP-F-07: en otro dispositivo se ve el horario reprogramado",
-    async () => {
-      const original = session(1);
-      mock.escrow.listMine.mockResolvedValue([
-        {
-          contractId: original.contractId,
-          engagementId: original.engagementId,
-          description: `Agendada para ${original.sessionAt}.`,
-          amount: 3,
-          balance: 3,
-          flags: {},
-        },
-      ]);
-      saveBooking(original);
-      const user = openApp("#/sesion/CSESION1");
-      await user.click(button("Reprogramar"));
-      await chooseSlot(user, "11:00");
-      await user.click(button("Confirmar nuevo horario"));
-      const moved = loadBookings(ANA)[0].sessionAt;
-      cleanup();
-
-      window.localStorage.clear(); // otro dispositivo: sin la copia local
-      seedAccount();
-      openApp("#/sesion/CSESION1");
-      await screen.findByLabelText("Ticket de la sesión");
-      expect(loadBookings(ANA)[0].sessionAt).toBe(moved);
-    },
-  );
-
   describe("CP-F-09 · dos módulos a la misma hora", () => {
     const other = findModule("trabajo-en-equipo")!;
 

@@ -2,7 +2,7 @@
  * Panel de la psicóloga. Cada prueba lleva el ID de su caso en qa/casos/.
  *
  * Los colores del calendario ya tienen pruebas: son la regla central del panel.
- * Las pantallas están como `it.todo`; su prueba se escribe al empezar cada una.
+ * Las pantallas viven en `src/profesional/paginas/`.
  */
 import { describe, expect, it } from "vitest";
 import { canComplete, canStart, type Slot, slotColor } from "./agenda";
@@ -76,53 +76,4 @@ describe("Colores del calendario", () => {
     expect(canComplete(started, at(limit, 1))).toBe(false);
     expect(slotColor(completed, at(limit, 1))).toBe("verde");
   });
-});
-
-describe("Psicóloga 1. Entrar con Google", () => {
-  it.todo("CP-M-02: entrar con Google");
-  it.todo("CP-M-03: primer ingreso");
-});
-
-describe("Psicóloga 2. Completar sus datos (onboarding)", () => {
-  it.todo("CP-M-05: completar sus datos");
-  it.todo("CP-M-06: falta un dato");
-  it.todo("CP-M-07: foto que no sirve");
-});
-
-describe("Psicóloga 3. Crear y editar módulos", () => {
-  it.todo("CP-M-08: crear un módulo");
-  it.todo("CP-M-09: módulo con datos no válidos");
-  it.todo("CP-M-10: crear una versión nueva del módulo");
-  it.todo("CP-M-11: los alumnos inscritos conservan su versión");
-});
-
-describe("Psicóloga 4. Perfil y cobros", () => {
-  it.todo("CP-M-12: información básica");
-  it.todo("CP-M-13: ver su saldo");
-});
-
-describe("Psicóloga 5. Inicio: sesiones de la semana", () => {
-  it.todo("CP-M-16: sesiones de la semana");
-  it.todo("CP-M-17: día sin sesiones");
-  it.todo("CP-M-18: horas en su zona");
-});
-
-describe("Psicóloga 6. Calendario y disponibilidad", () => {
-  it.todo("CP-M-01: quitar un horario disponible");
-  it.todo("CP-M-19: abrir el calendario");
-  it.todo("CP-M-21: casillas que no se tocan");
-});
-
-describe("Psicóloga 7. Estados de la sesión", () => {
-  it.todo("CP-H-01: doble confirmación");
-  it.todo("CP-M-37: registrar que el alumno faltó");
-});
-
-describe("Psicóloga 8. Detalle de la sesión y perfil del alumno", () => {
-  it.todo("CP-M-31: detalle de la sesión");
-  it.todo("CP-M-32: ir al perfil del alumno");
-  it.todo("CP-M-33: perfil del alumno");
-  it.todo("CP-M-34: perfil con datos vacíos");
-  it.todo("CP-M-35: solo sus alumnos");
-  it.todo("CP-M-36: sin resultados de tests");
 });

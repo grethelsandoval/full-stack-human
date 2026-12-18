@@ -217,7 +217,6 @@ describe("8 · Confirmar la sesión y liberar el pago", () => {
       },
     );
 
-    it.todo("CP-H-17: módulo completo: sin reemplazo pierde solo esa sesión");
   });
 });
 

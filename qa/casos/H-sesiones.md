@@ -227,8 +227,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-H-17 · Módulo completo: no agenda el reemplazo
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Si no agenda el reemplazo en 48 h pierde solo esa sesión, sin otra falta
+- Prueba: `src/dominio/faltas.test.ts`, `servidor/trabajos.test.ts`
 - Prioridad: alta
 - Sección del recorrido: 8. El builder confirma y se libera el pago
 - Relacionado: CP-G-11, CP-H-14, CP-H-16

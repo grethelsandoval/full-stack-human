@@ -4,8 +4,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-O-01 · Contacto de empresas
 
-- Estado: bloqueado
-- Motivo: No hay formulario: «Contacto» abre una página de GitHub
+- Estado: automático
+- Resultado hoy: pasa. El mensaje llega a administración, sin correo, y la persona ve la confirmación
+- Prueba: `servidor/empresas.test.ts`
 - Prioridad: media
 - Sección del recorrido: ninguna
 - Relacionado: R-O-03

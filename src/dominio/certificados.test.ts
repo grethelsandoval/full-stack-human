@@ -26,6 +26,22 @@ describe("Cuándo se emite", () => {
     expect(faltan(confirmadas(5), 5)).toBe(0);
   });
 
+  it("CP-J-08: una sesión 4 confirmada no cuenta en un módulo de 3", () => {
+    const sinLaTercera: SesionDelModulo[] = [
+      ...sesiones("confirmada", "confirmada", "retenida"),
+      { numero: 4, estado: "confirmada" },
+    ];
+    expect(avance(sinLaTercera, 3)).toBe(2);
+    expect(faltan(sinLaTercera, 3)).toBe(1);
+    expect(puedeEmitir(sinLaTercera, 3)).toBe(false);
+
+    expect(avance([{ numero: 4, estado: "confirmada" }], 3)).toBe(0);
+    expect(puedeEmitir([{ numero: 4, estado: "confirmada" }], 3)).toBe(false);
+    // Las tres primeras sí completan el módulo; la cuarta no suma otra.
+    expect(avance(confirmadas(4), 3)).toBe(3);
+    expect(puedeEmitir(confirmadas(4), 3)).toBe(true);
+  });
+
   it.each([3, 5, 8])(
     "CP-J-08: un módulo de %i sesiones se completa en la última, ni antes ni después",
     (total) => {

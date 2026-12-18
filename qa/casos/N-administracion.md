@@ -4,8 +4,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-01 · Resolver una disputa
 
-- Estado: bloqueado
-- Motivo: Falta el panel de administración
+- Estado: automático
+- Resultado hoy: pasa. Puede liberar, devolver o reprogramar, con motivo. No puede dividir. Las dos partes reciben aviso
+- Prueba: `src/admin/paginas/casos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Administración 6. Por resolver
 - Relacionado: RN-07, RN-08
@@ -45,8 +46,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-04 · Dar de alta a una psicóloga
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/admin/paginas/profesionales.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Administración 2. Psicólogas
 - Relacionado: CP-M-02, CP-M-03
@@ -58,8 +60,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-05 · Correo no válido o repetido
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/admin/paginas/profesionales.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Administración 2. Psicólogas
 - Relacionado: CP-N-04
@@ -71,8 +74,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-06 · Dar de baja a una psicóloga
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/admin/paginas/profesionales.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Administración 2. Psicólogas
 - Relacionado: CP-N-07, CP-Q-04
@@ -84,8 +88,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-07 · Baja con sesiones pendientes
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/admin/paginas/profesionales.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Administración 2. Psicólogas
 - Relacionado: CP-N-06
@@ -97,8 +102,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-08 · Fijar el precio por moneda
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/admin/paginas/precios.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Administración 3. Precios y monedas
 - Relacionado: CP-G-09, CP-G-10, CP-N-25
@@ -110,8 +116,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-09 · Precio no válido
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/admin/paginas/precios.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Administración 3. Precios y monedas
 - Relacionado: CP-N-08
@@ -124,8 +131,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-N-10 · Activar una moneda
 
 - Estado: automático
-- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
-- Prueba: `panel-admin.test.ts`
+- Resultado hoy: pasa. Solo se activa una moneda que ya tiene precio
+- Prueba: `src/admin/paginas/precios.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Administración 3. Precios y monedas
 - Relacionado: CP-N-08, CP-G-09
@@ -138,8 +145,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-N-11 · Desactivar una moneda
 
 - Estado: automático
-- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
-- Prueba: `panel-admin.test.ts`
+- Resultado hoy: pasa. La moneda desactivada no aparece en los pagos nuevos y el ya hecho sigue
+- Prueba: `src/admin/paginas/precios.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Administración 3. Precios y monedas
 - Relacionado: CP-G-10
@@ -152,8 +159,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-N-12 · Ninguna moneda activa
 
 - Estado: automático
-- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
-- Prueba: `panel-admin.test.ts`
+- Resultado hoy: pasa. Con las dos monedas apagadas el alumno ve la pausa y no se le cobra
+- Prueba: `src/admin/paginas/precios.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Administración 3. Precios y monedas
 - Relacionado: CP-N-11
@@ -194,8 +201,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-N-15 · Cuántas psicólogas hay
 
 - Estado: automático
-- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
-- Prueba: `panel-admin.test.ts`
+- Resultado hoy: pasa. Cuenta solo las profesionales activas
+- Prueba: `servidor/metricas.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 5. Métricas
 - Relacionado: R-N-04
@@ -208,8 +215,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-N-16 · Cuántas sesiones se dieron
 
 - Estado: automático
-- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
-- Prueba: `panel-admin.test.ts`
+- Resultado hoy: pasa. Cuenta las sesiones iniciadas y pagadas
+- Prueba: `servidor/metricas.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 5. Métricas
 - Relacionado: CP-H-02, CP-H-15
@@ -222,8 +229,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-N-17 · Cuántos completaron el onboarding
 
 - Estado: automático
-- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
-- Prueba: `panel-admin.test.ts`
+- Resultado hoy: pasa. Cuenta a quienes terminaron el check
+- Prueba: `servidor/metricas.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 5. Métricas
 - Relacionado: CP-B-03, CP-B-04
@@ -236,8 +243,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-N-18 · Cuántos alumnos inscritos
 
 - Estado: automático
-- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
-- Prueba: `panel-admin.test.ts`
+- Resultado hoy: pasa. Cuenta una vez a cada alumno que pagó
+- Prueba: `servidor/metricas.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 5. Métricas
 - Relacionado: CP-G-08
@@ -250,8 +257,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-N-19 · Cuántos están tomando módulos
 
 - Estado: automático
-- Resultado hoy: pasa la regla; la pantalla se prueba al construirla
-- Prueba: `panel-admin.test.ts`
+- Resultado hoy: pasa. Cuenta una vez a quien tiene un módulo en curso
+- Prueba: `servidor/metricas.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 5. Métricas
 - Relacionado: CP-H-16, CP-J-03
@@ -263,8 +270,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-20 · Filtrar por fechas
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. El filtro de fechas usa la hora de Bolivia
+- Prueba: `servidor/metricas.test.ts`
 - Prioridad: media
 - Sección del recorrido: Administración 5. Métricas
 - Relacionado: CP-N-16
@@ -276,8 +284,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-21 · Dinero, faltas y módulos
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Separa el dinero por moneda y cuenta faltas, abandonados y certificados
+- Prueba: `servidor/metricas.test.ts`
 - Prioridad: media
 - Sección del recorrido: Administración 5. Métricas
 - Relacionado: CP-N-08, CP-H-16
@@ -289,8 +298,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-22 · Métricas sin datos sensibles
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. La respuesta trae números y fechas, sin textos de personas
+- Prueba: `servidor/metricas.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 5. Métricas
 - Relacionado: CP-Q-12, CP-M-36
@@ -302,8 +312,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-23 · Pagos y retiros fallidos
 
-- Estado: bloqueado
-- Motivo: Falta elegir el servicio de pagos y retiros en Bs y ARS
+- Estado: automático
+- Resultado hoy: pasa un pago fallido: de quién es, el monto, la moneda y el motivo. Un retiro fallido no entra en este build y no se lista
+- Prueba: `servidor/pendientes.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 6. Por resolver
 - Relacionado: CP-M-15, R-G-05
@@ -315,8 +326,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-24 · Sesiones sin iniciar
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/admin/paginas/por-resolver.test.tsx`
 - Prioridad: media
 - Sección del recorrido: Administración 6. Por resolver
 - Relacionado: CP-M-27, CP-I-02
@@ -328,8 +340,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-25 · Historial de cambios
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `servidor/historial.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 7. Historial y datos
 - Relacionado: R-P-05
@@ -341,8 +354,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-26 · Los mismos datos en las tres partes
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Precio, horario y nombre coinciden en el recorrido de las tres partes
+- Prueba: `pruebas/recorrido.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Administración 7. Historial y datos
 - Relacionado: CP-F-07, R-P-01
@@ -354,8 +368,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-N-27 · Fijar cuánto cobra la psicóloga
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. El monto nuevo vale para lo que se pague desde ahora
+- Prueba: `src/admin/paginas/precios.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Administración 3. Precios y monedas
 - Relacionado: CP-N-08, CP-M-13
