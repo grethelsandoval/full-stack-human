@@ -112,13 +112,6 @@ describe("Administración 1. Acceso", () => {
   it.todo("CP-N-02: entrar como administrador");
 });
 
-describe("Administración 2. Psicólogas", () => {
-  it.todo("CP-N-04: dar de alta a una psicóloga");
-  it.todo("CP-N-05: correo no válido o repetido");
-  it.todo("CP-N-06: dar de baja a una psicóloga");
-  it.todo("CP-N-07: baja con sesiones pendientes");
-});
-
 describe("Administración 3. Precios y monedas", () => {
   it.todo("CP-N-08: fijar el precio por moneda");
   it.todo("CP-N-09: precio no válido");

@@ -344,7 +344,8 @@ export async function guardarPerfil(
         destino: "pacientes",
         tipo: "profesional_activa",
         datos: mensaje.mensaje,
-        clave: `profesional_activa:${id}`,
+        // Cada vez que vuelve de una baja y completa sus datos es un alta nueva.
+        clave: `profesional_activa:${id}:${ahora.toISOString()}`,
         ahora,
       });
     }

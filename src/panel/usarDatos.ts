@@ -7,12 +7,20 @@ export class ErrorDePeticion extends Error {
   readonly codigo: string;
   /** Estado HTTP; 0 si no hubo respuesta. */
   readonly estado: number;
+  /** Cuerpo JSON de la respuesta, cuando el error trae más que el mensaje. */
+  readonly cuerpo: unknown;
 
-  constructor(mensaje: string, codigo: string, estado: number) {
+  constructor(
+    mensaje: string,
+    codigo: string,
+    estado: number,
+    cuerpo?: unknown,
+  ) {
     super(mensaje);
     this.name = "ErrorDePeticion";
     this.codigo = codigo;
     this.estado = estado;
+    this.cuerpo = cuerpo;
   }
 }
 
@@ -72,6 +80,7 @@ export function crearPedir(
         typeof mensaje === "string" && mensaje !== "" ? mensaje : INESPERADO,
         typeof codigo === "string" ? codigo : "inesperado",
         respuesta.status,
+        datos,
       );
     }
     return datos as T;
