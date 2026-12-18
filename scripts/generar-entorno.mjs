@@ -6,7 +6,7 @@
 // siempre fuera del repositorio y solo legibles por ti. Rellena todo lo que se
 // puede generar: claves del pase, claves de firma, claves de trabajos, clave de
 // avisos de pago y las cuentas de testnet de la plataforma y del emisor del
-// token de prueba. Deja vacío lo que hay que copiar de otra plataforma.
+// token de prueba, más la cuenta que resuelve disputas. Deja vacío lo que hay que copiar de otra plataforma.
 //
 // Nunca imprime una clave secreta: en pantalla solo salen direcciones públicas
 // y la lista de lo que falta rellenar. Con --friendbot financia las dos cuentas
@@ -107,6 +107,7 @@ const pase = parDelPase();
 const firmaAppAPacientes = contrasena();
 const firmaPacientesAApp = contrasena();
 const plataforma = cuentaStellar();
+const resolutor = cuentaStellar();
 const emisor = cuentaStellar();
 
 const PEGAR = ""; // se copia de otra plataforma
@@ -135,6 +136,8 @@ const app = [
   ["STELLAR_RED", "testnet"],
   ["VITE_STELLAR_RED", "testnet"],
   ["FSH_STELLAR_CLAVE_PLATAFORMA", plataforma.secreta],
+  ["# Segunda cuenta: resuelve disputas (no puede ser la que las abre)"],
+  ["FSH_STELLAR_CLAVE_RESOLUTOR", resolutor.secreta],
   ["FSH_USDC_EMISOR", emisor.direccion],
   ["VITE_USDC_EMISOR", emisor.direccion],
   ["FSH_USDC_EMISOR_CLAVE", emisor.secreta],
@@ -192,10 +195,12 @@ const informe = [
   ``,
   `Cuentas de testnet (direcciones públicas):`,
   `  plataforma ${plataforma.direccion}`,
+  `  resolutor  ${resolutor.direccion}`,
   `  emisor     ${emisor.direccion}`,
 ];
 if (bandera("friendbot")) {
   informe.push(`  plataforma: ${await friendbot(plataforma.direccion)}`);
+  informe.push(`  resolutor:  ${await friendbot(resolutor.direccion)}`);
   informe.push(`  emisor:     ${await friendbot(emisor.direccion)}`);
 } else {
   informe.push(`  Sin financiar: repite con --friendbot o usa https://lab.stellar.org`);

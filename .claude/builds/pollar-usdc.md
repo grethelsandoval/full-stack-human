@@ -24,7 +24,7 @@ Fases 1 y 2 del plan aprobado el 18/12/2026. La fase 3 (red principal) no es có
 
 - **Modo servidor:** la app usa el servidor cuando `VITE_SERVIDOR=si`. Sin esa variable sigue la demo local de hoy (Pollar y escrow en el navegador). Así el sitio publicado no cambia hasta encenderla.
 - **Identidad:** el navegador manda el token de Pollar en `Authorization: Bearer`. El servidor lo comprueba con `POST https://server.api.pollar.xyz/v3/tokens/verify` y la clave secreta (`POLLAR_SECRET_KEY`, cabecera `x-pollar-api-key`). Solo vale `authProvider` Google con correo. La tabla `cuentas_pollar` une el id de Pollar con `personas.id` (uuid propio) y guarda la dirección de su billetera. Los roles siguen por correo, como hoy.
-- **Escrow (single-release):** roles `approver`, `serviceProvider`, `releaseSigner`, `disputeResolver` y `platformAddress` = cuenta de la plataforma; `receiver` = billetera de la profesional de esa sesión. Al pagar, el servidor despliega el escrow (firma la plataforma) y devuelve al navegador la transacción de fondeo, que firma el builder con Pollar. El pago queda `creado` hasta que el servidor ve el escrow fondeado; entonces pasa a `protegido`. Liberar = aprobar + liberar (firma la plataforma). Devolver = disputa + resolución con todo al builder (firma la plataforma).
+- **Escrow (single-release):** roles `approver`, `serviceProvider`, `releaseSigner`, `disputeResolver` y `platformAddress` = cuenta de la plataforma; `receiver` = billetera de la profesional de esa sesión. Al pagar, el servidor despliega el escrow (firma la plataforma) y devuelve al navegador la transacción de fondeo, que firma el builder con Pollar. El pago queda `creado` hasta que el servidor ve el escrow fondeado; entonces pasa a `protegido`. Liberar = aprobar + liberar (firma la plataforma). Devolver = la plataforma abre la disputa y la resuelve una segunda cuenta suya, el resolutor (`disputeResolver`), con todo al builder.
 - **Moneda:** `USDC` se suma a `BOB` y `ARS`, en centavos. En testnet el activo es el token de prueba de la plataforma, con código `USDC` y emisor propio (`FSH_USDC_EMISOR`).
 - **Lo que la profesional cobra en USDC** lo recibe en su billetera al liberarse el escrow: esos pagos guardan `pago_profesional_bs = 0`, porque FSH no le debe nada en Bs por esa sesión.
 
@@ -38,6 +38,7 @@ Fases 1 y 2 del plan aprobado el 18/12/2026. La fase 3 (red principal) no es có
 | `STELLAR_RED` / `VITE_STELLAR_RED` | App | `testnet`. Otro valor apaga USDC en este build |
 | `TRUSTLESS_WORK_API_KEY` | App (servidor) | Clave de la API de Trustless Work (testnet) |
 | `FSH_STELLAR_CLAVE_PLATAFORMA` | App (servidor) | Clave secreta de la cuenta de la plataforma |
+| `FSH_STELLAR_CLAVE_RESOLUTOR` | App (servidor) | Clave secreta de la segunda cuenta, la que resuelve disputas |
 | `FSH_USDC_EMISOR` / `VITE_USDC_EMISOR` | App | Dirección pública del emisor del token de prueba |
 | `FSH_USDC_EMISOR_CLAVE` | App (servidor) | Clave secreta del emisor. Solo testnet |
 
