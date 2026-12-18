@@ -154,6 +154,27 @@ describe("rutas", () => {
     expect((await entorno.pedir("GET", "/api/prueba/varios")).estado).toBe(401);
   });
 
+  it("quita el `ruta` que agrega Vercel al reenviar, y solo ese", async () => {
+    const leidas: string[] = [];
+    const atender = crearEnrutador(
+      [
+        ruta("GET", "/api/eco/:id", "publica", (_contexto, { consulta }) => {
+          leidas.push(consulta.toString());
+        }),
+      ],
+      () => entorno.contexto,
+    );
+    for (const consulta of [
+      "ruta=eco/uno",
+      "ruta=eco&ruta=uno",
+      "orden=a&ruta=eco%2Funo",
+      "ruta=otra",
+    ]) {
+      await atender(new Request(`https://app.ejemplo.com/api/eco/uno?${consulta}`));
+    }
+    expect(leidas).toEqual(["", "", "orden=a", "ruta=otra"]);
+  });
+
   it("sin resultado responde 204", async () => {
     const r = await entorno.pedir("DELETE", "/api/prueba/1");
     expect(r).toMatchObject({ estado: 204, cuerpo: undefined });

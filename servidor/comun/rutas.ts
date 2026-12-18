@@ -140,6 +140,17 @@ const responderError = (codigo: string, estado: number, mensaje: string) =>
     { status: estado, headers: SIN_CACHE },
   );
 
+/**
+ * Los parámetros que envió quien pide. Vercel reenvía `/api/:ruta*` a una sola
+ * función y agrega `ruta` con el camino; con él no coincide ninguna firma.
+ */
+function consultaDe(url: URL): URLSearchParams {
+  const consulta = new URLSearchParams(url.searchParams);
+  const camino = partir(url.pathname).slice(1).map(decodificar).join("/");
+  if (consulta.getAll("ruta").join("/") === camino) consulta.delete("ruta");
+  return consulta;
+}
+
 /** Para el registro: dónde falló, sin el mensaje, que puede traer datos personales. */
 function describirFallo(error: unknown) {
   if (!(error instanceof Error)) return { tipo: typeof error };
@@ -203,7 +214,7 @@ export function crearEnrutador<C extends ContextoMinimo>(
       if (typeof acceso !== "string") exigirRol(acceso, contexto);
       const peticion = {
         parametros,
-        consulta: url.searchParams,
+        consulta: consultaDe(url),
         texto: await solicitud.text(),
         cabeceras: solicitud.headers,
       };

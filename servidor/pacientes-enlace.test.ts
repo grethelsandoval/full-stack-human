@@ -51,9 +51,16 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+/** Vercel reenvía `/api/:ruta*` a la función y agrega `?ruta=…` a la dirección. */
+function comoVercel(solicitud: Request) {
+  const url = new URL(solicitud.url);
+  url.searchParams.append("ruta", url.pathname.replace("/api/", ""));
+  return new Request(url, solicitud);
+}
+
 function puente(app: Entorno, pacientes: { atender: Entorno["atender"] }) {
   const fetch: typeof globalThis.fetch = async (input, init) => {
-    const solicitud = new Request(input, init);
+    const solicitud = comoVercel(new Request(input, init));
     const origen = new URL(solicitud.url).origin;
     if (origen === URL_APP) return app.atender(solicitud);
     if (origen === URL_PACIENTES) return pacientes.atender(solicitud);
