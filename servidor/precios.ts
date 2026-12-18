@@ -25,8 +25,17 @@ export interface ProfesionalVista {
   actualizadoEn: string | null;
 }
 
+export interface ComisionVista {
+  /** Porcentaje de 0 inclusive a 100 exclusivo. Null si todavía no se fijó. */
+  porcentaje: number | null;
+  actualizadoEn: string | null;
+}
+
 export interface VistaPrecios {
   monedas: MonedaVista[];
+  /** USDC va aparte: la lista de BOB y ARS no cambia. */
+  usdc: MonedaVista;
+  comision: ComisionVista;
   profesional: ProfesionalVista;
 }
 
@@ -83,10 +92,18 @@ function objeto(datos: unknown): Record<string, unknown> {
 }
 
 function exigirMoneda(valor: string): Moneda {
-  if (valor !== "BOB" && valor !== "ARS") {
+  if (valor !== "BOB" && valor !== "ARS" && valor !== "USDC") {
     throw noValido("Elige bolivianos o pesos argentinos.");
   }
   return valor;
+}
+
+/** Null si falta. Fuera de rango también es null: no es una comisión guardable. */
+function comisionDe(valor: string | number | null | undefined) {
+  if (valor === null || valor === undefined) return null;
+  const n = typeof valor === "number" ? valor : Number(valor);
+  if (!Number.isFinite(n) || n < 0 || n >= 100) return null;
+  return n;
 }
 
 function aFecha(valor: Date | string | null | undefined): Date | null {
@@ -196,17 +213,25 @@ function coincideProfesional(
   );
 }
 
-/** Las dos monedas, apagadas y sin monto si nadie las fijó todavía. */
+/** BOB y ARS en la lista de siempre. USDC y la comisión van al lado. */
 export async function ver({ db }: Quien): Promise<VistaPrecios> {
   const filas = await db.consultar<FilaPrecio>(
     "select moneda, monto, activa, actualizado_en from precios",
   );
   const porMoneda = new Map(filas.map((fila) => [fila.moneda, fila]));
-  const [ajuste] = await db.consultar<FilaAjuste>(
-    "select pago_profesional_bs, actualizado_en from ajustes where id = true",
+  const [ajuste] = await db.consultar<
+    FilaAjuste & { comision_usdc_pct: string | number | null }
+  >(
+    `select pago_profesional_bs, comision_usdc_pct, actualizado_en
+     from ajustes where id = true`,
   );
   return {
     monedas: MONEDAS.map((moneda) => aMoneda(moneda, porMoneda.get(moneda))),
+    usdc: aMoneda("USDC", porMoneda.get("USDC")),
+    comision: {
+      porcentaje: comisionDe(ajuste?.comision_usdc_pct),
+      actualizadoEn: iso(ajuste?.actualizado_en),
+    },
     profesional: {
       centavos: ajuste?.pago_profesional_bs ?? null,
       actualizadoEn: iso(ajuste?.actualizado_en),
@@ -372,6 +397,127 @@ export async function cambiarProfesional(
     });
     return {
       centavos: guardada.pago_profesional_bs,
+      actualizadoEn: iso(guardada.actualizado_en),
+    };
+  });
+}
+
+const AVISO_COMISION = "La comisión va de 0 a menos de 100.";
+const AVISO_VISTO_COMISION = "No pudimos leer la comisión que veías.";
+
+interface VistoComision {
+  porcentaje: number | null;
+  actualizadoEn: string | null;
+}
+
+function aPorcentaje(texto: string): number {
+  const limpio = texto.trim().replace(",", ".");
+  if (!/^\d+(\.\d{1,4})?$/.test(limpio)) throw noValido(AVISO_COMISION);
+  const valor = Number(limpio);
+  if (!Number.isFinite(valor) || valor < 0 || valor >= 100) {
+    throw noValido(AVISO_COMISION);
+  }
+  return valor;
+}
+
+function leerPorcentajeVisto(valor: unknown): number | null {
+  if (valor === null) return null;
+  if (
+    typeof valor !== "number" ||
+    !Number.isFinite(valor) ||
+    valor < 0 ||
+    valor >= 100
+  ) {
+    throw noValido(AVISO_VISTO_COMISION);
+  }
+  return valor;
+}
+
+function leerVistoComision(cuerpo: unknown): VistoComision {
+  const visto = objeto(objeto(cuerpo).visto);
+  return {
+    porcentaje: leerPorcentajeVisto(visto.porcentaje),
+    actualizadoEn: leerMarca(visto.actualizadoEn, AVISO_VISTO_COMISION),
+  };
+}
+
+function coincideComision(
+  fila: { comision_usdc_pct: string | number | null; actualizado_en: Date | string | null } | undefined,
+  visto: VistoComision,
+) {
+  if (!fila) {
+    return visto.porcentaje === null && visto.actualizadoEn === null;
+  }
+  return (
+    comisionDe(fila.comision_usdc_pct) === visto.porcentaje &&
+    mismaFecha(fila.actualizado_en, visto.actualizadoEn)
+  );
+}
+
+function textoComision(valor: number | null) {
+  return valor === null ? "Sin comisión" : `${String(valor).replace(".", ",")} %`;
+}
+
+/** Porcentaje de la plataforma en USDC. No toca el monto en bolivianos. */
+export async function cambiarComision(
+  { db, reloj, identidad }: Quien,
+  cuerpo: unknown,
+): Promise<ComisionVista> {
+  const porcentaje = aPorcentaje(leerTexto(cuerpo));
+  const visto = leerVistoComision(cuerpo);
+  const ahora = reloj();
+  return db.transaccion(async (tx) => {
+    const [fila] = await tx.consultar<{
+      comision_usdc_pct: string | number | null;
+      actualizado_en: Date | string | null;
+    }>(
+      `select comision_usdc_pct, actualizado_en
+       from ajustes where id = true for update`,
+    );
+    if (!coincideComision(fila, visto)) {
+      throw conflicto(
+        `Otra persona ya lo cambió. Ahora: ${textoComision(comisionDe(fila?.comision_usdc_pct))}.`,
+      );
+    }
+    const [guardada] = fila
+      ? await tx.consultar<{
+          comision_usdc_pct: string | number | null;
+          actualizado_en: Date | string | null;
+        }>(
+          `update ajustes set comision_usdc_pct = $1, actualizado_en = $2
+           where id = true
+           returning comision_usdc_pct, actualizado_en`,
+          [porcentaje, ahora],
+        )
+      : await tx.consultar<{
+          comision_usdc_pct: string | number | null;
+          actualizado_en: Date | string | null;
+        }>(
+          `insert into ajustes (id, comision_usdc_pct, actualizado_en)
+           values (true, $1, $2)
+           on conflict (id) do nothing
+           returning comision_usdc_pct, actualizado_en`,
+          [porcentaje, ahora],
+        );
+    if (!guardada) {
+      const [ganador] = await tx.consultar<{
+        comision_usdc_pct: string | number | null;
+      }>("select comision_usdc_pct from ajustes where id = true");
+      throw conflicto(
+        `Otra persona ya lo cambió. Ahora: ${textoComision(comisionDe(ganador?.comision_usdc_pct))}.`,
+      );
+    }
+    await registrarCambio(tx, {
+      quien: identidad.id,
+      rol: identidad.rol,
+      accion: "comision_usdc.cambiar",
+      objeto: "ajustes/comision_usdc_pct",
+      antes: { porcentaje: comisionDe(fila?.comision_usdc_pct) },
+      despues: { porcentaje },
+      en: ahora,
+    });
+    return {
+      porcentaje: comisionDe(guardada.comision_usdc_pct),
       actualizadoEn: iso(guardada.actualizado_en),
     };
   });

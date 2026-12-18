@@ -13,6 +13,7 @@ import {
   aplicarAviso,
   cobrar,
   listarPagos,
+  revisarPagosUsdc,
   verPago,
   verPrecios,
 } from "./pagos.ts";
@@ -94,4 +95,6 @@ export const rutas: Ruta[] = [
   ),
 ];
 
-export const trabajos: Trabajo[] = [];
+export const trabajos: Trabajo[] = [
+  { nombre: "revisar-pagos-usdc", ejecutar: revisarPagosUsdc },
+];
