@@ -1,6 +1,6 @@
 # Casos de prueba de FSH
 
-162 casos, desde cuatro partes: alumno (builder), psicóloga, administración y sitio de pacientes.
+178 casos, desde cuatro partes: alumno (builder), psicóloga, administración y sitio de pacientes.
 Hay un archivo por componente, con las mismas letras del doc. 01. La letra Q (sitio de pacientes) es nueva. El componente E (terapia) aún no tiene casos.
 
 ## Estados
@@ -9,7 +9,7 @@ Hay un archivo por componente, con las mismas letras del doc. 01. La letra Q (si
 | ------------ | -------------------------------------------------------------------------------------------------- | ----- |
 | automático   | Lo comprueba un programa con `npm test`                                                            | 79    |
 | manual       | Lo prueba una persona siguiendo los pasos                                                          | 4     |
-| por escribir | Caso definido. Figura en `npm test` como pendiente (`it.todo`) y se escribe al empezar su pantalla | 65    |
+| por escribir | Caso definido. Figura en `npm test` como pendiente (`it.todo`) y se escribe al empezar su pantalla | 81    |
 | bloqueado    | Aún no se puede probar: falta una función o una decisión                                           | 14    |
 
 Las pruebas automáticas simulan Google y los pagos. Por eso CP-A-01 y CP-G-07 se prueban a mano antes de cada lanzamiento.
@@ -48,15 +48,17 @@ Las secciones 4 a 8 se prueban en las 5 sesiones del módulo, de la primera a la
 
 Usa la misma base de datos que la app del alumno y el panel de la psicóloga.
 
-| Sección                             | Automáticos                                                | Manuales | Por escribir                       | Bloqueados       |
-| ----------------------------------- | ---------------------------------------------------------- | -------- | ---------------------------------- | ---------------- |
-| Administración 1. Acceso            | —                                                          | —        | CP-N-02, CP-N-03                   | —                |
-| Administración 2. Psicólogas        | —                                                          | —        | CP-N-04, CP-N-05, CP-N-06, CP-N-07 | —                |
-| Administración 3. Precios y monedas | CP-N-10 ⚠, CP-N-11 ⚠, CP-N-12 ⚠                         | —        | CP-N-08, CP-N-09, CP-N-27          | —                |
-| Administración 4. Módulos           | —                                                          | —        | CP-N-13, CP-N-14                   | —                |
-| Administración 5. Métricas          | CP-N-15 ⚠, CP-N-16 ⚠, CP-N-17 ⚠, CP-N-18 ⚠, CP-N-19 ⚠ | —        | CP-N-20, CP-N-21, CP-N-22          | —                |
-| Administración 6. Por resolver      | —                                                          | —        | CP-N-24                            | CP-N-01, CP-N-23 |
-| Administración 7. Historial y datos | —                                                          | —        | CP-N-25, CP-N-26                   | —                |
+| Sección                             | Automáticos                                                | Manuales | Por escribir                                                  | Bloqueados       |
+| ----------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------------- | ---------------- |
+| Administración 1. Acceso            | —                                                          | —        | CP-N-02, CP-N-03                                              | —                |
+| Administración 2. Psicólogas        | —                                                          | —        | CP-N-04, CP-N-05, CP-N-06, CP-N-07, CP-N-28, CP-N-29, CP-N-30 | —                |
+| Administración 3. Precios y monedas | CP-N-10 ⚠, CP-N-11 ⚠, CP-N-12 ⚠                         | —        | CP-N-08, CP-N-09, CP-N-27                                     | —                |
+| Administración 4. Módulos           | —                                                          | —        | CP-N-13, CP-N-14                                              | —                |
+| Administración 5. Métricas          | CP-N-15 ⚠, CP-N-16 ⚠, CP-N-17 ⚠, CP-N-18 ⚠, CP-N-19 ⚠ | —        | CP-N-20, CP-N-21, CP-N-22                                     | —                |
+| Administración 6. Por resolver      | —                                                          | —        | CP-N-24, CP-N-31, CP-N-32, CP-N-33, CP-N-34                   | CP-N-01, CP-N-23 |
+| Administración 7. Historial y datos | —                                                          | —        | CP-N-25, CP-N-26                                              | —                |
+| Administración 8. Alumnos           | —                                                          | —        | CP-N-35, CP-N-36, CP-N-37                                     | —                |
+| Administración 9. Accesos y equipo  | —                                                          | —        | CP-N-38, CP-N-39, CP-N-40, CP-N-41, CP-N-42, CP-N-43          | —                |
 
 ## Sitio de pacientes
 
@@ -134,7 +136,7 @@ Es un sitio aparte, solo para psicólogas, con una base de datos exclusiva para 
 
 En el código llevan `it.fails`: la suite sigue en verde mientras la app no los cumpla. Cuando se programe, la prueba avisará; entonces se cambia `it.fails` por `it` y se actualiza el caso.
 
-## Decisiones tomadas (16 y 17/12/2026)
+## Decisiones tomadas (16 al 18/12/2026)
 
 **Sesiones**
 
@@ -172,6 +174,12 @@ En el código llevan `it.fails`: la suite sigue en verde mientras la app no los 
 23. La psicóloga cobra un monto fijo en bolivianos por sesión, sin importar en qué moneda pagó el alumno. Lo fija la administración (CP-N-27, CP-M-13).
 24. Si un alumno tiene dos psicólogas, las dos ven sus pruebas, pero no las notas de la otra (CP-Q-17).
 25. Los 162 casos se aprobaron el 17/12/2026. Después cambiaron CP-F-03, CP-F-08 y CP-M-23 por la regla 11. Estas decisiones figuran en el registro de Drive (doc. 06), de D-51 a D-66. La versión con esos cambios se volvió a aprobar el mismo día.
+26. Si una psicóloga con sesiones pagadas pendientes se da de baja, queda en «Baja programada»: las da, no recibe reservas nuevas y la baja se completa sola después de la última (CP-N-07, CP-N-30). Falta definir cómo terminan su módulo los alumnos que lo tienen a medias.
+27. Ante un reporte, la psicóloga tiene 48 h para dar su versión. Si no responde, la administración decide igual. Mientras se revisa, el pago sigue protegido (CP-N-31, CP-N-32, CP-N-34).
+28. La administración puede ver a un alumno, pero no cambiar nada desde su ficha: los cambios se hacen desde un reporte (CP-N-36).
+29. Hay una persona principal en administración. Solo ella agrega o quita administradores y puede ceder el rol (CP-N-40, CP-N-41).
+30. Cualquier administrador da o quita el acceso al sitio de pacientes, sin ver el contenido (CP-N-38).
+31. El 18/12/2026 cambió CP-N-07 y se sumaron CP-N-28 a CP-N-43 (D-68 a D-73), con las pantallas N4 a N7.
 
 ## Cómo mantenerlos
 
