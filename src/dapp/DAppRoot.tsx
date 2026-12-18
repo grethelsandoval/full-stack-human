@@ -1,28 +1,22 @@
-import { useState } from "react";
-import { PollarProvider } from "@pollar/react";
-import { development, TrustlessWorkConfig } from "@trustless-work/escrow";
+import { lazy, Suspense, useState } from "react";
 import DApp from "./DApp";
-import { env, NETWORK } from "./config";
-import Login from "./screens/Login";
+
+const DAppLocal = lazy(() => import("./DAppLocal"));
 
 export default function DAppRoot() {
   const [servidor] = useState(() => Boolean(import.meta.env.VITE_SUPABASE_URL));
   if (servidor) return <DApp escrowConfigured={false} />;
-  if (!env.pollarKey) {
-    return (
-      <div className="fa-app">
-        <Login configured={false} onLogin={() => undefined} />
-      </div>
-    );
-  }
   return (
-    <PollarProvider client={{ apiKey: env.pollarKey, stellarNetwork: NETWORK }}>
-      <TrustlessWorkConfig
-        baseURL={development}
-        apiKey={env.trustlessWorkKey ?? ""}
-      >
-        <DApp escrowConfigured={Boolean(env.trustlessWorkKey)} />
-      </TrustlessWorkConfig>
-    </PollarProvider>
+    <Suspense
+      fallback={
+        <div className="fa-app">
+          <p className="ui-cargando" role="status">
+            Cargando…
+          </p>
+        </div>
+      }
+    >
+      <DAppLocal />
+    </Suspense>
   );
 }

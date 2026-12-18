@@ -35,6 +35,11 @@ export interface DatosCuenta {
   nombreSugerido: string;
   /** La persona acaba de cerrar sesión en esta pestaña. */
   cerroSesion: boolean;
+  /**
+   * Primer acceso guardado en este navegador. null con servidor: ahí la
+   * versión aceptada vive en la cuenta, no en una dirección de billetera.
+   */
+  primerAcceso: PrimerAccesoGuardado | null;
   /** Falla con ErrorIngreso si la persona cancela o se corta la conexión. */
   entrar(): Promise<void>;
   salir(): Promise<void>;
@@ -134,11 +139,14 @@ function guardarPrimerAcceso(direccion: string, datos: PrimerAccesoGuardado) {
 export function useCuentaLocal(base: BaseLocal): DatosCuenta {
   const { direccion, wallet, alCambiar } = base;
   const [cerroSesion, setCerroSesion] = useState(false);
+  const nombre = useLectura(base, loadName);
+  const guardado = direccion ? cargarPrimerAcceso(direccion) : null;
   return {
     autenticada: wallet.isAuthenticated && direccion !== "",
-    nombre: useLectura(base, loadName),
+    nombre,
     nombreSugerido: wallet.profileName ?? "",
     cerroSesion,
+    primerAcceso: guardado,
     async entrar() {
       setCerroSesion(false);
       wallet.login();

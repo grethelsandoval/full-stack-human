@@ -1,6 +1,8 @@
 import { type ComponentProps, useCallback, useEffect, useState } from "react";
-import { ContextoDatos, useDatosLocales, type Datos } from "./datos/contexto";
+import { ContextoDatos, type Datos } from "./datos/contexto";
+import { useDatosLocalesPuente } from "./datos/puente-local";
 import { useDatosServidor } from "./datos/servidor";
+import { horaServidor, useHoraServidor } from "./datos/servidor-sesiones";
 import PaginaAgendar from "./paginas/agendar";
 import PaginaAvisos from "./paginas/avisos";
 import PaginaAyuda from "./paginas/ayuda";
@@ -118,9 +120,10 @@ function Pagina({ route, ...comun }: PropsPagina) {
   }
 }
 
-function Cuerpo({ datos }: { datos: Datos }) {
+function Cuerpo({ datos, now: ahoraServidor }: { datos: Datos; now?: Date }) {
   const [route, navigate] = useHashRoute();
-  const now = useNow();
+  const local = useNow();
+  const now = ahoraServidor ?? local;
   const { check, cuenta } = datos;
 
   if (datos.cargando) {
@@ -210,11 +213,21 @@ function Cuerpo({ datos }: { datos: Datos }) {
 
 /** Con servidor, al iniciar: no vuelve al modo local si una petición falla. */
 function DAppServidor() {
-  return <Cuerpo datos={useDatosServidor()} />;
+  const datos = useDatosServidor();
+  const marca = useHoraServidor();
+  const [now, setNow] = useState(() => horaServidor() ?? new Date());
+  useEffect(() => {
+    const pintar = () => setNow(horaServidor() ?? new Date());
+    pintar();
+    const id = window.setInterval(pintar, 30_000);
+    return () => window.clearInterval(id);
+  }, [marca]);
+  return <Cuerpo datos={datos} now={marca === null ? undefined : now} />;
 }
 
 function DAppLocal({ escrowConfigured }: { escrowConfigured: boolean }) {
-  return <Cuerpo datos={useDatosLocales(escrowConfigured)} />;
+  const datos = useDatosLocalesPuente(escrowConfigured);
+  return <Cuerpo datos={datos} />;
 }
 
 export default function DApp({

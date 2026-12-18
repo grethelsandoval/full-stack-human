@@ -179,6 +179,9 @@ export function crearEnrutador<C extends ContextoMinimo>(
 
   return async (solicitud) => {
     const url = new URL(solicitud.url);
+    // La app usa esta hora en los botones. No la del navegador.
+    let ahora: string | null = null;
+    const marcar = (respuesta: Response) => conHora(respuesta, ahora);
     const camino = partir(url.pathname);
     let elegida: Ruta<C> | undefined;
     try {
@@ -194,6 +197,7 @@ export function crearEnrutador<C extends ContextoMinimo>(
       if (!elegida || !parametros) throw noEncontrado();
 
       const contexto = await crearContexto(solicitud);
+      ahora = horaDelContexto(contexto);
       const { acceso, verificar } = elegida;
       // Sin sesión o sin permiso se responde antes de leer el cuerpo.
       if (typeof acceso !== "string") exigirRol(acceso, contexto);
@@ -213,24 +217,45 @@ export function crearEnrutador<C extends ContextoMinimo>(
         ...peticion,
         cuerpo: leerJson(peticion.texto),
       });
-      if (resultado instanceof Response) return resultado;
+      if (resultado instanceof Response) return marcar(resultado);
       if (resultado === undefined) {
-        return new Response(null, { status: 204, headers: SIN_CACHE });
+        return marcar(new Response(null, { status: 204, headers: SIN_CACHE }));
       }
-      return Response.json(resultado, { headers: SIN_CACHE });
+      return marcar(Response.json(resultado, { headers: SIN_CACHE }));
     } catch (error) {
       if (error instanceof ErrorApi) {
-        return responderError(error.codigo, error.estado, error.message);
+        return marcar(responderError(error.codigo, error.estado, error.message));
       }
       console.error(
         `Error interno en ${elegida?.metodo ?? solicitud.method} ${elegida?.patron ?? "(sin ruta)"}`,
         describirFallo(error),
       );
-      return responderError(
-        "interno",
-        500,
-        "Algo salió mal de nuestro lado. Inténtalo otra vez.",
+      return marcar(
+        responderError(
+          "interno",
+          500,
+          "Algo salió mal de nuestro lado. Inténtalo otra vez.",
+        ),
       );
     }
   };
+}
+
+/** Hora del servidor, si el contexto tiene reloj. El de pacientes también lo tiene. */
+function horaDelContexto(contexto: ContextoMinimo): string | null {
+  const reloj = (contexto as { reloj?: unknown }).reloj;
+  if (typeof reloj !== "function") return null;
+  const ahora = (reloj as () => unknown)();
+  return ahora instanceof Date ? ahora.toISOString() : null;
+}
+
+function conHora(respuesta: Response, ahora: string | null): Response {
+  if (!ahora) return respuesta;
+  const headers = new Headers(respuesta.headers);
+  headers.set("x-ahora", ahora);
+  return new Response(respuesta.body, {
+    status: respuesta.status,
+    statusText: respuesta.statusText,
+    headers,
+  });
 }

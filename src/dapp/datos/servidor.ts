@@ -35,11 +35,11 @@ import {
 } from "./cuenta";
 import type { CopiaDeDatos, DatosPerfil } from "./perfil";
 import {
+  anotarHoraServidor,
+  precargarHorarios,
   reservasDe,
-  useAgendaServidor,
-  useCasosServidor,
-  usePagosServidor,
-  useSesionesServidor,
+  useOperacionesServidor,
+  type PagoApi,
   type SesionApi,
 } from "./servidor-sesiones";
 
@@ -280,17 +280,21 @@ async function leerPrecios(http: Http, moduloId: string): Promise<Monto[]> {
 
 async function leerCuenta(http: Http, cuentaId: string): Promise<Carga> {
   const yo = await http.pedir<Yo>("GET", "/api/yo");
-  const [modulosApi, certificadosApi, avisosBody, preferencias, sesionesBody, check] =
+  const [modulosApi, certificadosApi, avisosBody, preferencias, sesionesBody, pagosBody, check] =
     await Promise.all([
       http.pedir<ModuloApi[]>("GET", "/api/catalogo"),
       http.pedir<CertificadoApi[]>("GET", "/api/certificados"),
       http.pedir<{ avisos: AvisoApi[] }>("GET", "/api/avisos"),
       http.pedir<PreferenciasCorreo>("GET", "/api/avisos/preferencias"),
       http.pedir<{ sesiones: SesionApi[] }>("GET", "/api/mis-sesiones"),
+      http
+        .pedir<{ pagos: PagoApi[] }>("GET", "/api/pagos")
+        .catch(() => ({ pagos: [] as PagoApi[] })),
       leerCheck(http, cuentaId),
     ]);
   const modulos = modulosApi.map(aModulo);
   const precios = modulos[0] ? await leerPrecios(http, modulos[0].id) : [];
+  await precargarHorarios(http, modulos.map((modulo) => modulo.id));
   return {
     cuentaId,
     yo,
@@ -299,7 +303,7 @@ async function leerCuenta(http: Http, cuentaId: string): Promise<Carga> {
     certificados: certificadosApi.map(aCertificado),
     avisos: avisosBody.avisos.map(aAviso),
     preferencias,
-    sesiones: reservasDe(cuentaId, sesionesBody.sesiones),
+    sesiones: reservasDe(cuentaId, sesionesBody.sesiones, pagosBody.pagos),
     ...check,
   };
 }
@@ -374,11 +378,17 @@ export function useDatosServidor(): Datos {
   const http = useMemo(
     () =>
       crearHttp({
+        fetch: async (input, init) => {
+          const respuesta = await globalThis.fetch(input, init);
+          anotarHoraServidor(respuesta.headers.get("x-ahora"));
+          return respuesta;
+        },
         token: sesion.token,
         alCerrarSesion: sesion.salir,
       }),
     [],
   );
+  const tieneDatos = useRef(false);
   useEffect(() => {
     return () => fijarCatalogoServidor(null);
   }, []);
@@ -396,9 +406,11 @@ export function useDatosServidor(): Datos {
       setPospuesto(false);
       setCheckFallo(false);
       setPedidos([]);
-      setCarga((actual) =>
-        actual && actual.cuentaId === cuenta?.id ? actual : null,
-      );
+      setCarga((actual) => {
+        if (actual && actual.cuentaId === cuenta?.id) return actual;
+        tieneDatos.current = false;
+        return null;
+      });
     });
   }, []);
 
@@ -408,16 +420,30 @@ export function useDatosServidor(): Datos {
     const id = auth.id;
     void leerCuenta(http, id).then(
       (datos) => {
-        if (vivo) setCarga(datos);
+        if (!vivo) return;
+        tieneDatos.current = true;
+        setCarga(datos);
+        setError(null);
       },
       (causa: unknown) => {
-        if (vivo) setError(mensaje(causa));
+        // Un refresco al volver a la pestaña no tapa lo que ya se ve.
+        if (!vivo || tieneDatos.current) return;
+        setError(mensaje(causa));
       },
     );
     return () => {
       vivo = false;
     };
   }, [auth, http, vez]);
+
+  useEffect(() => {
+    const alVolver = () => {
+      if (document.visibilityState === "hidden") return;
+      setVez((valor) => valor + 1);
+    };
+    document.addEventListener("visibilitychange", alVolver);
+    return () => document.removeEventListener("visibilitychange", alVolver);
+  }, []);
 
   const vigente = carga?.cuentaId === auth?.id ? carga : null;
   fijarCatalogoServidor(vigente?.modulos ?? null);
@@ -434,6 +460,7 @@ export function useDatosServidor(): Datos {
     nombre: conTerminos ? yo.nombre : null,
     nombreSugerido: yo?.nombre || auth?.nombre || "",
     cerroSesion,
+    primerAcceso: null,
     async entrar() {
       setCerroSesion(false);
       await sesion.entrar();
@@ -605,10 +632,13 @@ export function useDatosServidor(): Datos {
     cuenta,
     check,
     catalogo,
-    agenda: useAgendaServidor(),
-    pagos: usePagosServidor(),
-    sesiones: useSesionesServidor(vigente?.sesiones ?? [], auth?.id ?? ""),
-    casos: useCasosServidor(),
+    ...useOperacionesServidor({
+      http,
+      cuenta: auth?.id ?? "",
+      reservas: vigente?.sesiones ?? [],
+      precios: vigente?.precios ?? [],
+      recargar: () => setVez((valor) => valor + 1),
+    }),
     certificados,
     perfil,
     avisos,

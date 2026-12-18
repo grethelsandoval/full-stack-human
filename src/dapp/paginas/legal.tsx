@@ -1,12 +1,8 @@
 import { useContext, useState } from "react";
 import { ContextoDatos } from "../datos/contexto";
-import {
-  cargarPrimerAcceso,
-  VERSION_TERMINOS,
-} from "../datos/cuenta";
+import { VERSION_TERMINOS } from "../datos/cuenta";
 import type { CopiaDeDatos } from "../datos/perfil";
 import Legal from "../screens/Legal";
-import { useWallet } from "../useWallet";
 import type { PropsPagina } from "./navegacion";
 
 const MESES = [
@@ -53,12 +49,11 @@ export default function PaginaLegal({
   navigate,
 }: PropsPagina<"privacidad" | "terminos">) {
   const datos = useContext(ContextoDatos);
-  const { address } = useWallet();
   const [copiaLista, setCopiaLista] = useState(false);
   const [errorCopia, setErrorCopia] = useState<string | null>(null);
 
   const nombre = datos?.cuenta.nombre ?? null;
-  const guardado = address ? cargarPrimerAcceso(address) : null;
+  const guardado = datos?.cuenta.primerAcceso ?? null;
   const debeAceptar = Boolean(
     nombre && guardado && guardado.terminos.version !== VERSION_TERMINOS,
   );

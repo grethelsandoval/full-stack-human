@@ -21,17 +21,19 @@ export default function PaginaPagos({ navigate }: PropsPagina<"pagos">) {
     .flatMap((reserva: Booking): PagoVista[] => {
       const modulo = catalogo.buscar(reserva.moduleId);
       if (!modulo) return [];
-      // La versión de prueba cobra en dólares, por sesión.
+      // Sin moneda guardada, es un pago viejo de la prueba, en dólares.
+      const moneda: "BOB" | "ARS" | "USD" =
+        reserva.moneda === "BOB" || reserva.moneda === "ARS" ? reserva.moneda : "USD";
       const total = {
         centavos: Math.round(reserva.amount * 100),
-        moneda: "USD" as const,
+        moneda,
       };
       const estado = ESTADO[reserva.status];
       return [
         {
           id: reserva.id,
           titulo: `Sesión ${reserva.sessionNumber} de ${modulo.sessions} · ${modulo.skill}`,
-          alcance: "sesion",
+          alcance: reserva.alcance ?? "sesion",
           estado,
           total,
           pagadoEn: new Date(reserva.createdAt),

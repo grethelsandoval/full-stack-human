@@ -13,6 +13,8 @@ import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { afterEach, beforeEach, expect, vi } from "vitest";
 import DApp from "../DApp";
+import { useDatosLocales } from "../datos/local";
+import { registrarDatosLocales } from "../datos/puente-local";
 import {
   loadBookings,
   saveBooking,
@@ -31,6 +33,8 @@ import {
 import { saveClaim, saveName } from "../profile";
 import { EMPTY_BALANCES } from "../stellar";
 import { type WalletState } from "../useWallet";
+
+registrarDatosLocales(useDatosLocales);
 
 // Son recorridos completos: en un equipo lento, 5 s no siempre alcanzan.
 vi.setConfig({ testTimeout: 30_000 });

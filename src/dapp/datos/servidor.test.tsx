@@ -31,6 +31,8 @@ import PaginaSesion from "../paginas/sesion";
 import Profesional from "../../profesional/Profesional";
 import { ContextoDatos } from "./contexto";
 import { VERSION_TERMINOS } from "./cuenta";
+import { useDatosLocales } from "./local";
+import { registrarDatosLocales } from "./puente-local";
 import { useDatosServidor } from "./servidor";
 
 const ANA = "GANA0000000000000000000000000000000000000000000000000000";
@@ -128,6 +130,8 @@ vi.mock("../escrow", async (original) => ({
   ...(await original<typeof import("../escrow")>()),
   useEscrow: () => ({}),
 }));
+
+registrarDatosLocales(useDatosLocales);
 
 beforeEach(() => {
   auth.fijar(null);
