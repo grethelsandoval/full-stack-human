@@ -1,5 +1,6 @@
 import type { Ruta } from "./comun/rutas.ts";
 import type { Trabajo } from "./comun/tipos.ts";
+import { rutasDeTrabajos } from "./trabajos.ts";
 import * as acceso from "./acceso.rutas.ts";
 import * as avisos from "./avisos.rutas.ts";
 import * as casos from "./casos.rutas.ts";
@@ -53,5 +54,8 @@ const modulos = [
   sesionesProfesional,
 ];
 
-export const rutas: Ruta[] = modulos.flatMap((m) => m.rutas);
 export const trabajos: Trabajo[] = modulos.flatMap((m) => m.trabajos);
+export const rutas: Ruta[] = [
+  ...modulos.flatMap((m) => m.rutas),
+  ...rutasDeTrabajos(trabajos),
+];

@@ -17,16 +17,18 @@ import { rutas } from "../servidor/modulos.ts";
 
 // Se conservan entre peticiones de la misma instancia.
 let db: Db | undefined;
+// En producción no hay correo ni archivos simulados: parecería que el mensaje
+// salió o que la foto quedó guardada. El correo sigue apagado hasta elegir
+// proveedor (P10). Los pagos simulados solo corren si PAGOS_SIMULADOS=si.
+const publicado = process.env.VERCEL_ENV === "production";
 const conectores = {
   pasarela:
     process.env.PAGOS_SIMULADOS === "si"
       ? pasarelaSimulada()
       : pasarelaApagada(),
-  // Sin proveedor elegido, el correo queda apagado (P10).
   correo: correoApagado(),
-  // Sin esto, la foto no se guarda en memoria: se diría que quedó y se perdería.
   archivos:
-    process.env.ARCHIVOS_SIMULADOS === "si"
+    !publicado && process.env.ARCHIVOS_SIMULADOS === "si"
       ? archivosSimulados()
       : archivosApagados(),
 };
