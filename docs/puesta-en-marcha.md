@@ -20,7 +20,7 @@ El botón de Google de pacientes no tiene una línea de precio propia en esta gu
 
 ## Ruta rápida, desde otra computadora
 
-Tres scripts hacen la parte repetitiva. Lo que pide una cuenta (crear las bases, Google, Pollar, Trustless Work y el segundo paso) sigue siendo a mano: pasos 1 y 3 a 6.
+Cuatro scripts hacen la parte repetitiva. Lo que pide una cuenta (crear las bases, Google, Pollar, Trustless Work y el segundo paso) sigue siendo a mano: pasos 1 y 3 a 6.
 
 **Lo que necesitas en esa computadora:** Git, Node 24 y npm 11.10 o superior (`node -v`, `npm -v`).
 
@@ -53,6 +53,10 @@ node scripts/aplicar-migraciones.mjs --admin=administracion@ejemplo.com
 VERCEL_TOKEN=el-token node scripts/configurar-vercel.mjs --app=fsh-app --pacientes=fsh-pacientes --simular
 VERCEL_TOKEN=el-token node scripts/configurar-vercel.mjs --app=fsh-app --pacientes=fsh-pacientes --desplegar
 
+# 4b. Cuentas de testnet: fondos, líneas de la plataforma y el contrato del USDC de prueba:
+node scripts/stellar.mjs preparar
+node scripts/stellar.mjs estado
+
 # 5. Tareas cada minuto, cuando los dos sitios ya responden en su dirección:
 node scripts/aplicar-migraciones.mjs --cron
 
@@ -68,7 +72,9 @@ Qué hace cada uno:
 - **`aplicar-migraciones.mjs`**: pasos 7, 8 y 10. Aplica en orden las migraciones que falten en cada base, cada una en su transacción, y anota cuáles corrió en un esquema privado (`fsh_privado`), así repetirlo no hace nada. Con `--admin` agrega a administración; con `--cron` activa `pg_cron` y `pg_net`, guarda los dos secretos en Vault y programa el minuto. Si ya corriste migraciones a mano en el SQL Editor, se detiene: pásale `--ya-aplicadas=NNNN` con el número de la última que corriste.
 - **`configurar-vercel.mjs`**: pasos 2, 9 y 12. Crea cada proyecto si no existe, enlazado al repositorio, y fija la carpeta raíz (`pacientes` en el de pacientes), Vite, Node 24 y los archivos fuera de la raíz. Sube las variables a Production: las claves como *sensitive*, que Vercel no vuelve a mostrar. Con `--desplegar` publica la rama `main` y espera a que termine. Si los proyectos son de un equipo de Vercel, añade `--equipo=` y el nombre corto del equipo; para otro repositorio, `--repo=dueño/nombre`.
 
-Los tres leen `~/fsh-entorno` (o la carpeta que les pases primero), no imprimen valores y aceptan `--sitio=app` o `--sitio=pacientes` para trabajar con uno solo. Para crear un proyecto nuevo enlazado al repositorio, la app de GitHub de Vercel tiene que tener acceso a ese repositorio. Si no lo tiene, crea el proyecto a mano (paso 2) con el mismo nombre y repite el paso 4: el script lo encuentra y solo lo ajusta.
+- **`stellar.mjs`**: operaciones de testnet con las cuentas de `app.env`. `preparar` financia las tres cuentas con Friendbot, hace que la plataforma y el resolutor acepten el USDC de prueba (la plataforma recibe la comisión) y despliega el contrato del token, que usan los escrows. `estado` muestra saldos y si el contrato existe. `acunar <dirección> <monto>` envía USDC de prueba a una cuenta que ya lo acepta. `escrow ver|liberar|devolver <contrato>` mira o destraba a mano un escrow: liberar paga a la profesional; devolver necesita además la dirección del builder. Se niega a correr fuera de testnet.
+
+Los cuatro leen `~/fsh-entorno` (o la carpeta que les pases primero), no imprimen valores y aceptan `--sitio=app` o `--sitio=pacientes` para trabajar con uno solo. Para crear un proyecto nuevo enlazado al repositorio, la app de GitHub de Vercel tiene que tener acceso a ese repositorio. Si no lo tiene, crea el proyecto a mano (paso 2) con el mismo nombre y repite el paso 4: el script lo encuentra y solo lo ajusta.
 
 Las secciones siguientes explican cada paso a mano, por si prefieres no usar los scripts o algo falla.
 
