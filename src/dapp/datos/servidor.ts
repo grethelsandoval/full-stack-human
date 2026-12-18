@@ -28,7 +28,7 @@ import type { AvisoRecibido, DatosAvisos } from "./avisos";
 import { armarCatalogo, type DatosCatalogo } from "./catalogo";
 import type { CertificadoEmitido, DatosCertificados } from "./certificados";
 import type { AvanceCheck, DatosCheck } from "./check";
-import type { Datos } from "./contexto";
+import type { Datos, OtroRol } from "./contexto";
 import {
   VERSION_TERMINOS,
   type DatosCuenta,
@@ -279,8 +279,13 @@ async function leerPrecios(http: Http, moduloId: string): Promise<Monto[]> {
   }
 }
 
-async function leerCuenta(http: Http, cuentaId: string): Promise<Carga> {
+async function leerCuenta(
+  http: Http,
+  cuentaId: string,
+): Promise<Carga | OtroRol> {
   const yo = await http.pedir<Yo>("GET", "/api/yo");
+  // El resto es solo para builders: con otro rol, todo respondería 403.
+  if (yo.rol !== "builder") return { rol: yo.rol, correo: yo.correo };
   const [modulosApi, certificadosApi, avisosBody, preferencias, sesionesBody, pagosBody, check] =
     await Promise.all([
       http.pedir<ModuloApi[]>("GET", "/api/catalogo"),
@@ -371,6 +376,7 @@ export function useDatosServidor(): Datos {
   );
   const [carga, setCarga] = useState<Carga | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [otroRol, setOtroRol] = useState<OtroRol | null>(null);
   const [vez, setVez] = useState(0);
   const [pospuesto, setPospuesto] = useState(false);
   const [cerroSesion, setCerroSesion] = useState(false);
@@ -412,6 +418,7 @@ export function useDatosServidor(): Datos {
       ultima.current = id;
       setAuth(cuenta);
       setError(null);
+      setOtroRol(null);
       setPospuesto(false);
       setCheckFallo(false);
       setPedidos([]);
@@ -430,9 +437,16 @@ export function useDatosServidor(): Datos {
     void leerCuenta(http, id).then(
       (datos) => {
         if (!vivo) return;
-        tieneDatos.current = true;
-        setCarga(datos);
         setError(null);
+        if ("rol" in datos) {
+          tieneDatos.current = false;
+          setCarga(null);
+          setOtroRol(datos);
+          return;
+        }
+        tieneDatos.current = true;
+        setOtroRol(null);
+        setCarga(datos);
       },
       (causa: unknown) => {
         // Un refresco al volver a la pestaña no tapa lo que ya se ve.
@@ -458,7 +472,7 @@ export function useDatosServidor(): Datos {
   fijarCatalogoServidor(vigente?.modulos ?? null);
   const yo = vigente?.yo ?? null;
   const conTerminos = yo !== null && !faltaTerminos(yo);
-  const cargando = auth === undefined || (auth !== null && !vigente && !error);
+  const cargando = auth === undefined || (auth !== null && !vigente && !error && !otroRol);
 
   const actualizar = useCallback((yoNuevo: Yo) => {
     setCarga((actual) => (actual ? { ...actual, yo: yoNuevo } : actual));
@@ -653,6 +667,7 @@ export function useDatosServidor(): Datos {
     avisos,
     cargando,
     error,
+    otroRol,
     reintentar: () => {
       setError(null);
       setVez((valor) => valor + 1);

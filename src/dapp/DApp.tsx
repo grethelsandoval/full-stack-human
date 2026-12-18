@@ -32,6 +32,7 @@ import PaginaSesion from "./paginas/sesion";
 import { parseRoute, type Route, routeToHash } from "./routes";
 import Login from "./screens/Login";
 import NameStep from "./screens/NameStep";
+import OtraCuenta from "./screens/OtraCuenta";
 import { TabBar } from "./ui";
 
 function useHashRoute() {
@@ -154,6 +155,14 @@ function Cuerpo({ datos, now: ahoraServidor }: { datos: Datos; now?: Date }) {
             Reintentar
           </button>
         )}
+      </div>
+    );
+  }
+
+  if (cuenta.autenticada && datos.otroRol) {
+    return (
+      <div className="fa-app">
+        <OtraCuenta {...datos.otroRol} onSalir={cuenta.salir} />
       </div>
     );
   }

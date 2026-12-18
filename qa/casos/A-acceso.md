@@ -86,3 +86,16 @@ Qué significa cada estado: [README](README.md).
 **Dado** dos personas que usan el mismo computador,
 **cuando** la segunda entra y abre la dirección de una sesión de la primera,
 **entonces** no ve ningún dato de la otra persona.
+
+## CP-A-07 · Entra a la app una cuenta de administración o profesional
+
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/dapp/datos/servidor.test.tsx`
+- Prioridad: alta
+- Sección del recorrido: 1. Crear cuenta / entrar
+- Origen: nuevo, 18/12/2026, por un error visto en el sitio publicado
+
+**Dado** una cuenta registrada como administración o profesional,
+**cuando** abre la app del builder,
+**entonces** ve con qué correo entró, un enlace a su panel y «Usar otra cuenta», que cierra la sesión. La app no pide datos de builder.

@@ -319,6 +319,54 @@ describe("cuenta, perfil, check, catálogo y avisos con servidor", () => {
     expect(screen.getByTestId("nombre")).toHaveTextContent("Bruno Ejemplo");
   });
 
+  it.each([
+    ["administracion", "/admin", "Ir a administración"],
+    ["profesional", "/profesional", "Ir a tu panel"],
+  ] as const)(
+    "CP-A-07: una cuenta de %s ve su panel y puede usar otra cuenta",
+    async (rol, panel, enlace) => {
+      vi.stubEnv("VITE_SERVIDOR", "si");
+      const app = await crearEntorno({ ahora: AHORA });
+      const red = instalar(app);
+      const persona = await crearPersona(app.contexto.db, {
+        correo: "equipo@ejemplo.com",
+      });
+      const base = { id: persona.id, correo: "equipo@ejemplo.com" };
+      red.entrar(
+        rol === "profesional"
+          ? {
+              ...base,
+              rol,
+              profesionalId: (await crearProfesional(app.contexto.db)).id,
+            }
+          : { ...base, rol },
+      );
+      render(<DApp escrowConfigured={false} />);
+
+      expect(
+        await screen.findByRole("heading", {
+          name: "Esta cuenta no es de builder",
+        }),
+      ).toBeInTheDocument();
+      expect(screen.getByText("equipo@ejemplo.com")).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: enlace })).toHaveAttribute(
+        "href",
+        panel,
+      );
+      expect(
+        red.llamadas.map((llamada) => new URL(llamada.url).pathname),
+      ).toEqual(["/api/yo"]);
+
+      await userEvent.click(
+        screen.getByRole("button", { name: "Usar otra cuenta" }),
+      );
+      expect(auth.salir).toHaveBeenCalledOnce();
+      expect(
+        await screen.findByRole("button", { name: "Continuar con Google" }),
+      ).toBeInTheDocument();
+    },
+  );
+
   it("CP-B-07: las respuestas y el resultado del check quedan en el sitio de pacientes, no en la base de la app", async () => {
     const app = await crearEntorno({ ahora: AHORA });
     const pacientes = await crearPacientes({ ahora: AHORA });
