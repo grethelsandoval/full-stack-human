@@ -147,9 +147,7 @@ describe("Psicóloga 6. Calendario y disponibilidad", () => {
     window.history.replaceState(null, "", "/profesional");
     renderProfesional();
 
-    expect(
-      await screen.findByText("Esta sección estará disponible pronto."),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Tu semana" })).toBeInTheDocument();
     await user.click(screen.getByRole("link", { name: "Calendario" }));
 
     const grilla = await screen.findByRole("grid", {

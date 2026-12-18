@@ -1,0 +1,123 @@
+/* Semana de la profesional, un día debajo del otro. */
+
+.prof-inicio {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  max-width: 40rem;
+}
+
+.prof-inicio-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.prof-inicio h2,
+.prof-inicio h3,
+.prof-inicio p {
+  margin: 0;
+}
+
+.prof-inicio h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.15;
+}
+
+.prof-inicio-cabeza p {
+  margin-top: 4px;
+  color: var(--ui-texto-2);
+}
+
+.prof-inicio-dias {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prof-inicio-dias > li {
+  min-width: 0;
+  border: 1px solid var(--ui-borde);
+  border-radius: 16px;
+  background: var(--ui-tarjeta);
+  overflow: hidden;
+}
+
+.prof-inicio-dias > li[data-hoy="si"] {
+  border-color: var(--ui-borde-destacado);
+  background: var(--ui-tarjeta-suave);
+}
+
+.prof-inicio h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.prof-inicio-dia {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--ui-texto);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.prof-inicio-dia:focus-visible,
+.prof-inicio-sesion:focus-visible,
+.prof-inicio a:focus-visible {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 3px;
+}
+
+.prof-inicio-dias ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0 12px 12px;
+  list-style: none;
+}
+
+.prof-inicio-dias p {
+  padding: 0 16px 16px;
+  color: var(--ui-texto-2);
+}
+
+.prof-inicio-sesion {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--ui-borde);
+  border-radius: 14px;
+  background: var(--ui-tarjeta);
+  color: var(--ui-texto);
+  text-align: left;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.prof-inicio-sesion:hover {
+  border-color: var(--ui-borde-control);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prof-inicio-sesion {
+    transition: none;
+  }
+}
