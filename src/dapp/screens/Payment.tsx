@@ -15,6 +15,9 @@ import "../estilos/pagar.css";
 export type PayStep =
   | "idle"
   | "procesando"
+  | "confirmando"
+  | "en_proceso"
+  | "no_completado"
   | "listo"
   | "rechazado"
   | "a_medias"
@@ -51,7 +54,6 @@ const CUIDADO = [
   ["Se libera", "Recién ahí lo recibe tu profesional."],
 ];
 
-// El selector muestra `precios`, que todavía no incluye USDC.
 const NOMBRE_MONEDA: Record<Moneda, string> = {
   BOB: "Bolivianos (Bs)",
   ARS: "Pesos argentinos (ARS)",
@@ -88,6 +90,7 @@ export default function Payment({
   onElegirOtro,
   onConfirmarHorario,
   onVerSesion,
+  aviso = null,
 }: {
   titulo: string;
   modulo: string;
@@ -116,12 +119,22 @@ export default function Payment({
   onElegirOtro: () => void;
   onConfirmarHorario: () => void;
   onVerSesion: () => void;
+  /** Mientras USDC espera, se rechaza o sigue en proceso. */
+  aviso?: string | null;
 }) {
   const [paso, setPaso] = useState(1);
   const [moneda, setMoneda] = useState<Moneda>(precios[0]?.moneda ?? "BOB");
   const [alcance, setAlcance] = useState<Alcance>("sesion");
   const [medio, setMedio] = useState(medios[0]?.id ?? "tarjeta");
-  const precio = precios.find((item) => item.moneda === moneda) ?? null;
+  // USDC solo paga una sesión: al elegir el módulo deja de ofrecerse.
+  const monedas =
+    alcance === "completo"
+      ? precios.filter((item) => item.moneda !== "USDC")
+      : precios;
+  const monedaActiva = monedas.some((item) => item.moneda === moneda)
+    ? moneda
+    : (monedas[0]?.moneda ?? moneda);
+  const precio = monedas.find((item) => item.moneda === monedaActiva) ?? null;
   const monto =
     precio &&
     totalDe({
@@ -158,8 +171,8 @@ export default function Payment({
       return;
     }
     onPagar({
-      moneda,
-      alcance: puedeCompleto ? alcance : "sesion",
+      moneda: monedaActiva,
+      alcance: puedeCompleto && monedaActiva !== "USDC" ? alcance : "sesion",
       medio,
     });
   }
@@ -200,7 +213,9 @@ export default function Payment({
   );
 
   let cuerpo: ReactNode;
-  if (vista === "pausa") {
+  if (aviso) {
+    cuerpo = <p role="status">{aviso}</p>;
+  } else if (vista === "pausa") {
     cuerpo = (
       <>
         <h1>Los pagos están en pausa</h1>
@@ -323,12 +338,15 @@ export default function Payment({
           conserva su precio y su moneda.
         </p>
         <div className="fa-pagar-monedas" role="group" aria-label="Moneda">
-          {precios.map((item) => (
+          {monedas.map((item) => (
             <button
               key={item.moneda}
               type="button"
-              aria-pressed={item.moneda === moneda}
-              onClick={() => setMoneda(item.moneda)}
+              aria-pressed={item.moneda === monedaActiva}
+              onClick={() => {
+                setMoneda(item.moneda);
+                if (item.moneda === "USDC") setAlcance("sesion");
+              }}
             >
               {NOMBRE_MONEDA[item.moneda]}
             </button>
@@ -349,12 +367,18 @@ export default function Payment({
               </span>
             </span>
           </button>
-          {puedeCompleto && precio && (
+          {puedeCompleto && precio && monedaActiva !== "USDC" && (
             <button
               type="button"
               className="fa-pagar-opcion"
               aria-pressed={alcance === "completo"}
-              onClick={() => setAlcance("completo")}
+              onClick={() => {
+                setAlcance("completo");
+                if (moneda === "USDC") {
+                  const otra = precios.find((item) => item.moneda !== "USDC");
+                  if (otra) setMoneda(otra.moneda);
+                }
+              }}
             >
               <span>
                 <b>Módulo completo · {sesiones} sesiones</b>
@@ -369,7 +393,13 @@ export default function Payment({
             </button>
           )}
         </div>
-        <Boton onClick={() => setPaso(3)}>Elegir cómo pagar</Boton>
+        {monedaActiva === "USDC" ? (
+          <Boton onClick={pagar} ocupado={procesando} disabled={!monto}>
+            Pagar {monto ? formatear(monto) : ""}
+          </Boton>
+        ) : (
+          <Boton onClick={() => setPaso(3)}>Elegir cómo pagar</Boton>
+        )}
       </>
     );
   } else {
