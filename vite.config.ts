@@ -31,6 +31,9 @@ export default defineConfig({
     // Las pruebas fijan horas: sin esto pasan en la nube (UTC) y fallan en
     // un equipo con otra zona horaria.
     env: { TZ: "UTC" },
+    // Sin tope, Vitest abre un proceso por núcleo y cada uno ocupa más de
+    // 1 GB: con varios agentes a la vez se llena la memoria del equipo.
+    maxWorkers: 4,
     // Varios archivos levantan a la vez su Postgres en memoria: en un equipo
     // cargado, los 5 s de siempre no alcanzan. CP-B-07 abre las dos bases y
     // en la integración superó los 30 s.
