@@ -1,295 +1,218 @@
-import {
-  BadgeCheck,
-  BatteryWarning,
-  BookOpenCheck,
-  Boxes,
-  CalendarCheck,
-  ClipboardCheck,
-  Code2,
-  GitFork,
-  Lightbulb,
-  Lock,
-  MessageSquareText,
-  Mic,
-  Shield,
-  Target,
-  Timer,
-  Users,
-  Wallet,
-} from "lucide-react";
+// Contenido de la página principal. Textos del tablero O de `docs/prototipos/`.
+// `?no-inline`: cada imagen se descarga aparte y solo cuando hace falta.
+import presenta from "../docs/prototipos/imagenes-carita/8be14d14cae5a1a690e5192e242e708c.svg?no-inline";
+import miedo from "../docs/prototipos/imagenes-carita/2702a3d1877506665bd839c56c7a70f7.svg?no-inline";
+import enojada from "../docs/prototipos/imagenes-carita/199672cbc365d1c7c8e7221e5c54abca.svg?no-inline";
+import triste from "../docs/prototipos/imagenes-carita/ae74b9a0b0ea646e981d38b9c1ef0539.svg?no-inline";
+import agotada from "../docs/prototipos/imagenes-carita/d3725b5a68a0ed2379b860f4a6d32084.svg?no-inline";
+import camina from "../docs/prototipos/imagenes-carita/d8c195666bcd8785afb2636fc973ec35.svg?no-inline";
+import guia from "../docs/prototipos/imagenes-carita/965b85cfb9aa3505029a1b4240e89996.svg?no-inline";
+import chocan from "../docs/prototipos/imagenes-carita/377544d4235f30e77f2d96034d85657b.svg?no-inline";
+import cima from "../docs/prototipos/imagenes-carita/cae215cd6c6f4a3d243beca5475fb11f.svg?no-inline";
+import acompanada from "../docs/prototipos/imagenes-carita/243786ac72f531289bf64c2c699775b1.svg?no-inline";
+import calma from "../docs/prototipos/imagenes-carita/c6da9ed8196da426dd12f8e98c94005c.svg?no-inline";
+import candado from "../docs/prototipos/imagenes-carita/90a2c4af35a803d8466da50255f867c5.svg?no-inline";
+import celular from "../docs/prototipos/imagenes-carita/5be88232b59a87512fc3ab171e3c7e8b.svg?no-inline";
+import equipo from "../docs/prototipos/imagenes-carita/18b6e51ceca61fdc69f87925eecab0c8.svg?no-inline";
+import saluda from "../docs/prototipos/imagenes-carita/fe237e8e0f2b6d3cd310b69da80bcdf4.svg?no-inline";
 
-export const repository = "https://github.com/grethelsandoval/full-stack-human";
+export interface Imagen {
+  src: string;
+  alt: string;
+  /** Medida original: reserva el espacio para que la página no salte al cargar. */
+  width: number;
+  height: number;
+}
 
-export type DomainColor = "cyan" | "coral" | "mint" | "amber" | "lime";
+const imagen = (src: string, alt: string, width = 300): Imagen => ({
+  src,
+  alt,
+  width,
+  height: 300,
+});
 
-/** Las cinco capas FSH = los cinco dominios BESSI. Un color por capa (manual §06). */
-export const domains = [
-  {
-    layer: "Runtime",
-    name: "Autogestión",
-    icon: Timer,
-    color: "cyan" satisfies DomainColor,
-    title: "Tu tiempo, tus metas, tus decisiones.",
-    description:
-      "Organización, gestión del tiempo, consistencia y regulación de la ejecución de tareas. Es la capa que sostiene todo lo demás.",
-    skills: [
-      "Gestión del tiempo",
-      "Habilidades organizacionales",
-      "Capacidad para la consistencia",
-      "Gestión de tareas",
-      "Gestión de detalles",
-      "Habilidades para seguir normas",
-      "Gestión de responsabilidades",
-      "Regulación de metas",
-      "Habilidades para la toma de decisiones",
-    ],
-    code: "runtime",
-  },
-  {
-    layer: "API",
-    name: "Participación Social",
-    icon: Mic,
-    color: "coral" satisfies DomainColor,
-    title: "Lo técnico te lleva a la demo. Lo humano, a la ronda.",
-    description:
-      "Expresión, conversación, persuasión y liderazgo. Cómo comunicas el valor de lo que construyes a personas que deciden.",
-    skills: [
-      "Habilidad de liderazgo",
-      "Habilidad persuasiva",
-      "Habilidad expresiva",
-      "Habilidad conversacional",
-      "Regulación de energía",
-    ],
-    code: "api",
-  },
-  {
-    layer: "Merge",
-    name: "Cooperación",
-    icon: Users,
-    color: "mint" satisfies DomainColor,
-    title: "Async no es sinónimo de caos.",
-    description:
-      "Perspectiva de otras personas, confianza, calidez social y trabajo en equipo. La capa que evita los silos en equipos remotos.",
-    skills: [
-      "Habilidad para tomar perspectiva",
-      "Capacidad para la confianza",
-      "Capacidad para la calidez social",
-      "Habilidad para el trabajo en equipo",
-      "Competencia ética",
-    ],
-    code: "merge",
-  },
-  {
-    layer: "Firewall",
-    name: "Resiliencia Emocional",
-    icon: Shield,
-    color: "amber" satisfies DomainColor,
-    title: "Burnout no es un feature.",
-    description:
-      "Regulación del estrés, optimismo, manejo del enfado, autoconfianza e impulsos. Lo que te protege cuando el deploy falla o el deadline se acerca.",
-    skills: [
-      "Regulación del estrés",
-      "Capacidad para el optimismo",
-      "Manejo del enfado",
-      "Regulación de la autoconfianza",
-      "Regulación de impulsos",
-    ],
-    code: "firewall",
-  },
-  {
-    layer: "Fork",
-    name: "Innovación",
-    icon: GitFork,
-    color: "lime" satisfies DomainColor,
-    title: "Abre una rama nueva.",
-    description:
-      "Ideas abstractas, creatividad, procesamiento de información y apertura a otras culturas. Explorar sin perder el rumbo.",
-    skills: [
-      "Habilidad de pensamiento abstracto",
-      "Habilidad creativa",
-      "Habilidad artística",
-      "Competencia cultural",
-      "Habilidad de procesamiento de información",
-    ],
-    code: "fork",
-  },
-] as const;
+export const enlaces = {
+  app: "/app",
+  modulos: "/app#/modulos",
+  ayuda: "/app#/ayuda",
+  privacidad: "/app#/privacidad",
+  terminos: "/app#/terminos",
+};
 
-export const transversalSkills = [
-  "Adaptabilidad",
-  "Capacidad para la independencia",
-  "Habilidad de autorreflexión",
+export const secciones = [
+  { texto: "Cómo funciona", href: "#camino" },
+  { texto: "Módulos", href: "#modulos" },
+  { texto: "Preguntas", href: "#preguntas" },
+  { texto: "Para empresas", href: "#empresas" },
 ];
 
-/** Módulos disponibles en la plataforma (mismo catálogo que /app). */
-export const modules = [
-  {
-    id: "regulacion-de-metas",
-    layer: "Runtime",
-    domain: "Autogestión",
-    color: "cyan" satisfies DomainColor,
-    icon: Target,
-    title: "Regulación de metas",
-    definition: "Establecer metas personales claras y ambiciosas.",
-    short:
-      "Define hacia dónde vas, revisa tu avance y ajusta el plan sin perder el rumbo.",
-    psychologist: "Madai Aramayo",
-  },
-  {
-    id: "trabajo-en-equipo",
-    layer: "Merge",
-    domain: "Cooperación",
-    color: "mint" satisfies DomainColor,
-    icon: Users,
-    title: "Habilidad para el trabajo en equipo",
-    definition: "Trabajar con otros para lograr objetivos compartidos.",
-    short:
-      "Ajusta tu forma de trabajar para sumar al objetivo del equipo, también cuando el trabajo es remoto y async.",
-    psychologist: "Yohana Condori",
-  },
-  {
-    id: "regulacion-de-la-confianza",
-    layer: "Firewall",
-    domain: "Resiliencia Emocional",
-    color: "amber" satisfies DomainColor,
-    icon: Shield,
-    title: "Regulación de la autoconfianza",
-    definition: "Mantener una actitud positiva hacia uno mismo.",
-    short:
-      "Sostén una mirada positiva sobre ti y lo que sabes hacer, también cuando algo sale mal o te toca exponer.",
-    psychologist: "Shirley Ali",
-  },
-] as const;
+export const imagenes = {
+  portada: imagen(
+    presenta,
+    "Carita, el personaje de Full Stack Human, presenta su código con confianza",
+  ),
+  acompanada: imagen(
+    acompanada,
+    "Carita y su guía caminan de la mano hacia la montaña",
+    520,
+  ),
+  antes: imagen(enojada, "Antes: Carita enojada"),
+  despues: imagen(calma, "Después: Carita respira con calma"),
+  guia: imagen(guia, "Carita guía con audífonos"),
+  candado: imagen(candado, "Carita cuida tu pago con un candado"),
+  celular: imagen(celular, "Carita escribe desde su celular"),
+  equipo: imagen(equipo, "Un equipo de tres Caritas celebrando", 420),
+  saluda: imagen(saluda, "Carita saluda"),
+};
 
-/** Cifras aprobadas · FSH Documento base de evidencia auditada (26 sep 2026). */
-export const evidence = [
+export const situaciones = [
   {
-    id: "oxygen",
-    label: "Liderazgo técnico",
-    value: "8",
-    unit: "de 8",
-    text: "Cuando Google estudió qué distinguía a sus mejores managers, la pericia técnica fue la menos determinante de las ocho conductas identificadas.",
-    source: "Bock, 2015; Garvin, 2013 (HBR) · Project Oxygen",
-    color: "coral" satisfies DomainColor,
-    icon: Code2,
+    emocion: "Pánico",
+    texto: "Un bug en producción y no sabes por dónde empezar.",
+    imagen: imagen(miedo, "Carita con miedo, tapándose la boca"),
   },
   {
-    id: "pmi",
-    label: "Costo de la comunicación",
-    value: "USD 75",
-    unit: "M",
-    text: "Por cada USD 1.000 millones invertidos en proyectos, USD 135 millones están en riesgo, y el 56 % (USD 75 millones) se debe a una comunicación ineficaz.",
-    source: "PMI, 2013 · Pulse of the Profession",
-    color: "cyan" satisfies DomainColor,
-    icon: MessageSquareText,
+    emocion: "Enojo",
+    texto: "Critican tu código y te lo tomas personal.",
+    imagen: imagen(enojada, "Carita enojada, con fuego en la cabeza"),
   },
   {
-    id: "atlassian",
-    label: "Eficacia de equipos",
-    value: "2",
-    unit: "%",
-    text: "Solo el 2 % de las organizaciones resultó plenamente eficaz a la vez en alineación de objetivos, planificación y seguimiento, e intercambio de conocimiento.",
-    source: "Forrester Consulting para Atlassian · datos de 2023",
-    color: "mint" satisfies DomainColor,
-    icon: Boxes,
+    emocion: "Tristeza",
+    texto: "Recibes feedback y te desanima toda la semana.",
+    imagen: imagen(triste, "Carita triste, con lágrimas"),
   },
   {
-    id: "microsoft",
-    label: "Sobrecarga digital",
-    value: "68",
-    unit: "%",
-    text: "de los trabajadores dice no tener suficiente tiempo de concentración ininterrumpida; el 57 % del tiempo se va en reuniones, correo y chat.",
-    source: "Microsoft, 2023 · Work Trend Index",
-    color: "amber" satisfies DomainColor,
-    icon: BatteryWarning,
-  },
-] as const;
-
-export const bessiFacts = [
-  { value: "32", label: "habilidades" },
-  { value: "5", label: "dominios" },
-  { value: "192", label: "ítems" },
-  { value: "7", label: "muestras · N = 6.309" },
-];
-
-export const bigFiveExamples = [
-  {
-    trait: "Apertura",
-    text: "Alta: exploración y enfoques nuevos. Baja: pasos concretos y ejemplos probados.",
-  },
-  {
-    trait: "Responsabilidad",
-    text: "Alta: metas medibles y seguimiento. Baja: micro-compromisos y recordatorios.",
-  },
-  {
-    trait: "Extraversión",
-    text: "Alta: role-play y práctica en voz alta. Baja: preparación previa y ensayo guiado.",
-  },
-  {
-    trait: "Amabilidad",
-    text: "Alta: practicar decir que no y negociar. Baja: toma de perspectiva y feedback.",
-  },
-  {
-    trait: "Estabilidad emocional",
-    text: "Más reactividad: regulación primero, luego práctica bajo presión.",
+    emocion: "Agotamiento",
+    texto: "Llegas al viernes sin energía para nada más.",
+    imagen: imagen(agotada, "Carita agotada, con un café y la batería baja"),
   },
 ];
 
-export const steps = [
+export const pasos = [
   {
-    icon: ClipboardCheck,
-    title: "Human Stack Check",
-    text: "Test rápido de 1 minuto inspirado en el BESSI. Muestra la capa con menor puntaje.",
+    etiqueta: "Paso 1. Empiezas",
+    titulo: "Haz tu Human Stack Check",
+    texto:
+      "Son 10 preguntas y toma 1 minuto. Te muestra qué capa conviene entrenar primero.",
+    imagen: imagen(camina, "Carita empieza a caminar con su mochila"),
   },
   {
-    icon: Lightbulb,
-    title: "Eliges un módulo",
-    text: "Una habilidad, la que más te llame. Sin ruta obligatoria; la plataforma puede recomendar.",
+    etiqueta: "Paso 2. Te conocen",
+    titulo: "Elige tu módulo",
+    texto:
+      "Lo da quien lo diseñó. En la primera sesión respondes dos pruebas y arman tu plan.",
+    imagen: imagen(guia, "La guía de Carita, con audífonos y su plan"),
   },
   {
-    icon: CalendarCheck,
-    title: "Agendas y pagas la sesión 1",
-    text: "En la plataforma, con el calendario disponible. El pago queda en escrow.",
+    etiqueta: "Paso 3. Entrenas con compañía",
+    titulo: "Sesiones individuales en vivo",
+    texto: "Por Google Meet, siempre con quien diseñó tu módulo.",
+    imagen: imagen(chocan, "Carita y su guía chocan las manos", 320),
   },
   {
-    icon: BookOpenCheck,
-    title: "Sesión 1: BESSI + Big Five",
-    text: "Una psicóloga o psicólogo evalúa y calibra tu plan personalizado.",
-  },
-  {
-    icon: Users,
-    title: "Sesiones 2 a 5, en vivo",
-    text: "1 a 1, 45 minutos por Zoom o Meet, con práctica aplicada a tu trabajo.",
-  },
-  {
-    icon: BadgeCheck,
-    title: "Reclamas tu credencial",
-    text: "Al confirmar la última sesión: credencial verificable en blockchain. Idealmente, BESSI de nuevo.",
+    etiqueta: "Paso 4. Llegas a la cima",
+    titulo: "Recibe tu certificado verificable",
+    texto:
+      "Lo obtienes al completar las sesiones de tu módulo. Cualquier empresa puede comprobarlo con un enlace.",
+    imagen: imagen(cima, "Carita con capa y la bandera de la cima"),
   },
 ];
 
-export const escrowSteps = [
-  { icon: Wallet, text: "Pagas la sesión" },
-  { icon: Lock, text: "El contrato inteligente la retiene" },
-  { icon: CalendarCheck, text: "La sesión ocurre y se confirma" },
-  { icon: BadgeCheck, text: "Se libera el pago" },
+export const capas = [
+  {
+    nombre: "Runtime",
+    dominio: "Autogestión",
+    color: "#3CF0B4",
+    texto:
+      "Organizar tu tiempo, cumplir lo que te propones y terminar lo que empiezas.",
+  },
+  {
+    nombre: "API",
+    dominio: "Participación social",
+    color: "#22C8EE",
+    texto:
+      "Expresar tus ideas con claridad, hablar en público y liderar conversaciones.",
+  },
+  {
+    nombre: "Merge",
+    dominio: "Cooperación",
+    color: "#B8F23A",
+    texto: "Trabajar en equipo, comprender a los demás y generar confianza.",
+  },
+  {
+    nombre: "Firewall",
+    dominio: "Resiliencia emocional",
+    color: "#FF8A63",
+    texto:
+      "Manejar el estrés y el enojo, y confiar en ti incluso cuando algo sale mal.",
+  },
+  {
+    nombre: "Fork",
+    dominio: "Innovación",
+    color: "#FFC857",
+    texto: "Adaptarte a los cambios, aprender rápido y proponer ideas nuevas.",
+  },
 ];
 
-export const whyUs = [
+/** Los tres primeros módulos, según D-37. */
+export const modulos = [
   {
-    title: "Entrenan profesionales",
-    text: "Fundada por una psicóloga con experiencia en entrenamiento de habilidades blandas. Entrenan psicólogos y psicólogas del equipo interno.",
+    nombre: "Regulación de metas",
+    capa: "Runtime",
+    texto: "Ponerte metas claras y cumplirlas paso a paso.",
+    sesiones: 5,
+    minutos: 45,
   },
   {
-    title: "Hablamos tu idioma",
-    text: "Traducimos 32 habilidades a capas que un builder entiende: Runtime, API, Merge, Firewall y Fork. Sin jerga de recursos humanos.",
+    nombre: "Habilidad para el trabajo en equipo",
+    capa: "Merge",
+    texto: "Colaborar, sumar y generar confianza en tu equipo.",
+    sesiones: 5,
+    minutos: 45,
   },
   {
-    title: "Medición con evidencia",
-    text: "Medición oficial con BESSI y Big Five en la sesión 1 y, al cierre, para ver el avance. Solo cifras con fuente primaria auditada.",
+    nombre: "Manejo del enfado",
+    capa: "Firewall",
+    texto: "Reconocer tu enojo a tiempo y responder con calma.",
+    sesiones: 5,
+    minutos: 45,
+  },
+];
+
+export const preguntas = [
+  {
+    pregunta: "¿Cuánto dura un módulo?",
+    respuesta:
+      "Cada módulo indica cuántas sesiones individuales tiene y cuánto dura cada una. Tú eliges las fechas según los horarios disponibles.",
   },
   {
-    title: "Confianza nativa",
-    text: "Escrow sesión a sesión y credenciales verificables en blockchain: la infraestructura que el ecosistema ya usa.",
+    pregunta: "¿Puedo elegir a mi profesional?",
+    respuesta:
+      "Eliges el módulo. Te acompaña quien lo diseñó, en todas las sesiones. Verás su información antes de agendar.",
+  },
+  {
+    pregunta: "¿Y si no puedo asistir?",
+    respuesta:
+      "Puedes cambiar la fecha gratis hasta 24 horas antes. Si faltas por primera vez, puedes reponer la sesión en 48 horas sin pagar de nuevo. Si falta tu profesional, eliges otra fecha sin costo.",
+  },
+  {
+    // El tablero decía que cada sesión se paga por separado: valen D-55 y D-57.
+    pregunta: "¿Cómo se protege mi pago?",
+    respuesta:
+      "Pagas por sesión o el módulo completo. El dinero queda retenido y la parte de cada sesión se libera cuando confirmas que se realizó, o a las 48 horas si no respondes ni reportas un problema.",
+  },
+  {
+    pregunta: "¿Los módulos son terapia?",
+    respuesta: "No. Cada módulo entrena una habilidad.",
+  },
+  {
+    pregunta: "¿Quién ve mis respuestas?",
+    respuesta:
+      "Las pruebas las respondes durante tu primera sesión y las ve tu profesional. La app no guarda tus respuestas ni tus resultados.",
+  },
+  {
+    pregunta: "¿Para qué sirve el certificado?",
+    respuesta:
+      "Muestra que completaste todas las sesiones de tu módulo. Puedes compartir el enlace y cualquier empresa puede comprobar que es auténtico.",
   },
 ];

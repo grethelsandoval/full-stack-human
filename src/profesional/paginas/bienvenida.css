@@ -1,0 +1,153 @@
+/* Primer ingreso y formulario compartido con Mi perfil. */
+
+.prof-datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+  max-width: 100%;
+}
+
+.prof-datos-form {
+  flex: 1 1 280px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 640px;
+}
+
+.prof-datos-form h2,
+.prof-perfil h2 {
+  margin: 0;
+  font-family: var(--fsh-font-display);
+  font-size: clamp(24px, 5vw, 32px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.prof-datos-ceja,
+.prof-vista-titulo {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ui-texto-3);
+}
+
+.prof-datos-etiqueta {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.prof-datos-error {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ui-peligro);
+}
+
+.prof-datos-form :is(input, textarea, select) {
+  max-width: 100%;
+}
+
+.prof-datos-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.prof-idiomas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.prof-idiomas button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ui-tarjeta);
+  color: var(--ui-texto);
+  border: 1px solid var(--ui-borde-control);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.prof-idiomas button[aria-pressed="true"] {
+  background: var(--ui-seleccion);
+  color: var(--ui-seleccion-texto);
+  border-color: var(--ui-principal);
+  box-shadow: inset 0 0 0 1px var(--ui-principal);
+}
+
+.prof-idiomas button:focus-visible {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 3px;
+}
+
+.prof-datos-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.prof-vista {
+  flex: 1 1 240px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px;
+  border: 2px solid var(--ui-borde);
+  border-radius: 20px;
+  background: var(--ui-tarjeta);
+}
+
+.prof-vista p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.prof-vista-persona {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-width: 0;
+}
+
+.prof-vista-nombre {
+  font-weight: 700;
+}
+
+.prof-foto,
+.prof-iniciales {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.prof-foto {
+  object-fit: cover;
+}
+
+.prof-iniciales {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ui-capa-runtime);
+  color: var(--ui-texto);
+  font-weight: 800;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prof-datos,
+  .prof-perfil {
+    scroll-behavior: auto;
+  }
+}

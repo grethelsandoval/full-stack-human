@@ -1,0 +1,74 @@
+/* Detalle de la sesión de la profesional. */
+
+.prof-sesion {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  min-width: 0;
+  max-width: 40rem;
+}
+
+.prof-sesion-volver {
+  color: var(--ui-acento);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.prof-sesion-volver:focus-visible,
+.prof-sesion a:focus-visible {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 3px;
+}
+
+.prof-sesion-detalle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--ui-borde);
+  border-radius: 20px;
+  background: var(--ui-tarjeta);
+}
+
+.prof-sesion h2,
+.prof-sesion p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.prof-sesion h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.15;
+}
+
+.prof-sesion-modulo {
+  color: var(--ui-texto-2);
+}
+
+.prof-sesion-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 700px) {
+  .prof-sesion-detalle {
+    padding: 16px;
+  }
+
+  .prof-sesion-acciones {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prof-sesion-volver {
+    transition: none;
+  }
+}

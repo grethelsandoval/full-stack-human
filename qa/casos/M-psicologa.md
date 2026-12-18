@@ -6,8 +6,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-01 · Quitar un horario disponible
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/calendario.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 6. Calendario y disponibilidad
 - Relacionado: CC-8, R-M-02
@@ -19,8 +20,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-02 · Entrar con Google
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `servidor/acceso.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 1. Entrar con Google
 - Relacionado: R-M-01
@@ -32,8 +34,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-03 · Primer ingreso
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/bienvenida.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 1. Entrar con Google
 - Relacionado: R-M-01
@@ -45,8 +48,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-04 · Cada rol ve solo lo suyo
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/panel/Marco.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 1. Entrar con Google
 - Relacionado: R-A-07
@@ -58,8 +62,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-05 · Completar sus datos
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/bienvenida.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 2. Completar sus datos (onboarding)
 - Relacionado: R-D-06
@@ -71,8 +76,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-06 · Falta un dato
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/bienvenida.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 2. Completar sus datos (onboarding)
 - Relacionado: CP-M-05
@@ -84,8 +90,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-07 · Foto que no sirve
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Una foto que no sirve se explica y lo escrito sigue
+- Prueba: `src/profesional/paginas/bienvenida.test.tsx`
 - Prioridad: media
 - Sección del recorrido: Psicóloga 2. Completar sus datos (onboarding)
 - Relacionado: CP-M-05
@@ -97,8 +104,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-08 · Crear un módulo
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/modulos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 3. Crear y editar módulos
 - Relacionado: CP-D-06, CP-N-13
@@ -110,8 +118,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-09 · Módulo con datos no válidos
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/modulos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 3. Crear y editar módulos
 - Relacionado: CP-M-08
@@ -123,8 +132,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-10 · Crear una versión nueva del módulo
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/modulos.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 3. Crear y editar módulos
 - Relacionado: CP-M-08, CP-N-13
@@ -136,8 +146,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-11 · Los alumnos inscritos conservan su versión
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Quien ya está inscrito conserva su versión; los nuevos ven la última
+- Prueba: `src/dominio/modulos.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 3. Crear y editar módulos
 - Relacionado: CP-M-10, CP-J-08
@@ -149,8 +160,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-12 · Información básica
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/perfil.test.tsx`
 - Prioridad: media
 - Sección del recorrido: Psicóloga 4. Perfil y cobros
 - Relacionado: R-D-06
@@ -162,8 +174,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-13 · Ver su saldo
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. El saldo suma el monto fijo en bolivianos de cada sesión cuyo pago se libera
+- Prueba: `servidor/cobros.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 4. Perfil y cobros
 - Relacionado: R-M-08, R-H-07, CP-N-27
@@ -201,8 +214,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-16 · Sesiones de la semana
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/inicio.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 5. Inicio: sesiones de la semana
 - Relacionado: R-M-04
@@ -214,8 +228,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-17 · Día sin sesiones
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/inicio.test.tsx`
 - Prioridad: media
 - Sección del recorrido: Psicóloga 5. Inicio: sesiones de la semana
 - Relacionado: CP-M-16
@@ -227,8 +242,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-18 · Horas en su zona
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. La hora está en su zona y es el mismo instante que la del alumno
+- Prueba: `src/profesional/paginas/inicio.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 5. Inicio: sesiones de la semana
 - Relacionado: CP-F-04
@@ -240,8 +256,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-19 · Abrir el calendario
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/calendario.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 6. Calendario y disponibilidad
 - Relacionado: R-M-02
@@ -254,8 +271,8 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-20 · Marcar disponible (celeste)
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla
-- Prueba: `panel-psicologa.test.ts`
+- Resultado hoy: pasa. Marcar una casilla vacía la deja celeste y el alumno puede elegirla
+- Prueba: `src/profesional/paginas/calendario.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 6. Calendario y disponibilidad
 - Relacionado: R-M-02, CP-F-10
@@ -267,8 +284,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-21 · Casillas que no se tocan
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/calendario.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 6. Calendario y disponibilidad
 - Relacionado: CP-M-20
@@ -281,8 +299,8 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-22 · El alumno reserva (amarillo)
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla
-- Prueba: `panel-psicologa.test.ts`
+- Resultado hoy: pasa. Cuando el alumno la elige y la paga, pasa a amarillo
+- Prueba: `src/profesional/paginas/calendario.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 6. Calendario y disponibilidad
 - Relacionado: CP-G-02, CP-F-01
@@ -295,8 +313,8 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-23 · La reserva se mueve (vuelve a celeste)
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla
-- Prueba: `panel-psicologa.test.ts`
+- Resultado hoy: pasa. Si el alumno reprograma, la casilla vuelve a celeste y la nueva queda amarilla
+- Prueba: `src/profesional/paginas/calendario.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 6. Calendario y disponibilidad
 - Relacionado: CP-F-02, CP-F-03
@@ -309,8 +327,8 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-24 · Iniciar la sesión (naranja)
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla
-- Prueba: `panel-psicologa.test.ts`
+- Resultado hoy: pasa. Entre 5 min antes y 5 min después pasa a naranja
+- Prueba: `src/profesional/paginas/sesion.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 7. Estados de la sesión
 - Relacionado: CP-H-06
@@ -323,8 +341,8 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-25 · Iniciar fuera del margen
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla
-- Prueba: `panel-psicologa.test.ts`
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/sesion.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 7. Estados de la sesión
 - Relacionado: CP-M-24
@@ -337,8 +355,8 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-26 · El alumno la completa (verde)
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla
-- Prueba: `panel-psicologa.test.ts`
+- Resultado hoy: pasa. Verde cuando el alumno la completa
+- Prueba: `src/dapp/panel-psicologa.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 7. Estados de la sesión
 - Relacionado: CP-H-07
@@ -351,8 +369,8 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-27 · La psicóloga no la inició (rojo)
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla
-- Prueba: `panel-psicologa.test.ts`
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/sesion.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 7. Estados de la sesión
 - Relacionado: CP-H-13, RN-04
@@ -365,8 +383,8 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-28 · El alumno no se presentó (rojo)
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla
-- Prueba: `panel-psicologa.test.ts`
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/sesion.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 7. Estados de la sesión
 - Relacionado: RN-03
@@ -379,8 +397,8 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-29 · No saltarse pasos
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla
-- Prueba: `panel-psicologa.test.ts`
+- Resultado hoy: pasa. No se inicia sin reserva ni se completa sin iniciar
+- Prueba: `src/dapp/panel-psicologa.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 7. Estados de la sesión
 - Relacionado: CP-H-12
@@ -393,8 +411,8 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 ## CP-M-30 · El alumno no responde en 48 h
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. Falta programar la regla de colores. Aquí se prueba la regla; la pantalla se prueba al construirla. Liberar el pago a las 48 h necesita un servidor
-- Prueba: `panel-psicologa.test.ts`
+- Resultado hoy: pasa. A las 48 h del inicio se libera sola, queda en rojo y ya no se puede completar
+- Prueba: `servidor/confirmacion.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 7. Estados de la sesión
 - Relacionado: CP-H-02, CP-J-09, RN-06
@@ -406,8 +424,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-31 · Detalle de la sesión
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/sesion.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 8. Detalle de la sesión y perfil del alumno
 - Relacionado: R-M-04
@@ -419,8 +438,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-32 · Ir al perfil del alumno
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/builder.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 8. Detalle de la sesión y perfil del alumno
 - Relacionado: CP-M-33
@@ -432,8 +452,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-33 · Perfil del alumno
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/builder.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 8. Detalle de la sesión y perfil del alumno
 - Relacionado: R-M-04, CP-K-05
@@ -445,8 +466,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-34 · Perfil con datos vacíos
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/builder.test.tsx`
 - Prioridad: media
 - Sección del recorrido: Psicóloga 8. Detalle de la sesión y perfil del alumno
 - Relacionado: CP-M-33
@@ -458,8 +480,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-35 · Solo sus alumnos
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Quien nunca reservó con ella no deja ver ningún dato
+- Prueba: `servidor/ficha-builder.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 8. Detalle de la sesión y perfil del alumno
 - Relacionado: CC-2, R-A-07
@@ -471,8 +494,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-36 · Sin resultados de tests
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. La ficha no trae respuestas, puntajes ni informes
+- Prueba: `servidor/ficha-builder.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 8. Detalle de la sesión y perfil del alumno
 - Relacionado: D-35, CP-B-07
@@ -484,8 +508,9 @@ Colores: celeste (disponible) → amarillo (reservada) → naranja (iniciada) �
 
 ## CP-M-37 · Registrar que el alumno faltó
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `src/profesional/paginas/sesion.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 7. Estados de la sesión
 - Relacionado: CP-M-28, CP-H-14

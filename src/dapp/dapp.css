@@ -2,28 +2,32 @@
    Todo está bajo .fa-app para no afectar a la landing.
    Las @font-face viven en src/brand/tokens.css. */
 
+/* El fondo detrás de la app y los controles del navegador. */
+:root:has(.fa-app) {
+  background: #fbf6ec;
+  color-scheme: light;
+}
+
 .fa-app {
-  --fsh-midnight: #0a0f1e;
-  --fsh-deep: #111a2e;
-  --fsh-raised: #1b2640;
-  --fsh-line: #24304a;
-  --fsh-mist: #e7ecf4;
-  --fsh-fog: #94a3bd;
-  --fsh-mint: #3cf0b4;
-  --fsh-cyan: #22c8ee;
-  --fsh-coral: #ff6b3d;
-  --fsh-warning: #ffc857;
-  --fsh-danger: #ff5c6c;
+  color-scheme: light;
+
+  /* Sobre fondo claro, los colores de marca se usan en su versión legible (AA).
+     Los vivos, para barras y fondos, son --ui-capa-*. */
+  --fsh-mint: var(--ui-capa-runtime-tinta);
+  --fsh-cyan: var(--ui-capa-api-tinta);
+  --fsh-coral: var(--ui-acento);
+  --fsh-warning: var(--ui-capa-fork-tinta);
+  --fsh-danger: var(--ui-peligro);
   --fsh-disabled-text: #5c6a85;
   --fsh-grad-tech: linear-gradient(135deg, #22c8ee 0%, #3cf0b4 100%);
 
-  --bg: var(--fsh-midnight);
-  --surface: var(--fsh-deep);
-  --surface-2: var(--fsh-raised);
-  --border: var(--fsh-line);
-  --text: var(--fsh-mist);
-  --text-muted: var(--fsh-fog);
-  --on-accent: var(--fsh-midnight);
+  --bg: var(--ui-fondo);
+  --surface: var(--ui-tarjeta);
+  --surface-2: var(--ui-relleno);
+  --border: var(--ui-borde);
+  --text: var(--ui-texto);
+  --text-muted: var(--ui-texto-3);
+  --on-accent: var(--ui-texto);
 
   --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
@@ -40,6 +44,8 @@
 
   min-height: 100vh;
   min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
@@ -86,14 +92,13 @@
   font-size: 0.9em;
 }
 .fa-app :focus-visible {
-  outline: none;
-  box-shadow:
-    0 0 0 3px var(--fsh-midnight),
-    0 0 0 5px var(--fsh-cyan);
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 3px;
+  box-shadow: none;
 }
 .fa-app ::selection {
-  background: var(--fsh-mint);
-  color: var(--fsh-midnight);
+  background: var(--ui-seleccion);
+  color: var(--ui-seleccion-texto);
 }
 .fa-sr {
   position: absolute;
@@ -111,8 +116,7 @@
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
-  min-height: 100vh;
-  min-height: 100dvh;
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
   isolation: isolate;
@@ -220,24 +224,76 @@
   height: 44px;
 }
 
-/* tabbar */
+/* Barra de la app. En celular: marca y cuenta arriba, secciones abajo.
+   DApp la dibuja después de la pantalla; `order` la sube. */
+.fa-nav {
+  order: -1;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 8px 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+}
+.fa-nav-marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+}
+.fa-nav-icono {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--ui-secundario);
+}
+.fa-nav-icono--perfil {
+  background: var(--ui-seleccion);
+  color: var(--ui-acento);
+}
+.fa-app .fa-nav-icono:focus-visible {
+  border-radius: 50%;
+}
+.fa-nav-contador {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--ui-principal);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+.fa-nav-cuenta {
+  display: flex;
+  gap: 8px;
+}
 .fa-tabbar {
   position: fixed;
-  left: 50%;
+  left: 0;
+  right: 0;
   bottom: 0;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 480px;
-  z-index: 20;
   display: flex;
   padding: 6px 8px env(safe-area-inset-bottom);
   min-height: var(--tabbar-h);
-  background: rgba(17, 26, 46, 0.96);
-  backdrop-filter: blur(12px);
+  background: var(--surface);
   border-top: 1px solid var(--border);
 }
-.fa-tabbar button {
-  position: relative;
+.fa-tabbar > * {
   flex: 1;
   min-height: 56px;
   display: flex;
@@ -245,22 +301,50 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--text-muted);
   border-radius: var(--radius-md);
 }
-.fa-tabbar button.is-active {
-  color: var(--fsh-mint);
+.fa-tabbar > .is-active {
+  color: var(--ui-principal);
+  font-weight: 700;
 }
-.fa-tabbar button.is-active::before {
-  content: "";
-  position: absolute;
-  top: -7px;
-  width: 28px;
-  height: 3px;
-  border-radius: 3px;
-  background: var(--fsh-mint);
+.fa-tabbar > .is-active > span {
+  box-shadow: 0 3px 0 var(--ui-principal);
+}
+
+@media (min-width: 768px) {
+  .fa-nav {
+    padding: 12px 28px;
+  }
+  .fa-nav-marca {
+    font-size: 20px;
+  }
+  .fa-tabbar {
+    position: static;
+    gap: 22px;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+  .fa-tabbar > * {
+    flex: none;
+    flex-direction: row;
+    min-height: 44px;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .fa-tabbar > .is-active {
+    color: var(--text);
+  }
+  .fa-tabbar > button > svg {
+    display: none;
+  }
+  .fa-with-tabs {
+    padding-bottom: 32px;
+  }
 }
 
 /* ---------- tipografía ---------- */
@@ -507,7 +591,7 @@
   width: 100%;
   min-height: 48px;
   padding: 0 18px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -516,42 +600,42 @@
   font-size: 16px;
   line-height: 1.25;
   text-align: center;
-  background: var(--fsh-raised);
-  color: var(--fsh-fog);
+  background: var(--surface-2);
+  color: var(--text-muted);
   transition:
     background var(--dur-fast) var(--ease-out),
     box-shadow var(--dur-fast) var(--ease-out);
 }
-.fa-app .fa-btn--primary {
-  background: var(--fsh-mint);
-  color: var(--on-accent);
+.fa-app .fa-btn:focus-visible {
+  border-radius: var(--radius-pill);
 }
-.fa-app .fa-btn--primary:hover:not(:disabled) {
-  background: #7af6cc;
-}
+.fa-app .fa-btn--primary,
 .fa-app .fa-btn--human {
-  background: var(--fsh-coral);
-  color: var(--on-accent);
+  background: var(--ui-principal);
+  color: #fff;
 }
+.fa-app .fa-btn--primary:hover:not(:disabled),
 .fa-app .fa-btn--human:hover:not(:disabled) {
-  background: #ff8a63;
+  background: var(--ui-principal-hover);
 }
-.fa-app .fa-btn--secondary {
-  background: transparent;
-  color: var(--text);
-  box-shadow: inset 0 0 0 1px var(--fsh-fog);
-}
-.fa-app .fa-btn--secondary:hover:not(:disabled) {
-  background: var(--surface-2);
+.fa-app .fa-btn--secondary,
+.fa-app .fa-btn--google {
+  background: var(--ui-tarjeta);
+  color: var(--ui-secundario);
+  border: 1.5px solid var(--ui-secundario);
 }
 .fa-app .fa-btn--google {
-  background: var(--fsh-mist);
-  color: var(--fsh-midnight);
+  color: var(--text);
+  border-color: var(--ui-borde-control);
+}
+.fa-app .fa-btn--secondary:hover:not(:disabled),
+.fa-app .fa-btn--google:hover:not(:disabled) {
+  background: var(--ui-tarjeta-suave);
 }
 .fa-app .fa-btn:disabled {
-  background: var(--fsh-raised);
-  color: var(--fsh-fog);
-  box-shadow: none;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border-color: transparent;
 }
 .fa-btn--inline {
   width: auto;
@@ -648,9 +732,9 @@
   box-shadow: inset 0 0 0 1px var(--border);
 }
 .fa-app .fa-chip.is-on {
-  background: var(--fsh-mist);
-  color: var(--fsh-midnight);
-  box-shadow: none;
+  background: var(--ui-seleccion);
+  color: var(--ui-seleccion-texto);
+  box-shadow: inset 0 0 0 2px var(--ui-principal);
 }
 .fa-tag {
   display: inline-flex;
@@ -673,8 +757,8 @@
   border-radius: 50%;
   font-family: var(--font-display);
   font-weight: 600;
-  background: var(--fsh-raised);
-  color: var(--fsh-mist);
+  background: var(--ui-seleccion);
+  color: var(--ui-seleccion-texto);
   box-shadow: inset 0 0 0 1.5px var(--fsh-coral);
 }
 .fa-alert {
@@ -737,23 +821,6 @@
 .fa-login {
   justify-content: space-between;
 }
-.fa-blueprint {
-  position: absolute !important;
-  inset: 0;
-  z-index: 0 !important;
-  background: url("/brand/fsh-patron-blueprint.svg") 0 0 / 224px 128px;
-}
-.fa-blueprint::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(10, 15, 30, 0.35) 0%,
-    rgba(10, 15, 30, 0.6) 45%,
-    var(--bg) 78%
-  );
-}
 .fa-login-body {
   padding: 72px 20px 24px;
 }
@@ -783,13 +850,10 @@
   color: var(--text);
   font: inherit;
   padding: 0 16px;
-  box-shadow: inset 0 0 0 1px var(--fsh-fog);
+  box-shadow: inset 0 0 0 1px var(--ui-borde-control);
 }
 .fa-field input:focus-visible {
-  box-shadow:
-    inset 0 0 0 1px var(--fsh-cyan),
-    0 0 0 3px var(--fsh-midnight),
-    0 0 0 5px var(--fsh-cyan);
+  box-shadow: inset 0 0 0 1px var(--ui-foco);
 }
 
 /* ---------- check ---------- */
@@ -803,7 +867,7 @@
   color: var(--fsh-mint);
 }
 .fa-term-c {
-  color: var(--fsh-fog);
+  color: var(--text-muted);
 }
 .fa-term-o {
   color: var(--fsh-cyan);
@@ -811,7 +875,7 @@
 .fa-progress {
   height: 6px;
   border-radius: 6px;
-  background: var(--fsh-raised);
+  background: var(--surface-2);
   overflow: hidden;
   margin-bottom: 28px;
 }
@@ -850,8 +914,8 @@
   padding: 14px 16px;
 }
 .fa-option.is-selected {
-  border-color: var(--fsh-mint);
-  background: var(--fsh-raised);
+  border-color: var(--ui-principal);
+  background: var(--ui-seleccion);
 }
 .fa-option.is-disabled {
   opacity: 1;
@@ -866,17 +930,17 @@
   border-radius: 50%;
   font-family: var(--font-mono);
   font-size: 13px;
-  color: var(--fsh-fog);
-  box-shadow: inset 0 0 0 1.5px var(--fsh-fog);
+  color: var(--text-muted);
+  box-shadow: inset 0 0 0 1.5px var(--ui-borde-control);
 }
 .fa-option.is-selected .fa-option-n {
-  background: var(--fsh-mint);
-  color: var(--fsh-midnight);
+  background: var(--ui-principal);
+  color: #fff;
   box-shadow: none;
 }
 .fa-option-check {
   margin-left: auto;
-  color: var(--fsh-mint);
+  color: var(--ui-principal);
 }
 .fa-dims {
   padding: 6px 20px;
@@ -913,7 +977,7 @@
 .fa-bar {
   height: 10px;
   border-radius: 10px;
-  background: var(--fsh-raised);
+  background: var(--surface-2);
   overflow: hidden;
   margin: 10px 0 8px;
 }
@@ -945,7 +1009,7 @@
   transition: background var(--dur-fast) var(--ease-out);
 }
 .fa-mod:hover {
-  background: #152039;
+  background: var(--ui-tarjeta-suave);
 }
 .fa-mod-stripe {
   width: 6px;
@@ -962,7 +1026,7 @@
   display: grid;
   place-items: center;
   border-radius: var(--radius-md);
-  background: var(--fsh-raised);
+  background: var(--surface-2);
 }
 .fa-thumb {
   position: relative;
@@ -1091,12 +1155,13 @@
   background: var(--fsh-cyan);
 }
 .fa-app .fa-cal-d.is-sel {
-  background: var(--fsh-mint);
-  color: var(--fsh-midnight);
+  background: var(--ui-seleccion);
+  color: var(--ui-seleccion-texto);
   font-weight: 700;
+  box-shadow: inset 0 0 0 2px var(--ui-principal);
 }
 .fa-cal-d.is-sel::after {
-  background: var(--fsh-midnight);
+  background: var(--ui-seleccion-texto);
 }
 .fa-slots {
   display: grid;
@@ -1114,10 +1179,10 @@
   color: var(--fsh-disabled-text);
 }
 .fa-app .fa-slot.is-sel {
-  background: var(--fsh-mint);
-  color: var(--fsh-midnight);
+  background: var(--ui-seleccion);
+  color: var(--ui-seleccion-texto);
   font-weight: 600;
-  box-shadow: none;
+  box-shadow: inset 0 0 0 2px var(--ui-principal);
 }
 
 /* ---------- pago ---------- */
@@ -1160,7 +1225,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--fsh-raised);
+  background: var(--surface-2);
   color: var(--fsh-cyan);
 }
 .fa-flowline-dot.is-done {
@@ -1232,7 +1297,7 @@
 }
 .fa-check-dot.is-done {
   background: var(--fsh-mint);
-  color: var(--fsh-midnight);
+  color: #fff;
 }
 .fa-check-dot.is-pending {
   color: var(--fsh-cyan);
@@ -1245,7 +1310,7 @@
   place-items: center;
   border-radius: 50%;
   background: var(--fsh-mint);
-  color: var(--fsh-midnight);
+  color: #fff;
 }
 
 /* ---------- progreso ---------- */
@@ -1258,7 +1323,7 @@
   flex: 1;
   height: 8px;
   border-radius: 8px;
-  background: var(--fsh-raised);
+  background: var(--surface-2);
 }
 .fa-segs i.is-done {
   background: var(--fsh-mint);
@@ -1298,7 +1363,7 @@
 }
 .fa-tl-mark.is-done {
   background: var(--fsh-mint);
-  color: var(--fsh-midnight);
+  color: #fff;
   box-shadow: none;
 }
 .fa-tl-mark.is-next {
@@ -1330,7 +1395,7 @@
   background: var(--fsh-mint);
 }
 .fa-next {
-  border-color: rgba(255, 107, 61, 0.5);
+  border-color: var(--ui-borde-destacado);
 }
 .fa-bignum {
   font-family: var(--font-display);
@@ -1365,7 +1430,7 @@
   place-items: center;
   flex: none;
   border-radius: 50%;
-  background: var(--fsh-midnight);
+  background: var(--ui-texto);
   box-shadow:
     inset 0 0 0 3px var(--c),
     0 0 0 8px color-mix(in srgb, var(--c) 8%, transparent);
@@ -1375,7 +1440,7 @@
   overflow: hidden;
   padding: 24px 22px;
   border-radius: 24px;
-  background: var(--fsh-deep);
+  background: var(--surface);
   border: 1px solid var(--border);
   text-align: center;
 }
@@ -1431,7 +1496,7 @@
   margin-top: 14px;
   padding: 12px 14px;
   border-radius: var(--radius-md);
-  background: var(--fsh-midnight);
+  background: #d7f5e9;
   text-align: left;
 }
 
@@ -1448,7 +1513,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .fa-spinner {
-    animation-duration: 2.4s;
+    animation: none;
   }
 }
 @keyframes fa-spin {
@@ -1464,7 +1529,7 @@
   .fa-app {
     background: #fff;
   }
-  .fa-tabbar,
+  .fa-nav,
   .fa-noprint,
   .fa-link {
     display: none !important;

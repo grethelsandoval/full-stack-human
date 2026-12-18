@@ -1,0 +1,154 @@
+/* Mis cobros: saldos y movimientos, solo lectura. */
+
+.prof-cobros {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 960px;
+  min-width: 0;
+}
+
+.prof-cobros-saldos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.prof-cobros-saldo {
+  flex: 1 1 220px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 22px;
+  border: 1px solid var(--ui-borde);
+  border-radius: 20px;
+  background: var(--ui-tarjeta);
+}
+
+.prof-cobros-saldo:first-child {
+  flex-basis: 280px;
+  border-width: 2px;
+  border-color: var(--ui-borde-destacado);
+}
+
+.prof-cobros-saldo h2 {
+  margin: 0;
+  color: var(--ui-acento);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.prof-cobros-cifra {
+  margin: 0;
+  color: var(--ui-texto);
+  font-family: var(--fsh-font-display);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.prof-cobros-saldo p:last-child {
+  margin: 0;
+  color: var(--ui-texto-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.prof-cobros-lista {
+  min-width: 0;
+  background: var(--ui-tarjeta-suave);
+  border: 1px solid var(--ui-borde);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.prof-cobros-lista h2 {
+  margin: 0;
+  padding: 14px 20px;
+  font-size: 17px;
+}
+
+.prof-cobros-lista ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prof-cobros-lista li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  min-width: 0;
+  padding: 12px 20px;
+  border-top: 1px solid var(--ui-borde);
+}
+
+.prof-cobros-mov-texto {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.prof-cobros-mov-titulo,
+.prof-cobros-mov-texto p,
+.prof-cobros-mov-monto {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.prof-cobros-mov-titulo {
+  font-weight: 600;
+}
+
+.prof-cobros-mov-texto p:last-child {
+  margin-top: 2px;
+  color: var(--ui-texto-3);
+  font-size: 14px;
+}
+
+.prof-cobros-estado {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.prof-cobros-estado--disponible {
+  background: #d7f5e9;
+  color: #05603f;
+}
+
+.prof-cobros-estado--por_liberar {
+  background: #fff0c7;
+  color: #5c4300;
+}
+
+.prof-cobros-estado--congelado {
+  background: #fbe4e1;
+  color: #7a1522;
+}
+
+.prof-cobros-mov-monto {
+  flex: 1 0 auto;
+  font-weight: 700;
+  text-align: right;
+}
+
+@media (max-width: 700px) {
+  .prof-cobros-saldo,
+  .prof-cobros-saldo:first-child {
+    flex-basis: 100%;
+  }
+
+  .prof-cobros-mov-monto {
+    text-align: left;
+  }
+}

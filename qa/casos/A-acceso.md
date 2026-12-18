@@ -1,5 +1,7 @@
 # A · Acceso
 
+El ingreso a la app (builder, profesional y administración) es con Google por Pollar. El sitio de pacientes no cambia: sigue con Supabase Auth y el segundo paso TOTP.
+
 Qué significa cada estado: [README](README.md).
 
 ## CP-A-01 · Crear cuenta con Google
@@ -11,15 +13,15 @@ Qué significa cada estado: [README](README.md).
 - Relacionado: CC-1, R-A-01
 - Origen: plan de QA (doc. 13)
 
-**Dado** una persona sin cuenta,
-**cuando** entra con Google,
-**entonces** se crea su cuenta y llega al panel o al check.
+**Dado** una persona sin cuenta en la app,
+**cuando** entra con Google por Pollar,
+**entonces** se crea su cuenta y llega al panel o al check. El sitio de pacientes no usa este ingreso: sigue con Supabase Auth y TOTP.
 
 ## CP-A-02 · Cerrar sesión
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/cuenta.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 1. Crear cuenta / entrar
 - Relacionado: Plan de QA, sección 4
@@ -33,7 +35,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/cuenta.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 1. Crear cuenta / entrar
 - Relacionado: CC-1
@@ -47,7 +49,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/cuenta.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 1. Crear cuenta / entrar
 - Relacionado: R-A-03
@@ -60,8 +62,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-A-05 · El ingreso falla
 
 - Estado: automático
-- Resultado hoy: pasa, con cobertura parcial. Falta probar a mano qué pasa si la persona cancela en la ventana de Google
-- Prueba: `flujo-builder.test.tsx`
+- Resultado hoy: pasa. Cancelar y perder la conexión se prueban con Google simulado en `paginas/acceso.test.tsx`; con la ventana real de Google se prueba a mano junto con CP-A-01
+- Prueba: `flujo/cuenta.test.tsx`
 - Prioridad: media
 - Sección del recorrido: 1. Crear cuenta / entrar
 - Relacionado: R-A-04
@@ -75,7 +77,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/cuenta.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 1. Crear cuenta / entrar
 - Relacionado: SE-02

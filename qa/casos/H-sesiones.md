@@ -4,8 +4,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-H-01 · Doble confirmación
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `paginas/sesion.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Psicóloga 7. Estados de la sesión
 - Relacionado: RN-05
@@ -18,8 +19,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-H-02 · El builder no responde
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. La app dice «[PLAZO POR COMPLETAR]» y «entra en disputa». Aquí se prueba el aviso; liberar el pago a las 48 h necesita un servidor
-- Prueba: `flujo-builder.test.tsx`
+- Resultado hoy: pasa
+- Prueba: `flujo/sesion.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 8. El builder confirma y se libera el pago
 - Relacionado: RN-06
@@ -33,7 +34,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `dapp.test.tsx`, `flujo-builder.test.tsx`
+- Prueba: `flujo/modulos.test.tsx`, `flujo/sesion.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 6. Ingresar a la sesión
 - Relacionado: R-C-02
@@ -60,7 +61,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/sesion.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 6. Ingresar a la sesión
 - Relacionado: CC-5
@@ -73,8 +74,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-H-06 · La psicóloga marca la sesión al inicio
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. La app siempre dice que ella «confirmó», aunque no haya hecho nada. Aquí se prueba lo que ve el alumno; su marca se simula hasta que exista su panel (M)
-- Prueba: `flujo-builder.test.tsx`
+- Resultado hoy: pasa
+- Prueba: `flujo/sesion.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 7. La psicóloga marca la sesión
 - Relacionado: R-M-05, R-H-03, RN-05
@@ -88,7 +89,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `dapp.test.tsx`, `flujo-builder.test.tsx`
+- Prueba: `flujo/sesion.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 8. El builder confirma y se libera el pago
 - Relacionado: CC-5, R-H-02
@@ -102,7 +103,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `flujo-builder.test.tsx`
+- Prueba: `flujo/sesion.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 8. El builder confirma y se libera el pago
 - Relacionado: CC-5
@@ -115,8 +116,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-H-09 · Confirmar una sesión sin pagar
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. La app muestra el botón e intenta liberar un pago que no existe
-- Prueba: `flujo-builder.test.tsx`
+- Resultado hoy: pasa
+- Prueba: `flujo/sesion.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 8. El builder confirma y se libera el pago
 - Relacionado: CC-5
@@ -129,8 +130,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-H-10 · Pantalla «Liberado» sin liberar
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. La app dice «Liberado» aunque el pago siga retenido
-- Prueba: `flujo-builder.test.tsx`
+- Resultado hoy: pasa
+- Prueba: `flujo/sesion.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 8. El builder confirma y se libera el pago
 - Relacionado: CC-5
@@ -144,7 +145,7 @@ Qué significa cada estado: [README](README.md).
 
 - Estado: automático
 - Resultado hoy: pasa
-- Prueba: `dapp.test.tsx`
+- Prueba: `flujo/sesion.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 8. El builder confirma y se libera el pago
 - Relacionado: R-H-06
@@ -157,8 +158,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-H-12 · Confirmar antes que la psicóloga
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. El alumno puede confirmar y liberar el pago sin que ella haya marcado la sesión
-- Prueba: `flujo-builder.test.tsx`
+- Resultado hoy: pasa
+- Prueba: `flujo/sesion.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 8. El builder confirma y se libera el pago
 - Relacionado: RN-05, CP-H-06
@@ -171,8 +172,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-H-13 · Sesión que la psicóloga no inició
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. La app muestra la sesión como si se hubiera realizado
-- Prueba: `flujo-builder.test.tsx`
+- Resultado hoy: pasa. El ticket dice «Sesión no realizada» y no se puede completar; elegir otra fecha no cobra ni suma falta
+- Prueba: `flujo/sesion.test.tsx`, `paginas/sesion.test.tsx`, `paginas/agendar.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 6. Ingresar a la sesión
 - Relacionado: CP-M-27, CP-I-02, RN-04
@@ -185,8 +186,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-H-14 · Primera falta del alumno: una oportunidad
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. La app no registra faltas ni deja reprogramar después de la hora
-- Prueba: `flujo-builder.test.tsx`
+- Resultado hoy: pasa
+- Prueba: `flujo/sesion.test.tsx`, `paginas/sesion.test.tsx`, `paginas/agendar.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 8. El builder confirma y se libera el pago
 - Relacionado: CP-M-28, CP-F-03. Reemplaza la propuesta RN-03
@@ -199,8 +200,8 @@ Qué significa cada estado: [README](README.md).
 ## CP-H-15 · Pago por sesión: pierde la sesión
 
 - Estado: automático
-- Resultado hoy: **falla (error conocido)**. La app no distingue una sesión perdida de una realizada: si se libera el pago, la cuenta como avance. Liberarlo sin la firma del alumno necesita un servidor
-- Prueba: `flujo-builder.test.tsx`
+- Resultado hoy: pasa
+- Prueba: `flujo/sesion.test.tsx` y `paginas/sesion.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 8. El builder confirma y se libera el pago
 - Relacionado: CP-H-14, CP-J-04
@@ -212,8 +213,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-H-16 · Módulo completo: segunda falta
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Aquí se prueba lo que ve en el panel y en «Mi módulo»; la regla de faltas, en `src/dominio/faltas.test.ts`
+- Prueba: `paginas/panel.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: 8. El builder confirma y se libera el pago
 - Relacionado: CP-G-08, CP-G-11, CP-H-14, CP-H-17
@@ -225,8 +227,9 @@ Qué significa cada estado: [README](README.md).
 
 ## CP-H-17 · Módulo completo: no agenda el reemplazo
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Si no agenda el reemplazo en 48 h pierde solo esa sesión, sin otra falta
+- Prueba: `src/dominio/faltas.test.ts`, `servidor/trabajos.test.ts`
 - Prioridad: alta
 - Sección del recorrido: 8. El builder confirma y se libera el pago
 - Relacionado: CP-G-11, CP-H-14, CP-H-16

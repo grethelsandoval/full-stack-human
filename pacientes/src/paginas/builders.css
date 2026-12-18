@@ -1,0 +1,75 @@
+/* "Mis builders" list. Fits at 375 px: the row wraps and the name can break. */
+
+.pa-builders {
+  min-width: 0;
+}
+
+.pa-lista {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pa-builder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  min-width: 0;
+  padding: 14px 18px;
+  border: 1px solid var(--ui-borde);
+  border-radius: 16px;
+  background: var(--ui-tarjeta-suave);
+}
+
+.pa-inicial {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ui-seleccion);
+  color: var(--ui-seleccion-texto);
+  font-weight: 800;
+}
+
+.pa-builder-datos {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+.pa-builder-datos h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.pa-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pa-chip--ok {
+  background: #d7f5e9;
+  color: #05603f;
+}
+
+.pa-chip--pendiente {
+  background: #fff0c7;
+  color: #5c4300;
+}
+
+.pa-builders a:focus-visible {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 3px;
+}

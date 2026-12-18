@@ -7,7 +7,7 @@ export default function LazyDApp() {
     <Suspense
       fallback={
         <div className="fa-app fa-boot" role="status">
-          <img src="/brand/fsh-simbolo-color-dark.svg" alt="" width={96} />
+          <img src="/brand/fsh-simbolo-color-light.svg" alt="" width={96} />
           <span className="fa-sr">Cargando Full Stack Human…</span>
         </div>
       }

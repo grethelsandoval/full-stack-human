@@ -1,0 +1,445 @@
+/* Componentes comunes. Colores: --ui-* en src/brand/tokens.css. */
+
+/* Contenedor de una pantalla. Los Adornos van dentro, detrás del contenido. */
+.ui-marco {
+  position: relative;
+  isolation: isolate;
+  color-scheme: light;
+  background: var(--ui-fondo);
+  color: var(--ui-texto);
+  font-family: var(--fsh-font-body);
+}
+
+.ui-boton:focus-visible,
+.ui-filtros button:focus-visible,
+.ui-dialogo :focus-visible {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* ---------- botones ---------- */
+
+.ui-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 11px 22px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+.ui-boton:focus-visible {
+  border-radius: var(--radius-pill);
+}
+.ui-boton--compacto {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 15px;
+}
+.ui-boton--principal {
+  background: var(--ui-principal);
+  color: #fff;
+}
+.ui-boton--principal:hover {
+  background: var(--ui-principal-hover);
+}
+.ui-boton--secundario,
+.ui-boton--ayuda,
+.ui-boton--peligro {
+  background: var(--ui-tarjeta);
+  border-color: currentColor;
+}
+.ui-boton--secundario {
+  color: var(--ui-secundario);
+}
+.ui-boton--ayuda {
+  color: var(--ui-texto);
+  border-color: var(--ui-whatsapp);
+}
+.ui-boton--peligro {
+  color: var(--ui-peligro);
+}
+.ui-boton--secundario:hover,
+.ui-boton--ayuda:hover,
+.ui-boton--peligro:hover {
+  background: var(--ui-tarjeta-suave);
+}
+.ui-boton:disabled {
+  background: var(--ui-relleno);
+  border-color: transparent;
+  color: var(--ui-texto-3);
+  cursor: not-allowed;
+}
+
+/* ---------- superficies ---------- */
+
+.ui-tarjeta {
+  padding: 22px 24px;
+  background: var(--ui-tarjeta);
+  border: 1px solid var(--ui-borde);
+  border-radius: var(--radius-lg);
+}
+.ui-tarjeta--suave {
+  background: var(--ui-tarjeta-suave);
+}
+.ui-tarjeta--destacada {
+  border: 2px solid var(--ui-borde-destacado);
+  border-radius: 24px;
+}
+
+.ui-aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.ui-aviso > svg {
+  flex: none;
+}
+.ui-aviso-texto {
+  flex: 1;
+  min-width: 0;
+}
+.ui-aviso--info {
+  background: #ddf3fa;
+  color: #0a3d50;
+}
+.ui-aviso--ok {
+  background: #d7f5e9;
+  color: #05603f;
+}
+.ui-aviso--atencion {
+  background: #fff0c7;
+  color: #5c4300;
+}
+.ui-aviso--error {
+  background: #fbe4e1;
+  color: #7a1522;
+}
+
+/* ---------- estado de la sesión ---------- */
+
+.ui-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.ui-estado--disponible {
+  background: #cdeffc;
+  color: #0b4f66;
+  border-color: #6cc4e4;
+}
+.ui-estado--programada {
+  background: #ffe27a;
+  color: #4d3800;
+  border-color: #d9a900;
+}
+.ui-estado--iniciada {
+  background: #ffb066;
+  color: #4a2000;
+  border-color: #e07a1f;
+}
+.ui-estado--confirmada {
+  background: #a9ebcb;
+  color: #064d33;
+  border-color: #3daf7e;
+}
+.ui-estado--no-realizada,
+.ui-estado--sin-confirmar {
+  background: #f8b4ae;
+  color: #6b0f1a;
+  border-color: #d0574f;
+}
+
+/* ---------- diálogo ---------- */
+
+.ui-dialogo {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 28px;
+  overflow: auto;
+  color-scheme: light;
+  background: var(--ui-tarjeta);
+  color: var(--ui-texto);
+  border: 0;
+  border-radius: 22px;
+  font-family: var(--fsh-font-body);
+}
+.ui-dialogo[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ui-dialogo::backdrop {
+  background: rgba(10, 15, 30, 0.55);
+}
+.ui-dialogo > h2 {
+  padding-right: 44px;
+  font-size: 26px;
+  font-weight: 800;
+}
+.ui-dialogo > h2:focus-visible {
+  outline: none;
+}
+.ui-dialogo-cerrar {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--ui-secundario);
+}
+.ui-dialogo-cerrar:hover {
+  background: var(--ui-relleno);
+}
+
+/* ---------- formularios y filtros ---------- */
+
+.ui-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ui-campo > label {
+  font-size: 15px;
+  font-weight: 600;
+}
+.ui-campo :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  background: var(--ui-tarjeta);
+  color: var(--ui-texto);
+  border: 1px solid var(--ui-borde-control);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+}
+.ui-campo :is(input, select, textarea):focus-visible {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.ui-campo :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--ui-peligro);
+}
+.ui-campo-ayuda {
+  font-size: 14px;
+  color: var(--ui-texto-3);
+}
+.ui-campo-error {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ui-peligro);
+}
+
+.ui-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ui-filtros button {
+  min-height: 44px;
+  padding: 8px 16px;
+  background: var(--ui-tarjeta);
+  color: var(--ui-texto);
+  border: 1px solid var(--ui-borde-control);
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 600;
+}
+.ui-filtros button:focus-visible {
+  border-radius: var(--radius-pill);
+}
+.ui-filtros button[aria-pressed="true"] {
+  background: var(--ui-seleccion);
+  color: var(--ui-seleccion-texto);
+  border-color: var(--ui-principal);
+  box-shadow: inset 0 0 0 1px var(--ui-principal);
+}
+
+/* ---------- vacío, cargando y error ---------- */
+
+.ui-carita {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.ui-vacio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px 44px;
+  padding: 24px 0;
+}
+.ui-vacio-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 420px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ui-texto-2);
+}
+.ui-vacio-texto > h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ui-texto);
+}
+.ui-cargando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 0;
+  color: var(--ui-texto-2);
+}
+.ui-giro {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ui-girar 0.8s linear infinite;
+}
+
+/* ---------- adornos ---------- */
+
+.ui-adornos {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ui-franja {
+  height: 5px;
+  background: linear-gradient(
+    90deg,
+    var(--ui-capa-merge) 20%,
+    var(--ui-capa-runtime) 20% 40%,
+    var(--ui-capa-fork) 40% 60%,
+    var(--ui-capa-api) 60% 80%,
+    var(--ui-capa-firewall) 80%
+  );
+}
+.ui-montanas {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 110px;
+}
+.ui-camino {
+  stroke-dasharray: 6 10;
+  animation: ui-caminar 2.6s linear infinite;
+}
+.ui-nube {
+  position: absolute;
+  left: 78%;
+  bottom: 120px;
+  width: 80px;
+  opacity: 0.85;
+}
+.ui-nube--viaja {
+  left: 0;
+  bottom: 92px;
+  width: 100%;
+  height: 50px;
+  animation: ui-viajar 75s linear infinite;
+}
+.ui-simbolo {
+  position: absolute;
+  left: 88%;
+  bottom: 190px;
+  font-family: var(--fsh-font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: #b07a00;
+  opacity: 0.2;
+}
+.ui-simbolo + .ui-simbolo {
+  left: 31%;
+  bottom: 130px;
+  color: #079669;
+}
+.ui-simbolo + .ui-simbolo + .ui-simbolo {
+  left: 88%;
+  bottom: 190px;
+  color: #b07a00;
+}
+.ui-simbolo--sube {
+  left: 7%;
+  bottom: 70px;
+  color: #0a7fa0;
+  animation: ui-subir 17s linear infinite;
+}
+
+@keyframes ui-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ui-caminar {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+@keyframes ui-viajar {
+  from {
+    transform: translateX(-60%);
+  }
+  to {
+    transform: translateX(60%);
+  }
+}
+@keyframes ui-subir {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.3;
+  }
+  80% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(-560px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-giro,
+  .ui-camino,
+  .ui-nube--viaja,
+  .ui-simbolo--sube {
+    animation: none;
+  }
+}

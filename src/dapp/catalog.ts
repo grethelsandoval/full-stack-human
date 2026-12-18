@@ -1,3 +1,5 @@
+import { SESSION_MINUTES, SESSIONS_PER_MODULE } from "./config";
+
 /** Las cinco capas FSH, cada una con su dominio BESSI y su color de marca. */
 export type Layer = "runtime" | "api" | "merge" | "firewall" | "fork";
 
@@ -5,7 +7,7 @@ export interface LayerInfo {
   id: Layer;
   name: string;
   domain: string;
-  /** Color del dominio (tokens --fsh-domain-*). */
+  /** Color de la capa: el mismo que --ui-capa-*. */
   color: string;
   description: string;
 }
@@ -15,7 +17,7 @@ export const LAYERS: Record<Layer, LayerInfo> = {
     id: "runtime",
     name: "Runtime",
     domain: "Autogestión",
-    color: "#22C8EE",
+    color: "#3CF0B4",
     description:
       "Relacionado con la autogestión: organización, gestión del tiempo, consistencia y regulación de la ejecución de tareas.",
   },
@@ -23,7 +25,7 @@ export const LAYERS: Record<Layer, LayerInfo> = {
     id: "api",
     name: "API",
     domain: "Participación social",
-    color: "#FF6B3D",
+    color: "#22C8EE",
     description:
       "Relacionado con la participación social: liderazgo, persuasión, expresión, conversación y energía.",
   },
@@ -31,7 +33,7 @@ export const LAYERS: Record<Layer, LayerInfo> = {
     id: "merge",
     name: "Merge",
     domain: "Cooperación",
-    color: "#3CF0B4",
+    color: "#B8F23A",
     description:
       "Relacionado con la cooperación: perspectiva de otras personas, confianza, calidez social y trabajo en equipo.",
   },
@@ -39,7 +41,7 @@ export const LAYERS: Record<Layer, LayerInfo> = {
     id: "firewall",
     name: "Firewall",
     domain: "Resiliencia emocional",
-    color: "#FFC857",
+    color: "#FF6B3D",
     description:
       "Relacionado con la regulación frente a presión: regulación del estrés, optimismo, manejo del enfado, autoconfianza e impulsos.",
   },
@@ -47,7 +49,7 @@ export const LAYERS: Record<Layer, LayerInfo> = {
     id: "fork",
     name: "Fork",
     domain: "Innovación",
-    color: "#B8F23A",
+    color: "#FFC857",
     description:
       "Relacionado con la innovación: ideas abstractas, creatividad, procesamiento de información y apertura a otras culturas.",
   },
@@ -73,6 +75,9 @@ export interface Psychologist {
   role: string;
   /** Sala fija de Meet de la psicóloga (por ahora, la misma para todas sus sesiones). */
   meetUrl?: string;
+  photo?: string;
+  bio?: string;
+  languages?: string[];
 }
 
 export type ModuleIcon = "meta" | "equipo" | "firewall";
@@ -85,7 +90,16 @@ export interface TrainingModule {
   definition: string;
   summary: string;
   icon: ModuleIcon;
+  sessions: number;
+  sessionMinutes: number;
+  /** Pautas que escribe la profesional para quien se inscribe. */
+  guidelines?: string;
   psychologist: Psychologist;
+  /**
+   * Aún no abre a builders nuevos (D-37). Quien ya lo empezó lo sigue viendo y
+   * lo termina.
+   */
+  upcoming?: boolean;
 }
 
 export const catalog: TrainingModule[] = [
@@ -97,6 +111,8 @@ export const catalog: TrainingModule[] = [
     summary:
       "Define hacia dónde vas, revisa tu avance y ajusta el plan sin perder el rumbo.",
     icon: "meta",
+    sessions: SESSIONS_PER_MODULE,
+    sessionMinutes: SESSION_MINUTES,
     psychologist: {
       name: "Madai Aramayo",
       initials: "MA",
@@ -112,6 +128,8 @@ export const catalog: TrainingModule[] = [
     summary:
       "Ajusta tu forma de trabajar para sumar al objetivo del equipo, también cuando el trabajo es remoto y async.",
     icon: "equipo",
+    sessions: SESSIONS_PER_MODULE,
+    sessionMinutes: SESSION_MINUTES,
     psychologist: {
       name: "Yohana Condori",
       initials: "YC",
@@ -120,7 +138,7 @@ export const catalog: TrainingModule[] = [
     },
   },
   {
-    /* id estable: lo usan reservas y credenciales ya guardadas */
+    /* id estable: lo usan reservas y credenciales ya guardadas. No se reutiliza. */
     id: "regulacion-de-la-confianza",
     skill: "Regulación de la autoconfianza",
     layer: "firewall",
@@ -128,6 +146,26 @@ export const catalog: TrainingModule[] = [
     summary:
       "Sostén una mirada positiva sobre ti y lo que sabes hacer, también cuando algo sale mal o te toca exponer.",
     icon: "firewall",
+    sessions: SESSIONS_PER_MODULE,
+    sessionMinutes: SESSION_MINUTES,
+    psychologist: {
+      name: "Shirley Ali",
+      initials: "SA",
+      role: "Psicóloga · equipo FSH",
+      meetUrl: "https://meet.google.com/xjx-byis-zvp",
+    },
+    upcoming: true,
+  },
+  {
+    id: "manejo-del-enfado",
+    skill: "Manejo del enfado",
+    layer: "firewall",
+    definition: "Regular el enfado y la irritación.",
+    summary:
+      "Reconoce tu enojo a tiempo y responde con calma, también cuando algo falla a última hora.",
+    icon: "firewall",
+    sessions: SESSIONS_PER_MODULE,
+    sessionMinutes: SESSION_MINUTES,
     psychologist: {
       name: "Shirley Ali",
       initials: "SA",
@@ -135,13 +173,6 @@ export const catalog: TrainingModule[] = [
       meetUrl: "https://meet.google.com/xjx-byis-zvp",
     },
   },
-];
-
-/** Capas con habilidades que el equipo de psicología aún está diseñando. */
-export const UPCOMING_LAYERS: { label: string; color: string }[] = [
-  { label: layerLabel("api"), color: LAYERS.api.color },
-  { label: layerLabel("fork"), color: LAYERS.fork.color },
-  { label: "Transversales (Habilidades compuestas)", color: "#94A3BD" },
 ];
 
 export const timeSlots = [
@@ -153,8 +184,24 @@ export const timeSlots = [
   { label: "20:00", hour: 20, minute: 0 },
 ];
 
+/**
+ * Módulos que trajo el servidor. `moduleProgress` y `sessionEnd` los consultan
+ * antes que el catálogo del código: si no, uno desconocido usaría 5 sesiones
+ * y 45 minutos.
+ */
+let delServidor: readonly TrainingModule[] = [];
+
+export function fijarCatalogoServidor(modulos: readonly TrainingModule[] | null) {
+  delServidor = modulos ?? [];
+}
+
 export function findModule(id: string | null | undefined) {
-  return catalog.find((module) => module.id === id) ?? null;
+  if (!id) return null;
+  return (
+    delServidor.find((module) => module.id === id) ??
+    catalog.find((module) => module.id === id) ??
+    null
+  );
 }
 
 export function modulesInLayer(layer: Layer) {

@@ -1,0 +1,248 @@
+/* Panel principal y Mi módulo (tableros C y C2). */
+
+.fa-panel .fa-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fa-panel-proximo {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- tarjeta de lo que toca ahora ---------- */
+
+.fa-hoy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-left: 6px solid var(--ui-capa-runtime);
+}
+.fa-hoy--coral {
+  border-left-color: var(--ui-capa-firewall);
+}
+.fa-hoy--lima {
+  border-left-color: var(--ui-capa-merge);
+}
+.fa-hoy--amarillo {
+  border-left-color: var(--ui-capa-fork);
+}
+.fa-hoy--rojo {
+  border-left-color: var(--ui-peligro);
+}
+
+.fa-hoy-etiqueta {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ui-texto-2);
+}
+
+.fa-hoy-titulo {
+  margin: 0;
+  font-family: var(--fsh-font-display);
+  font-size: clamp(22px, 5vw, 28px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.fa-hoy p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.fa-hoy-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Aviso de los 10 minutos: arriba de todo. */
+.fa-hoy-aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--ui-capa-runtime);
+  color: var(--ui-capa-runtime-tinta);
+}
+.fa-hoy-aviso p {
+  margin: 0;
+}
+
+/* ---------- camino a la cima ---------- */
+
+.fa-camino {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fa-camino h2,
+.fa-camino p {
+  margin: 0;
+}
+
+.fa-camino-modulo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.fa-camino-pasos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fa-camino-pasos li {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--ui-borde-control);
+  background: var(--ui-tarjeta-suave);
+  color: var(--ui-texto-2);
+  font-weight: 800;
+}
+.fa-camino-pasos li.is-hecha {
+  border-color: var(--ui-capa-runtime-tinta);
+  background: var(--ui-capa-runtime);
+  color: var(--ui-capa-runtime-tinta);
+}
+
+/* ---------- accesos ---------- */
+
+.fa-panel-accesos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.fa-acceso {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+.fa-acceso:hover {
+  background: var(--ui-tarjeta-suave);
+}
+.fa-acceso:focus-visible,
+.fa-mi-modulo a:focus-visible {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 3px;
+}
+
+/* ---------- Mi módulo ---------- */
+
+.fa-mi-modulo-cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fa-mi-modulo-cabecera p,
+.fa-mi-modulo-cabecera h1 {
+  margin: 0;
+}
+
+.fa-mi-modulo section > h2 {
+  margin: 0 0 12px;
+}
+
+.fa-sesiones-modulo {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fa-sesiones-modulo li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+.fa-sesiones-modulo li + li {
+  border-top: 1px solid var(--ui-borde);
+}
+
+.fa-sesion-num {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--ui-relleno);
+  font-weight: 700;
+  font-size: 14px;
+}
+.fa-sesion-num.is-hecha {
+  background: var(--ui-capa-runtime);
+  color: var(--ui-capa-runtime-tinta);
+}
+
+.fa-sesion-texto {
+  flex: 1;
+  min-width: 140px;
+}
+
+/* El estado lleva texto; el color solo acompaña. */
+.fa-chip-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.fa-chip-estado--programada {
+  background: #ffe27a;
+  color: #4d3800;
+  box-shadow: inset 0 0 0 1px #d9a900;
+}
+.fa-chip-estado--iniciada {
+  background: #ffb066;
+  color: #4a2000;
+  box-shadow: inset 0 0 0 1px #e07a1f;
+}
+.fa-chip-estado--confirmada {
+  background: #a9ebcb;
+  color: #064d33;
+  box-shadow: inset 0 0 0 1px #3daf7e;
+}
+.fa-chip-estado--falta {
+  background: #f8b4ae;
+  color: #6b0f1a;
+  box-shadow: inset 0 0 0 1px #d0574f;
+}
+.fa-chip-estado--pendiente {
+  background: transparent;
+  color: var(--ui-texto-2);
+  border: 1px dashed var(--ui-borde-control);
+}
+
+.fa-quien {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.fa-quien p {
+  margin: 0;
+}

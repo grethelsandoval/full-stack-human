@@ -4,8 +4,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-01 · Entrar al sitio de pacientes
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `pacientes/servidor/acceso.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 1. Acceso
 - Relacionado: CP-M-02
@@ -17,8 +18,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-02 · Quién no puede entrar
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `pacientes/servidor/acceso.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 1. Acceso
 - Relacionado: CP-N-03, CP-N-22
@@ -30,8 +32,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-03 · Solo sus alumnos
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `pacientes/servidor/carpeta.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 1. Acceso
 - Relacionado: CP-M-35
@@ -43,8 +46,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-04 · Pierde el acceso al darla de baja
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `pacientes/servidor/acceso.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 1. Acceso
 - Relacionado: CP-N-06
@@ -69,8 +73,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-06 · Enlace vencido o ya usado
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Un enlace vencido o ya usado no abre la prueba
+- Prueba: `pacientes/servidor/enlaces.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 2. Pruebas psicológicas
 - Relacionado: CP-Q-05
@@ -78,7 +83,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 **Dado** un enlace de prueba vencido o ya respondido,
 **cuando** alguien lo abre,
-**entonces** no muestra preguntas ni respuestas e indica pedir uno nuevo a la psicóloga.
+**entonces** no muestra preguntas ni respuestas. Si venció, indica pedir uno nuevo a la psicóloga; si ya se respondió, indica que la psicóloga dará la devolución en las sesiones.
+
+Cada prueba se responde una sola vez (aprobado el 17/12/2026). Con las dos pruebas completas no se crea otro enlace. Si falta una, el enlace pide solo esa.
 
 ## CP-Q-07 · Ver los resultados
 
@@ -95,8 +102,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-08 · El alumno recibe la devolución en sesión
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `paginas/perfil.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 2. Pruebas psicológicas
 - Relacionado: CP-M-36, R-K-06
@@ -108,8 +116,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-09 · Carpeta del paciente
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `pacientes/src/paginas/carpeta.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 3. Carpeta del paciente
 - Relacionado: CP-B-07, CP-Q-07
@@ -121,8 +130,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-10 · Escribir una nota
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `pacientes/src/paginas/notas.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 3. Carpeta del paciente
 - Relacionado: CP-Q-09
@@ -134,8 +144,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-11 · Corregir una nota
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `pacientes/src/paginas/notas.test.tsx`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 3. Carpeta del paciente
 - Relacionado: CP-Q-10
@@ -147,8 +158,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-12 · Solo información del paciente
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa
+- Prueba: `pacientes/servidor/comun/esquema.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 4. Protección de los datos
 - Relacionado: CP-M-36, D-35
@@ -160,8 +172,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-13 · Qué sabe la app de las pruebas
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa el contrato entre los dos sitios; el envío se prueba al construir la sincronización
+- Prueba: `compartido/contrato.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 4. Protección de los datos
 - Relacionado: CP-M-36, R-M-06
@@ -173,8 +186,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-14 · Registro de accesos
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. El registro dice quién, cuándo y qué carpeta, sin el contenido clínico
+- Prueba: `servidor/accesos-pacientes.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 4. Protección de los datos
 - Relacionado: R-P-05
@@ -186,8 +200,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-15 · El sitio de pacientes no responde
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Con el guardado del check caído se avisa y siguen el panel, los módulos y las sesiones
+- Prueba: `paginas/check.test.tsx`, `src/cliente/check.test.ts`
 - Prioridad: media
 - Sección del recorrido: Pacientes 4. Protección de los datos
 - Relacionado: CP-B-07
@@ -212,8 +227,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 ## CP-Q-17 · Un alumno con dos psicólogas
 
-- Estado: por escribir
-- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Estado: automático
+- Resultado hoy: pasa. Las dos ven las pruebas y ninguna ve las notas de la otra
+- Prueba: `pacientes/servidor/notas.test.ts`
 - Prioridad: alta
 - Sección del recorrido: Pacientes 3. Carpeta del paciente
 - Relacionado: CP-Q-03, CP-Q-09, CP-Q-10

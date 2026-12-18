@@ -1,0 +1,146 @@
+.ad-profesionales {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 880px;
+}
+
+.ad-profesionales-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ad-profesionales-cabecera h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.ad-profesionales-cabecera p {
+  margin: 4px 0 0;
+  color: var(--ui-texto-2);
+}
+
+.ad-profesionales-acciones,
+.ad-prof-acciones,
+.ad-prof-dialogo-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ad-prof-dialogo-acciones {
+  justify-content: flex-end;
+}
+
+.ad-prof-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ad-prof {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid var(--ui-borde);
+  border-radius: 20px;
+  background: var(--ui-tarjeta);
+  color: var(--ui-texto);
+}
+
+.ad-prof-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.ad-prof h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+.ad-prof-correo {
+  margin: 4px 0 0;
+  color: var(--ui-texto-2);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.ad-prof-estado {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ad-prof-estado--activa {
+  background: #d7f5e9;
+  color: #05603f;
+}
+
+.ad-prof-estado--invitada {
+  background: #fff0c7;
+  color: #5c4300;
+}
+
+.ad-prof-estado--baja {
+  background: #efe6d4;
+  color: #4a4f5e;
+}
+
+.ad-prof-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ad-prof-form p,
+.ad-prof-pendientes p {
+  margin: 0;
+}
+
+.ad-prof-pendientes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ad-prof-pendientes li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--ui-tarjeta-suave);
+  overflow-wrap: anywhere;
+}
+
+.ad-prof-pendientes li p:last-child {
+  color: var(--ui-texto-2);
+}
+
+@media (max-width: 480px) {
+  .ad-prof {
+    padding: 16px;
+  }
+
+  .ad-profesionales-acciones > *,
+  .ad-prof-acciones > *,
+  .ad-prof-dialogo-acciones > * {
+    flex: 1 1 100%;
+  }
+}

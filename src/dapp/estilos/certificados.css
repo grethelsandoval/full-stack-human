@@ -1,0 +1,250 @@
+/* Mis certificados (tableros J y K). */
+
+.fa-certs .fa-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.fa-certs-centro {
+  align-items: center;
+  text-align: center;
+}
+
+.fa-certs-bloqueado {
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+.fa-certs-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 460px;
+}
+
+/* Lista */
+
+.fa-certs-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fa-certs-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px solid var(--ui-borde);
+  background: var(--ui-tarjeta-suave);
+}
+.fa-certs-fila-texto {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.fa-certs-fila-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+}
+.fa-certs-barras {
+  display: flex;
+  gap: 6px;
+}
+.fa-certs-barras > span {
+  flex: 0 1 52px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--ui-borde);
+}
+.fa-certs-barras > span.is-hecha {
+  background: #079669;
+}
+.fa-certs-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.fa-certs-pie p {
+  flex: 1 1 200px;
+  max-width: 480px;
+}
+
+/* Certificado */
+
+.fa-certs-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.fa-certs-estado {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.fa-certs-estado.is-valido {
+  background: #d7f5e9;
+  color: #05603f;
+}
+.fa-certs-estado.is-anulado {
+  background: #fde2e2;
+  color: #9b1c2c;
+}
+
+.fa-certs-cuerpo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.fa-certs-documento {
+  position: relative;
+  flex: 1 1 320px;
+  max-width: 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 28px 24px 24px;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--ui-borde);
+  background: var(--ui-tarjeta, #fff);
+  color: var(--ui-texto);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.fa-certs-documento.is-anulado {
+  opacity: 0.6;
+}
+.fa-certs-franja {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--ui-capa-runtime) 20%,
+    var(--ui-capa-api) 20% 40%,
+    var(--ui-capa-merge) 40% 60%,
+    var(--ui-capa-firewall) 60% 80%,
+    var(--ui-capa-fork) 80%
+  );
+}
+.fa-certs-doc-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.fa-certs-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.fa-certs-tipo {
+  color: #c2410c;
+}
+.fa-certs-nombre {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(26px, 6vw, 36px);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.fa-certs-habilidad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+}
+.fa-certs-datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px 20px;
+  margin: 16px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--ui-borde);
+}
+.fa-certs-datos .fa-kv {
+  font-size: 14px;
+}
+.fa-certs-sello {
+  align-self: flex-end;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border: 2px dashed #079669;
+  border-radius: 999px;
+  color: #05603f;
+  font-family: var(--font-mono, monospace);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fa-certs-acciones {
+  flex: 0 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.fa-certs-copiado:empty {
+  display: none;
+}
+.fa-certs-copiado {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #d7f5e9;
+  color: #05603f;
+}
+
+@media (max-width: 600px) {
+  .fa-certs-acciones {
+    flex-basis: 100%;
+  }
+}
+
+/* PDF: solo el certificado, en una página. */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+  .fa-certs .fa-page {
+    padding: 0;
+  }
+  .fa-certs-cuerpo {
+    display: block;
+  }
+  .fa-certs-documento {
+    max-width: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none;
+  }
+}

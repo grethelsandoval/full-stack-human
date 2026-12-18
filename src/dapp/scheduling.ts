@@ -1,3 +1,10 @@
+import {
+  HORAS_PARA_REPONER,
+  puedeReprogramar,
+  type Reprogramacion,
+} from "../dominio/faltas";
+import type { Booking } from "./bookings";
+
 export function isSelectableDay(day: Date, today: Date) {
   const start = new Date(today);
   start.setHours(0, 0, 0, 0);
@@ -83,4 +90,88 @@ export function offsetLabel(date: Date, timeZone?: string) {
   } catch {
     return "";
   }
+}
+
+/* ---------- cambiar la fecha ---------- */
+
+/** Pasado este margen sin que la profesional la inicie, la sesión no se realizó. */
+const MARGEN_INICIO_MS = 5 * 60_000;
+const HORA_MS = 3_600_000;
+
+export type ReglaCambio =
+  | Reprogramacion
+  | { puede: false; cuentaComoFalta: false; motivo: "sin_pago" };
+
+export interface SituacionCambio {
+  regla: ReglaCambio;
+  /** La profesional no la inició a tiempo: el cambio no cuenta como falta. */
+  noIniciada: boolean;
+  /** Si faltó y aún no la repuso, hasta cuándo puede elegir otro horario. */
+  reponerHasta: Date | null;
+}
+
+/**
+ * Qué puede hacer el builder con la fecha de una sesión, según las reglas de
+ * faltas. Solo se cambia una sesión pagada y sin confirmar.
+ */
+export function situacionCambio(booking: Booking, now: Date): SituacionCambio {
+  const iniciaEn = new Date(booking.sessionAt);
+  const faltaEn = booking.studentAbsentAt
+    ? new Date(booking.studentAbsentAt)
+    : null;
+  const noIniciada =
+    booking.status === "funded" &&
+    !booking.psychologistMarkedAt &&
+    !faltaEn &&
+    now.getTime() > iniciaEn.getTime() + MARGEN_INICIO_MS;
+  const reponerHasta = faltaEn
+    ? new Date(faltaEn.getTime() + HORAS_PARA_REPONER * HORA_MS)
+    : null;
+  if (booking.status !== "funded") {
+    return {
+      regla: { puede: false, cuentaComoFalta: false, motivo: "sin_pago" },
+      noIniciada,
+      reponerHasta,
+    };
+  }
+  const regla = puedeReprogramar({
+    iniciaEn,
+    ahora: now,
+    // La falta registrada ya cuenta aunque el dato no traiga el total.
+    faltas: Math.max(booking.absences ?? 0, faltaEn ? 1 : 0),
+    noIniciada,
+    faltaEn,
+  });
+  return { regla, noIniciada, reponerHasta };
+}
+
+export const reglaReprogramar = (booking: Booking, now: Date) =>
+  situacionCambio(booking, now).regla;
+
+/**
+ * La sesión con su nueva fecha. Con menos de 24 h suma la falta; al reponer
+ * una falta o una sesión no iniciada, borra las marcas de la fecha anterior.
+ * El pago no cambia.
+ */
+export function aplicarReprogramacion(
+  booking: Booking,
+  sessionAt: Date,
+  timezone: string,
+  now: Date,
+): Booking {
+  const { regla, noIniciada } = situacionCambio(booking, now);
+  if (!regla.puede) throw new Error("Esta sesión ya no se puede reprogramar.");
+  const nueva: Booking = {
+    ...booking,
+    sessionAt: sessionAt.toISOString(),
+    timezone,
+    absences: (booking.absences ?? 0) + (regla.cuentaComoFalta ? 1 : 0),
+  };
+  if (booking.studentAbsentAt)
+    nueva.absences = Math.max(nueva.absences ?? 0, 1);
+  if (noIniciada || booking.studentAbsentAt) {
+    delete nueva.psychologistMarkedAt;
+    delete nueva.studentAbsentAt;
+  }
+  return nueva;
 }

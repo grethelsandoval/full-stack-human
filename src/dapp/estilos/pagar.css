@@ -1,0 +1,206 @@
+/* Pagar la sesión o el módulo (tablero G). */
+
+.fa-pagar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 8px 16px 32px;
+}
+
+.fa-pagar-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.fa-pagar-pasos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fa-pagar-pasos li {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--ui-relleno);
+  color: var(--ui-texto-2);
+  font-size: 13px;
+}
+
+.fa-pagar-pasos li[aria-current="step"] {
+  background: var(--ui-seleccion);
+  color: var(--ui-seleccion-texto);
+  font-weight: 700;
+}
+
+.fa-pagar h1,
+.fa-pagar h2 {
+  margin: 0;
+  font-family: var(--font-display, "Bricolage Grotesque", sans-serif);
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+
+.fa-pagar p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.fa-pagar-cuidado,
+.fa-pagar-opciones,
+.fa-pagar-medios {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.fa-pagar-cuidado {
+  grid-template-columns: 1fr;
+}
+
+.fa-pagar-paso,
+.fa-pagar-opcion,
+.fa-pagar-medio {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 44px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--ui-borde);
+  background: var(--ui-tarjeta);
+  color: var(--ui-texto);
+  text-align: left;
+  line-height: 1.4;
+}
+
+.fa-pagar-opcion,
+.fa-pagar-medio,
+.fa-pagar-monedas button {
+  cursor: pointer;
+  font: inherit;
+}
+
+.fa-pagar-opcion[aria-pressed="true"],
+.fa-pagar-medio[aria-pressed="true"],
+.fa-pagar-monedas button[aria-pressed="true"] {
+  border: 2px solid var(--ui-principal);
+  background: var(--ui-tarjeta);
+}
+
+.fa-pagar-opcion span,
+.fa-pagar-medio span,
+.fa-pagar-paso span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fa-pagar-monedas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fa-pagar-monedas button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--ui-borde-control);
+  background: var(--ui-tarjeta);
+  color: var(--ui-texto);
+  font-weight: 600;
+}
+
+.fa-pagar-numero {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ui-seleccion);
+  color: var(--ui-seleccion-texto);
+  font-weight: 800;
+}
+
+.fa-pagar-resumen,
+.fa-pagar-tarjeta {
+  min-width: 0;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid var(--ui-borde);
+  background: var(--ui-tarjeta);
+}
+
+.fa-pagar-resumen dl,
+.fa-pagar-tarjeta dl {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+  gap: 8px 12px;
+  margin: 8px 0 0;
+}
+
+.fa-pagar-resumen dt,
+.fa-pagar-tarjeta dt {
+  color: var(--ui-texto-3);
+}
+
+.fa-pagar-resumen dd,
+.fa-pagar-tarjeta dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.fa-pagar-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fa-pagar-nota {
+  color: var(--ui-texto-2);
+}
+
+.fa-pagar button:focus-visible {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 2px;
+}
+
+@media (min-width: 800px) {
+  .fa-pagar-cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+    align-items: start;
+  }
+
+  .fa-pagar-resumen {
+    order: 2;
+  }
+
+  .fa-pagar-cuidado {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fa-pagar,
+  .fa-pagar * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
