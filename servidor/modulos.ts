@@ -11,6 +11,7 @@ import * as datosPersonales from "./datos-personales.rutas.ts";
 import * as disponibilidad from "./disponibilidad.rutas.ts";
 import * as empresas from "./empresas.rutas.ts";
 import * as fichaBuilder from "./ficha-builder.rutas.ts";
+import * as fondosPrueba from "./fondos-prueba.rutas.ts";
 import * as historial from "./historial.rutas.ts";
 import * as metricas from "./metricas.rutas.ts";
 import * as modulosProfesional from "./modulos-profesional.rutas.ts";
@@ -38,6 +39,7 @@ const modulos = [
   disponibilidad,
   empresas,
   fichaBuilder,
+  fondosPrueba,
   historial,
   metricas,
   modulosProfesional,

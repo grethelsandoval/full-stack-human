@@ -7,6 +7,7 @@ import {
   total as totalDe,
 } from "../../dominio/pagos";
 import { Boton } from "../../ui";
+import { FondosDePrueba } from "../paginas/fondos-prueba";
 import { formatShort } from "../scheduling";
 import { TopBar } from "../ui";
 import "../estilos/pagar.css";
@@ -188,6 +189,7 @@ export default function Payment({
           </>
         )}
       </dl>
+      <FondosDePrueba />
     </section>
   );
 
