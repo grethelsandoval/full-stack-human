@@ -55,8 +55,11 @@ export interface Escrow {
   consultar(contratoId: string): Promise<ContratoEscrow | null>;
   liberar(contratoId: string): Promise<ContratoEscrow>;
   disputar(contratoId: string): Promise<ContratoEscrow>;
-  /** Cierra la disputa y deja el fondeo de vuelta en quien pagó. */
-  resolver(contratoId: string): Promise<ContratoEscrow>;
+  /**
+   * Cierra la disputa y deja el fondeo de vuelta en quien pagó. `pagador` es su
+   * billetera según la base, por si esta instancia no desplegó el contrato.
+   */
+  resolver(contratoId: string, pagador?: string): Promise<ContratoEscrow>;
 }
 
 /** `fallo` lanza y no cambia el estado. Sin nada programado, la operación sale bien. */

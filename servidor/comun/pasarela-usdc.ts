@@ -69,18 +69,26 @@ export function pasarelaUsdc({ escrow, red, activo }: DependenciasUsdc): Pasarel
       return publicada(contrato.id, "pendiente", firmar);
     },
 
-    async consultar(clave) {
+    async consultar(clave, cobroId) {
       const guardado = porClave.get(clave);
-      if (!guardado) return null;
-      const contrato = await escrow.consultar(guardado.id);
-      if (!contrato) return null;
+      const id = guardado?.id ?? cobroId;
+      if (!id) return null;
+      const contrato = await escrow.consultar(id);
+      if (!contrato) {
+        // Hay un contrato guardado y no se pudo leer: no es «nunca llegó».
+        if (cobroId) throw new Error("No se pudo leer el escrow guardado.");
+        return null;
+      }
       if (cobrado(contrato)) return publicada(contrato.id, "hecha");
-      return publicada(contrato.id, "pendiente", guardado.firmar);
+      return publicada(contrato.id, "pendiente", guardado?.firmar);
     },
 
     async liberar(datos) {
       const id = idDe(datos);
       if (!id) throw new Error("No hay un cobro con esa clave.");
+      // Un intento anterior pudo liberar y perder la respuesta.
+      const previo = await escrow.consultar(id);
+      if (previo?.estado === "liberado") return publicada(id, "hecha");
       const contrato = await escrow.liberar(id);
       return publicada(contrato.id, "hecha");
     },
@@ -88,8 +96,11 @@ export function pasarelaUsdc({ escrow, red, activo }: DependenciasUsdc): Pasarel
     async devolver(datos) {
       const id = idDe(datos);
       if (!id) throw new Error("No hay un cobro con esa clave.");
-      await escrow.disputar(id);
-      const contrato = await escrow.resolver(id);
+      // Sigue desde donde quedó el intento anterior.
+      const previo = await escrow.consultar(id);
+      if (previo?.estado === "resuelto") return publicada(id, "hecha");
+      if (previo?.estado !== "en_disputa") await escrow.disputar(id);
+      const contrato = await escrow.resolver(id, datos.pagador);
       return publicada(contrato.id, "hecha");
     },
   };

@@ -344,6 +344,38 @@ describe("pagar una sesión en USDC", () => {
     expect(estadoDe(reciente.sesionId)).toBe("retenida");
   });
 
+  it("no vence un pago de más de 24 h si no se puede leer su escrow", async () => {
+    const p = await preparar();
+    const trabajo = trabajos.find((t) => t.nombre === "revisar-pagos-usdc");
+    p.base.contexto.pasarela.programar("pendiente");
+    const { sesionId } = await reservarYpagar(p, { clave: "usdc-sin-lectura" });
+    await p.db.consultar("update pagos set creado_en = $1", [
+      new Date(Date.parse(AHORA) - 25 * HORA).toISOString(),
+    ]);
+    const [antes] = await pagosDe(p.db);
+    const pedidos: unknown[] = [];
+    const real = p.base.contexto.pasarela;
+
+    await trabajo!.ejecutar({
+      ...p.base.contexto,
+      pasarela: {
+        ...real,
+        async consultar(clave, cobroId) {
+          pedidos.push([clave, cobroId]);
+          throw new Error("No se pudo leer el escrow guardado.");
+        },
+      },
+    });
+
+    expect(pedidos).toEqual([["usdc-sin-lectura", antes.escrow]]);
+    expect((await pagosDe(p.db))[0].estado).toBe("creado");
+    const [sesion] = await p.db.consultar<{ estado: string }>(
+      "select estado from sesiones where id = $1",
+      [sesionId],
+    );
+    expect(sesion.estado).toBe("retenida");
+  });
+
   it("la sesión confirmada se libera por la pasarela con la clave del pago", async () => {
     const p = await preparar();
     p.base.contexto.pasarela.programar("pendiente");

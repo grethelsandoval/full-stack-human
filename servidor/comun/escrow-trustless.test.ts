@@ -307,4 +307,59 @@ describe("escrow de Trustless Work", () => {
       llamadas.filter((llamada) => llamada.url.includes("/helper/send-transaction")),
     ).toHaveLength(1);
   });
+
+  it("otra instancia resuelve la disputa con la billetera que guarda la base", async () => {
+    const xdr = xdrSinFirmar(resolutor.publicKey());
+    const { llamadas, escrow } = montar((url) => {
+      if (url.includes("/helper/get-escrow-by-contract-ids")) {
+        return json([
+          {
+            contractId: "CCONTRATO",
+            engagementId: "pago-frio",
+            amount: 3,
+            balance: 3,
+            flags: { disputed: true },
+          },
+        ]);
+      }
+      if (url.includes("/resolve-dispute")) {
+        return json({ status: "SUCCESS", unsignedTransaction: xdr });
+      }
+      if (url.includes("/helper/send-transaction")) {
+        return json({ status: "SUCCESS" });
+      }
+      return json({ message: "no" }, 404);
+    });
+
+    await escrow.resolver("CCONTRATO", pagador);
+
+    const resolucion = llamadas.find((l) => l.url.includes("/resolve-dispute"));
+    expect(JSON.parse(resolucion?.body ?? "{}").distributions).toEqual([
+      { address: pagador, amount: 3 },
+    ]);
+  });
+
+  it("libera aunque un intento anterior ya dejó la sesión aprobada", async () => {
+    const xdr = xdrSinFirmar(plataforma.publicKey());
+    const { llamadas, escrow } = montar((url) => {
+      if (url.includes("/helper/get-escrow-by-contract-ids")) {
+        return json([
+          { contractId: "CCONTRATO", engagementId: "pago-a", amount: 3, balance: 3 },
+        ]);
+      }
+      if (url.includes("/approve-milestone")) {
+        return json({ message: "already approved" }, 400);
+      }
+      if (url.includes("/release-funds")) {
+        return json({ status: "SUCCESS", unsignedTransaction: xdr });
+      }
+      if (url.includes("/helper/send-transaction")) {
+        return json({ status: "SUCCESS" });
+      }
+      return json({ message: "no" }, 404);
+    });
+
+    expect((await escrow.liberar("CCONTRATO")).estado).toBe("liberado");
+    expect(llamadas.some((l) => l.url.includes("/release-funds"))).toBe(true);
+  });
 });

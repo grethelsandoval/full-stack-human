@@ -129,4 +129,64 @@ describe("pasarela USDC", () => {
     expect(otra.id).toBe(yaDesplegado?.id);
     expect(reintento.estado).toBe("pendiente");
   });
+
+  it("otra instancia del servidor ve el fondeo con el id guardado", async () => {
+    const escrow = escrowSimulado();
+    const red = redSimulada();
+    await lista(red, destino);
+    const cobro = await pasarelaUsdc({ escrow, red, activo }).cobrar(
+      datos("pago-frio"),
+    );
+    const otra = pasarelaUsdc({ escrow, red, activo });
+
+    expect(await otra.consultar("pago-frio", cobro.id)).toEqual({
+      id: cobro.id,
+      estado: "pendiente",
+    });
+    await escrow.fondear(cobro.id);
+    expect(await otra.consultar("pago-frio", cobro.id)).toEqual({
+      id: cobro.id,
+      estado: "hecha",
+    });
+    // Un contrato guardado que no se puede leer no cuenta como «nunca llegó».
+    await expect(otra.consultar("pago-x", "escrow_perdido")).rejects.toThrow();
+  });
+
+  it("una devolución cortada termina al reintentar, sin otra disputa", async () => {
+    const escrow = escrowSimulado();
+    const red = redSimulada();
+    await lista(red, destino);
+    const cobro = await pasarelaUsdc({ escrow, red, activo }).cobrar(
+      datos("pago-corte-dev"),
+    );
+    await escrow.fondear(cobro.id);
+    escrow.programar("ok", "fallo");
+    const devolver = () =>
+      pasarelaUsdc({ escrow, red, activo }).devolver({
+        ...datos("devolucion-1"),
+        cobroId: cobro.id,
+      });
+
+    await expect(devolver()).rejects.toThrow(/sin conexión/);
+    expect((await escrow.consultar(cobro.id))?.estado).toBe("en_disputa");
+    expect((await devolver()).estado).toBe("hecha");
+    expect((await devolver()).estado).toBe("hecha");
+    expect((await escrow.consultar(cobro.id))?.estado).toBe("resuelto");
+  });
+
+  it("repetir una liberación ya hecha responde hecha", async () => {
+    const escrow = escrowSimulado();
+    const red = redSimulada();
+    await lista(red, destino);
+    const pasarela = pasarelaUsdc({ escrow, red, activo });
+    const cobro = await pasarela.cobrar(datos("pago-rep"));
+    await escrow.fondear(cobro.id);
+    const pedido = {
+      ...datos("liberacion-1"),
+      cobroId: cobro.id,
+      profesionalId: "pro-1",
+    };
+    await pasarela.liberar(pedido);
+    expect((await pasarela.liberar(pedido)).estado).toBe("hecha");
+  });
 });

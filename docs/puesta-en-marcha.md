@@ -18,6 +18,12 @@ Los precios cambian. Antes de crear algo de pago, confirma el plan y el costo en
 
 El botón de Google de pacientes no tiene una línea de precio propia en esta guía. Si Google pide una cuenta de facturación, la decisión está en esa página. Pollar y Trustless Work, en este build, se usan en testnet: confirma el plan en las páginas de la tabla.
 
+## Versión de prueba
+
+La primera publicación es una prueba: los pagos usan USDC de testnet, que no vale dinero, y no entran pacientes reales. Todavía no cobra en bolivianos ni en pesos argentinos (D-59): falta elegir el proveedor.
+
+El sitio que hoy muestra la demo es el proyecto de Vercel `fullstackhuman-app`. Para conservar su dirección, usa `--app=fullstackhuman-app` y `--app-url=https://fullstackhuman-app.vercel.app` donde los ejemplos dicen `fsh-app`. Con otro nombre, el script crea un proyecto nuevo.
+
 ## Ruta rápida, desde otra computadora
 
 Cuatro scripts hacen la parte repetitiva. Lo que pide una cuenta (crear las bases, Google, Pollar, Trustless Work y el segundo paso) sigue siendo a mano: pasos 1 y 3 a 6.
@@ -299,6 +305,13 @@ Después:
 
 1. Entra con Google, por Pollar, la persona de administración del paso 8. Llega al panel de administración.
 2. En Vercel, `VITE_SERVIDOR` vale `si`. El comando del paso 11 no lee esa pantalla: si lo corres en tu computador, seguirá marcando lo que ahí no esté exportado.
+
+3. Recorre un pago completo con cuentas de prueba, antes de invitar a nadie:
+   - una sesión pagada y confirmada: el pago queda liberado y llega a la profesional;
+   - una sesión pagada, reportada y resuelta con «devolver»: el USDC de prueba vuelve al builder;
+   - un pago que el builder firma y cierra la página: en un minuto o dos queda protegido.
+
+   Si una liberación o una devolución falla, la tarea de cada minuto la reintenta desde donde quedó. `node scripts/stellar.mjs escrow ver` y el contrato muestran en qué estado está.
 
 ## 13. Copias de seguridad
 

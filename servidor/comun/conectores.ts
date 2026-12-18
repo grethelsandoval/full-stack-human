@@ -35,8 +35,11 @@ interface Importe {
 
 export interface Pasarela {
   cobrar(datos: Importe): Promise<Operacion>;
-  /** Estado de una operación por su clave, o `null` si nunca llegó. */
-  consultar(clave: string): Promise<Operacion | null>;
+  /**
+   * Estado de una operación por su clave, o `null` si nunca llegó. `cobroId` es
+   * el id ya guardado en la base: otra instancia del servidor no recuerda la clave.
+   */
+  consultar(clave: string, cobroId?: string | null): Promise<Operacion | null>;
   /** Entrega a la profesional dinero de un cobro protegido. */
   liberar(
     datos: Importe & { cobroId: string; profesionalId: string },

@@ -54,8 +54,8 @@ function compuesta(usdc: Pasarela, resto: Pasarela): Pasarela {
   const esUsdc = (moneda: string) => moneda === "USDC";
   return {
     cobrar: (datos) => (esUsdc(datos.moneda) ? usdc.cobrar(datos) : resto.cobrar(datos)),
-    async consultar(clave) {
-      const deUsdc = await usdc.consultar(clave);
+    async consultar(clave, cobroId) {
+      const deUsdc = await usdc.consultar(clave, cobroId);
       return deUsdc ?? resto.consultar(clave);
     },
     liberar: (datos) =>

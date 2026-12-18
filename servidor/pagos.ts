@@ -666,8 +666,9 @@ export async function revisarPagosUsdc(ctx: Contexto) {
   for (const pago of filas) {
     let operacion: Operacion | null;
     try {
-      operacion = await ctx.pasarela.consultar(pago.clave);
+      operacion = await ctx.pasarela.consultar(pago.clave, pago.escrow);
     } catch {
+      // Sin saber si se fondeó, no se vence: podría haber dinero retenido.
       continue;
     }
     if (operacion?.estado === "hecha") {
@@ -713,11 +714,15 @@ async function sincronizar(ctx: Quien, pago: Fila, sesionId: string) {
 /** `consultar` primero: repetir la clave no mueve el dinero otra vez. */
 async function cobrarOConsultar(ctx: Quien, pago: Fila): Promise<Operacion | null> {
   try {
-    const previa = await ctx.pasarela.consultar(pago.clave);
-    if (previa) return previa;
+    const previa = await ctx.pasarela.consultar(pago.clave, pago.escrow);
+    // En otra instancia falta la transacción a firmar: `cobrar` la prepara
+    // otra vez sobre el mismo contrato.
+    const faltaFirmar =
+      pago.moneda === "USDC" && previa?.estado === "pendiente" && !previa.firmar;
+    if (previa && !faltaFirmar) return previa;
   } catch {
     try {
-      return await ctx.pasarela.consultar(pago.clave);
+      return await ctx.pasarela.consultar(pago.clave, pago.escrow);
     } catch {
       return null;
     }
@@ -728,7 +733,7 @@ async function cobrarOConsultar(ctx: Quien, pago: Fila): Promise<Operacion | nul
   } catch (error) {
     if (error instanceof ErrorApi) throw error;
     try {
-      return await ctx.pasarela.consultar(pago.clave);
+      return await ctx.pasarela.consultar(pago.clave, pago.escrow);
     } catch {
       return null;
     }

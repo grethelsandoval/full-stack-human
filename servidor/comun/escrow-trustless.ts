@@ -317,11 +317,16 @@ export function escrowTrustless(opciones: OpcionesEscrow = {}): Escrow {
       const actual = await exigir(contratoId);
       if (actual.estado !== "fondeado") fallar("El escrow no tiene fondos.");
       const publico = plataforma.publicKey();
-      await firmarYEnviar(
-        "/escrow/single-release/approve-milestone",
-        { contractId: contratoId, milestoneIndex: "0", approver: publico },
-        secretoPlataforma,
-      );
+      try {
+        await firmarYEnviar(
+          "/escrow/single-release/approve-milestone",
+          { contractId: contratoId, milestoneIndex: "0", approver: publico },
+          secretoPlataforma,
+        );
+      } catch {
+        // Un intento anterior pudo dejarlo aprobado. Si no lo está, el contrato
+        // rechaza la liberación de abajo y no se mueve nada.
+      }
       await firmarYEnviar(
         "/escrow/single-release/release-funds",
         { contractId: contratoId, releaseSigner: publico },
@@ -341,11 +346,11 @@ export function escrowTrustless(opciones: OpcionesEscrow = {}): Escrow {
       return fijar(contratoId, "en_disputa");
     },
 
-    async resolver(contratoId) {
+    async resolver(contratoId, pagador) {
       const actual = await exigir(contratoId);
       if (actual.estado !== "en_disputa") fallar("El escrow no está en disputa.");
       const guardado = porId.get(contratoId);
-      const destino = guardado?.pedido.pagador || actual.pagador;
+      const destino = guardado?.pedido.pagador || actual.pagador || pagador;
       if (!destino) fallar("No hay un escrow con ese contrato.");
       await firmarYEnviar(
         "/escrow/single-release/resolve-dispute",

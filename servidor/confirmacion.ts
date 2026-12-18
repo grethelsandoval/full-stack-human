@@ -295,12 +295,15 @@ export async function procesarLiberaciones(
         referencia: string | null;
         clave_pago: string;
         profesional_id: string;
+        pagador: string | null;
       }
     >(
-      `select l.*, p.referencia, p.clave as clave_pago, s.profesional_id
+      `select l.*, p.referencia, p.clave as clave_pago, s.profesional_id,
+              c.billetera as pagador
        from liberaciones l
        join pagos p on p.id = l.pago_id
        join sesiones s on s.id = l.sesion_id
+       left join cuentas_pollar c on c.persona_id = p.persona_id
        where l.id = $1 and l.estado <> 'liberada'`,
       [id],
     );
@@ -320,6 +323,9 @@ export async function procesarLiberaciones(
               monto: fila.monto,
               moneda: fila.moneda,
               cobroId,
+              ...(fila.moneda === "USDC" && fila.pagador
+                ? { pagador: fila.pagador }
+                : {}),
             })
           : await pasarela.liberar({
               clave: `liberacion-${fila.id}`,
