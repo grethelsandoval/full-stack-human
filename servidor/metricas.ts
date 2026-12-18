@@ -28,7 +28,8 @@ export interface Cifras {
   checkCompleto: number;
   inscritos: number;
   tomandoModulos: number;
-  dinero: Record<Currency, DineroMoneda>;
+  /** USDC no se suma con bolivianos ni pesos. */
+  dinero: Record<Currency | "USDC", DineroMoneda>;
   faltas: number;
   modulosAbandonados: number;
   certificados: number;
@@ -71,7 +72,7 @@ interface FilaLiberacion {
 const iso = (fecha: Date | string) =>
   (fecha instanceof Date ? fecha : new Date(fecha)).toISOString();
 
-function esMoneda(valor: string): valor is Currency {
+function esFiat(valor: string): valor is Currency {
   return valor === "BOB" || valor === "ARS";
 }
 
@@ -173,20 +174,26 @@ export async function verMetricas(
   }
 
   const payments: Payment[] = [];
+  // `activity` only knows BOB and ARS. USDC uses that same split in its own
+  // call, labeled as BOB so the amounts stay out of the fiat totals.
+  const pagosUsdc: Payment[] = [];
   for (const pago of pagos) {
-    if (!esMoneda(pago.moneda)) continue;
     const releases = porPago.get(pago.id) ?? [];
     const liberado = releases.reduce((suma, item) => suma + item.amount, 0);
     const devueltoEnFilas = devueltoPorPago.get(pago.id) ?? 0;
     const devueltoPorEstado =
       pago.estado === "devuelto" ? Math.max(0, pago.monto - liberado) : 0;
-    payments.push({
+    const item = {
       paidAt: iso(pago.creado_en),
-      currency: pago.moneda,
       amount: pago.monto,
       releases,
       refunded: Math.max(devueltoEnFilas, devueltoPorEstado),
-    });
+    };
+    if (pago.moneda === "USDC") {
+      pagosUsdc.push({ ...item, currency: "BOB" });
+    } else if (esFiat(pago.moneda)) {
+      payments.push({ ...item, currency: pago.moneda });
+    }
   }
 
   const sessions = sesiones.map(aSesion);
@@ -226,6 +233,10 @@ export async function verMetricas(
     },
     rango,
   );
+  const usdc = activity(
+    { payments: pagosUsdc, absences: [], enrollments: [], certificates: 0 },
+    rango,
+  ).money.BOB;
 
   return {
     desde: rango.from ?? null,
@@ -244,6 +255,7 @@ export async function verMetricas(
         protegido: movimiento.money.ARS.held,
         liberado: movimiento.money.ARS.released,
       },
+      USDC: { protegido: usdc.held, liberado: usdc.released },
     },
     faltas: movimiento.absences,
     modulosAbandonados: movimiento.abandonedModules,

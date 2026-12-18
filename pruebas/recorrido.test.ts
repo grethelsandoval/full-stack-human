@@ -831,6 +831,7 @@ describe("recorrido completo de las cuatro partes", () => {
     expect(metricas.dinero).toEqual({
       BOB: { protegido: bob.protegido, liberado: bob.liberado },
       ARS: { protegido: ars.protegido, liberado: ars.liberado },
+      USDC: { protegido: 0, liberado: 0 },
     });
     expect(metricas.certificados).toBe(1);
     expect(metricas.modulosAbandonados).toBe(1);

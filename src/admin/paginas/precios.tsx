@@ -24,8 +24,16 @@ interface ProfesionalVista {
   actualizadoEn: string | null;
 }
 
+interface ComisionVista {
+  porcentaje: number | null;
+  actualizadoEn: string | null;
+}
+
 interface Vista {
   monedas: MonedaVista[];
+  /** USDC va aparte: la lista de bolivianos y pesos no cambia. */
+  usdc: MonedaVista;
+  comision: ComisionVista;
   profesional: ProfesionalVista;
 }
 
@@ -35,8 +43,6 @@ type Edicion =
 
 type Resultado = { tono: "ok" | "error"; texto: string };
 
-// USDC ya es una moneda del dominio. Esta pantalla sigue mostrando solo las
-// que devuelve el servidor (hoy, bolivianos y pesos).
 const NOMBRE: Record<Moneda, string> = {
   BOB: "Bolivianos (Bs)",
   ARS: "Pesos argentinos (ARS)",
@@ -53,6 +59,9 @@ const EN_PALABRAS: Record<Moneda, string> = {
 
 const INESPERADO = "No pudimos guardar el cambio. Inténtalo otra vez.";
 
+const AYUDA_COMISION =
+  "La profesional recibe el resto del pago de cada sesión en USDC.";
+
 const PAUSA =
   "Los builders ven «Los pagos están en pausa» y no se les cobra nada.";
 
@@ -64,6 +73,10 @@ function textoProfesional(centavos: number | null) {
   return centavos === null
     ? "Por definir"
     : formatear({ centavos, moneda: "BOB" });
+}
+
+function textoComision(porcentaje: number | null) {
+  return porcentaje === null ? "" : String(porcentaje).replace(".", ",");
 }
 
 const mensajeDe = (error: unknown) =>
@@ -146,12 +159,21 @@ export default function Precios({ pedir }: PropsPagina) {
             setEdicion({ tipo: "precio", moneda });
           }}
           onActivar={(moneda) => void alActivar(moneda)}
+          pedir={pedir}
           onCambiarMonto={() => {
             setResultado(null);
             setEdicion({
               tipo: "profesional",
               profesional: datos.datos.profesional,
             });
+          }}
+          onComisionGuardada={(texto) => {
+            setResultado({ tono: "ok", texto });
+            datos.recargar();
+          }}
+          onRechazo={(texto) => {
+            setResultado({ tono: "error", texto });
+            datos.recargar();
           }}
         />
       )}
@@ -180,18 +202,25 @@ function Contenido({
   vista,
   errorMoneda,
   ocupado,
+  pedir,
   onCambiarPrecio,
   onActivar,
   onCambiarMonto,
+  onComisionGuardada,
+  onRechazo,
 }: {
   vista: Vista;
   errorMoneda: { moneda: Moneda; texto: string } | null;
   ocupado: Moneda | null;
+  pedir: PropsPagina["pedir"];
   onCambiarPrecio: (moneda: MonedaVista) => void;
   onActivar: (moneda: MonedaVista) => void;
   onCambiarMonto: () => void;
+  onComisionGuardada: (texto: string) => void;
+  onRechazo: (texto: string) => void;
 }) {
-  const algunaActiva = vista.monedas.some((moneda) => moneda.activa);
+  const monedas = [...vista.monedas, vista.usdc];
+  const algunaActiva = monedas.some((moneda) => moneda.activa);
   const profesional = textoProfesional(vista.profesional.centavos);
   return (
     <>
@@ -201,7 +230,7 @@ function Contenido({
         </p>
       )}
       <div className="ad-precios-monedas">
-        {vista.monedas.map((moneda) => {
+        {monedas.map((moneda) => {
           const tituloId = `precio-${moneda.moneda}`;
           const error =
             errorMoneda?.moneda === moneda.moneda ? errorMoneda.texto : null;
@@ -252,6 +281,12 @@ function Contenido({
           );
         })}
       </div>
+      <FormularioComision
+        comision={vista.comision}
+        pedir={pedir}
+        onGuardado={onComisionGuardada}
+        onRechazo={onRechazo}
+      />
       <section className="ad-precios-profesional" aria-labelledby="precio-prof">
         <h3 id="precio-prof">Lo que recibe la profesional</h3>
         <div className="ad-precios-profesional-fila">
@@ -278,6 +313,77 @@ function Contenido({
         precio y su moneda.
       </p>
     </>
+  );
+}
+
+function FormularioComision({
+  comision,
+  pedir,
+  onGuardado,
+  onRechazo,
+}: {
+  comision: ComisionVista;
+  pedir: PropsPagina["pedir"];
+  onGuardado: (texto: string) => void;
+  onRechazo: (texto: string) => void;
+}) {
+  const [texto, setTexto] = useState(textoComision(comision.porcentaje));
+  const [error, setError] = useState<string | null>(null);
+  const [enviando, setEnviando] = useState(false);
+
+  async function confirmar(evento: FormEvent) {
+    evento.preventDefault();
+    setEnviando(true);
+    try {
+      await pedir("/api/admin/precios/comision", {
+        metodo: "POST",
+        cuerpo: { texto, visto: comision },
+      });
+      setEnviando(false);
+      onGuardado("Comisión guardada.");
+    } catch (fallo) {
+      setEnviando(false);
+      if (fallo instanceof ErrorDePeticion && fallo.estado === 422) {
+        setError(fallo.message);
+        return;
+      }
+      onRechazo(mensajeDe(fallo));
+    }
+  }
+
+  return (
+    <section className="ad-precios-profesional">
+      <form
+        className="ad-precios-dialogo"
+        onSubmit={(evento) => void confirmar(evento)}
+        noValidate
+      >
+        <Campo
+          etiqueta="Comisión de FSH en USDC (%)"
+          ayuda={AYUDA_COMISION}
+          error={error}
+        >
+          {(control) => (
+            <input
+              {...control}
+              type="text"
+              inputMode="decimal"
+              autoComplete="off"
+              value={texto}
+              onChange={(evento) => {
+                setTexto(evento.target.value);
+                if (error) setError(null);
+              }}
+            />
+          )}
+        </Campo>
+        <div className="ad-precios-dialogo-acciones">
+          <Boton type="submit" ocupado={enviando}>
+            Guardar
+          </Boton>
+        </div>
+      </form>
+    </section>
   );
 }
 
