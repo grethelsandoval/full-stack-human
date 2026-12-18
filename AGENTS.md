@@ -52,7 +52,7 @@ Aprobadas el 17 de diciembre de 2026. El detalle está en `.claude/builds/plataf
 
 | N.º | Respuesta |
 | --- | --- |
-| P1 | Manda el texto sin palabras de cripto. El modo de demostración no sirve para confirmar antes que la profesional. CP-F-07 se prueba contra el servidor |
+| P1 | Manda el texto sin palabras de cripto. «USDC» solo en el flujo de pago: elegir moneda, pagar, recibo e historial de ese pago (D6). En ningún lugar «billetera», «blockchain», «Stellar», «cripto» ni «token». El modo de demostración no sirve para confirmar antes que la profesional. CP-F-07 se prueba contra el servidor |
 | P2 | No hay billetera ni escrow. El pago va por un conector simulado hasta elegir proveedor. El certificado se comprueba en la página de FSH |
 | P3 | El horario se guarda 15 minutos mientras se paga |
 | P4 | El módulo completo no tiene descuento: precio por sesión × sesiones |
@@ -68,7 +68,7 @@ Aprobadas el 17 de diciembre de 2026. El detalle está en `.claude/builds/plataf
 
 - Este repositorio es público. No subas claves, correos ni datos de personas.
 - Los resultados de pruebas psicológicas, las respuestas del Human Stack Check y las notas no se guardan en la app: van al sitio de pacientes.
-- Textos de la app en español, sin palabras de cripto, con «sesiones individuales» y los precios en la moneda del alumno.
+- Textos de la app en español, sin palabras de cripto. «USDC» solo en el flujo de pago: elegir moneda, pagar, recibo e historial de ese pago (D6). En ningún lugar «billetera», «blockchain», «Stellar», «cripto» ni «token». Con «sesiones individuales» y los precios en la moneda del alumno.
 - Sin `VITE_SUPABASE_URL`, `/app` sigue en el modo de prueba local. Los paneles y el sitio de pacientes muestran «Disponible pronto» si no pueden atender.
 - En un sitio publicado, sin `PAGOS_SIMULADOS=si`, cobrar falla: nadie debe creer que pagó.
 - Un caso o grupo de casos por rama. Dos agentes no editan los mismos archivos a la vez.
