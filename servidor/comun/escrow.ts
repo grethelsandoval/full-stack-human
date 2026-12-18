@@ -38,6 +38,8 @@ export interface ContratoEscrow {
   monto: number;
   activo: ActivoEscrow;
   comisionPct: number;
+  /** Centavos ya depositados. El fondeo está completo cuando llega a `monto`. */
+  saldo: number;
 }
 
 /** Transacción que firma el builder para fondear. */
@@ -63,8 +65,11 @@ export type RespuestaEscrow = "ok" | "fallo";
 export interface EscrowSimulado extends Escrow {
   /** Respuestas de las próximas operaciones que preparan o cambian un contrato. */
   programar(...respuestas: RespuestaEscrow[]): void;
-  /** El fondeo ya quedó firmado en la red simulada. */
-  fondear(contratoId: string): Promise<ContratoEscrow>;
+  /**
+   * El fondeo ya quedó firmado en la red simulada.
+   * Sin `centavos`, completa el monto. Con menos, el estado sigue `desplegado`.
+   */
+  fondear(contratoId: string, centavos?: number): Promise<ContratoEscrow>;
 }
 
 function copiar(contrato: ContratoEscrow): ContratoEscrow {
@@ -127,6 +132,7 @@ export function escrowSimulado(): EscrowSimulado {
         monto: pedido.monto,
         activo: { ...pedido.activo },
         comisionPct: pedido.comisionPct,
+        saldo: 0,
       };
       porClave.set(pedido.clave, contrato);
       porId.set(contrato.id, contrato);
@@ -144,12 +150,20 @@ export function escrowSimulado(): EscrowSimulado {
       const contrato = porId.get(contratoId);
       return contrato ? copiar(contrato) : null;
     },
-    async fondear(contratoId) {
+    async fondear(contratoId, centavos) {
       const contrato = exigir(contratoId);
       if (contrato.estado !== "desplegado") {
         throw new Error("El escrow no está pendiente de fondeo.");
       }
-      return pasar(contrato, "fondeado");
+      const agregar =
+        centavos === undefined ? contrato.monto - contrato.saldo : centavos;
+      if (!Number.isSafeInteger(agregar) || agregar <= 0) {
+        throw new Error("El monto debe ser un entero positivo en centavos.");
+      }
+      fallarSiToca();
+      contrato.saldo = Math.min(contrato.monto, contrato.saldo + agregar);
+      if (contrato.saldo === contrato.monto) contrato.estado = "fondeado";
+      return copiar(contrato);
     },
     async liberar(contratoId) {
       const contrato = exigir(contratoId);
