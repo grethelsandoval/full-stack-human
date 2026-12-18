@@ -64,6 +64,10 @@ Aprobadas el 17 de diciembre de 2026. El detalle está en `.claude/builds/plataf
 | P10 | Los avisos van por la app y, más adelante, por correo. El correo queda apagado hasta elegir proveedor |
 | P11 | La landing nueva se publica al terminar el build |
 
+## Despliegue
+
+Para desplegar o seguir el despliegue, lee `docs/despliegue-pollar-usdc.md` (estado, orden, trampas) y `docs/puesta-en-marcha.md` (paso a paso).
+
 ## Cuidados
 
 - Este repositorio es público. No subas claves, correos ni datos de personas.
