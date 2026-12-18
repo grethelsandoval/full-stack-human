@@ -1,6 +1,8 @@
+import { exportPKCS8, generateKeyPair } from "jose";
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { VARIABLE_PRIVADA } from "../../../compartido/pase.ts";
 import { crearEntorno, type Entorno } from "../../../pruebas/entorno.ts";
 import {
   crearModuloPublicado,
@@ -23,6 +25,11 @@ function png() {
   const bytes = Uint8Array.from(binario, (letra) => letra.charCodeAt(0));
   return new File([bytes], "nueva.png", { type: "image/png" });
 }
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.restoreAllMocks();
+});
 
 beforeEach(async () => {
   const base = await crearEntorno();
@@ -102,5 +109,41 @@ describe("perfil de la profesional", () => {
         screen.getByRole("img", { name: "Profesional Editada" }),
       ).toHaveAttribute("src", expect.stringMatching(/^https:\/\//)),
     );
+  });
+
+  it("«Abrir el sitio de pacientes» pide el pase y lo abre en el fragmento", async () => {
+    const par = await generateKeyPair("ES256", { extractable: true });
+    vi.stubEnv(VARIABLE_PRIVADA, await exportPKCS8(par.privateKey));
+    vi.stubEnv("URL_PACIENTES", "https://pacientes.ejemplo.com/sitio");
+    const abrir = vi.spyOn(window, "open").mockReturnValue(null);
+
+    await dibujarPagina(Perfil, { entorno });
+    await userEvent.click(
+      await screen.findByRole("button", {
+        name: "Abrir el sitio de pacientes",
+      }),
+    );
+
+    await waitFor(() => expect(abrir).toHaveBeenCalledTimes(1));
+    const destino = new URL(String(abrir.mock.calls[0][0]));
+    expect(destino.origin + destino.pathname).toBe(
+      "https://pacientes.ejemplo.com/sitio",
+    );
+    expect(destino.searchParams.has("pase")).toBe(false);
+    expect(destino.hash).toMatch(/^#pase=\S+/);
+    expect(String(abrir.mock.calls[0][0])).not.toContain("?pase=");
+  });
+
+  it("si el servidor responde 503 muestra «Disponible pronto» y no abre nada", async () => {
+    vi.stubEnv("URL_PACIENTES", "");
+    const abrir = vi.spyOn(window, "open").mockReturnValue(null);
+    await dibujarPagina(Perfil, { entorno });
+    await userEvent.click(
+      await screen.findByRole("button", {
+        name: "Abrir el sitio de pacientes",
+      }),
+    );
+    expect(await screen.findByText(/Disponible pronto/)).toBeInTheDocument();
+    expect(abrir).not.toHaveBeenCalled();
   });
 });

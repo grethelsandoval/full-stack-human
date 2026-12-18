@@ -21,12 +21,18 @@ function Vista({
   perfil,
   correo,
   aviso,
+  avisoSitio,
+  abriendoSitio,
   onEditar,
+  onAbrirSitio,
 }: {
   perfil: PerfilCargado;
   correo: string;
   aviso: string;
+  avisoSitio: string;
+  abriendoSitio: boolean;
   onEditar: () => void;
+  onAbrirSitio: () => void;
 }) {
   return (
     <section className="prof-perfil">
@@ -84,6 +90,18 @@ function Vista({
             </dd>
           </div>
         </dl>
+        {perfil.estado === "activa" && (
+          <div className="prof-perfil-sitio">
+            {avisoSitio && <Aviso tono="atencion">{avisoSitio}</Aviso>}
+            <Boton
+              variante="secundario"
+              ocupado={abriendoSitio}
+              onClick={onAbrirSitio}
+            >
+              Abrir el sitio de pacientes
+            </Boton>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -94,6 +112,8 @@ export default function Perfil({ pedir, sesion }: PropsPagina) {
   const datos = useDatos<PerfilCargado>(pedir, "/api/profesional/perfil");
   const [editando, setEditando] = useState(false);
   const [aviso, setAviso] = useState("");
+  const [avisoSitio, setAvisoSitio] = useState("");
+  const [abriendoSitio, setAbriendoSitio] = useState(false);
   const [guardado, setGuardado] = useState<PerfilCargado | null>(null);
   const perfil = guardado ?? (datos.estado === "listo" ? datos.datos : null);
 
@@ -129,15 +149,41 @@ export default function Perfil({ pedir, sesion }: PropsPagina) {
     );
   }
 
+  async function abrirSitio() {
+    setAvisoSitio("");
+    setAbriendoSitio(true);
+    try {
+      const datos = await pedir<{ pase: string; url: string }>(
+        "/api/profesional/pase-pacientes",
+        { metodo: "POST" },
+      );
+      const destino = new URL(datos.url);
+      destino.searchParams.delete("pase");
+      destino.hash = `pase=${encodeURIComponent(datos.pase)}`;
+      window.open(destino.toString(), "_blank", "noopener,noreferrer");
+    } catch (error) {
+      setAvisoSitio(
+        error instanceof Error && error.message
+          ? error.message
+          : "Disponible pronto",
+      );
+    } finally {
+      setAbriendoSitio(false);
+    }
+  }
+
   return (
     <Vista
       perfil={perfil}
       correo={sesion.correo}
       aviso={aviso}
+      avisoSitio={avisoSitio}
+      abriendoSitio={abriendoSitio}
       onEditar={() => {
         setAviso("");
         setEditando(true);
       }}
+      onAbrirSitio={() => void abrirSitio()}
     />
   );
 }

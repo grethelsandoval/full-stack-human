@@ -136,4 +136,34 @@ describe("pase del navegador al sitio de pacientes", () => {
       emitirPase({ codigo: "Builder Ejemplo", uso: "check" }, await clavePrivadaDePase(entornoApp), ahora),
     ).rejects.toThrow();
   });
+
+  it("un pase de vincular se comprueba con ese uso y devuelve el id de la profesional", async () => {
+    const profesionalId = "11111111-1111-4111-8111-111111111111";
+    const pase = await emitirPase(
+      { codigo: profesionalId, uso: "vincular" },
+      await clavePrivadaDePase(entornoApp),
+      ahora,
+    );
+    const publicas = await clavesPublicasDePase(entornoPacientes);
+    expect(await comprobarPase(pase, publicas, { uso: "vincular", ahora })).toEqual({
+      ok: true,
+      codigo: profesionalId,
+    });
+  });
+
+  it("un pase de check presentado como vincular se rechaza, y al revés", async () => {
+    const profesionalId = "11111111-1111-4111-8111-111111111111";
+    const clave = await clavePrivadaDePase(entornoApp);
+    const publicas = await clavesPublicasDePase(entornoPacientes);
+    const deCheck = await emitirPase({ codigo, uso: "check" }, clave, ahora);
+    const deVincular = await emitirPase({ codigo: profesionalId, uso: "vincular" }, clave, ahora);
+    expect(await comprobarPase(deCheck, publicas, { uso: "vincular", ahora })).toEqual({
+      ok: false,
+      motivo: "otro_uso",
+    });
+    expect(await comprobarPase(deVincular, publicas, { uso: "check", ahora })).toEqual({
+      ok: false,
+      motivo: "otro_uso",
+    });
+  });
 });

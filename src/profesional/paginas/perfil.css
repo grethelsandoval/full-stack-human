@@ -71,3 +71,10 @@
   color: inherit;
   overflow-wrap: anywhere;
 }
+
+.prof-perfil-sitio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}

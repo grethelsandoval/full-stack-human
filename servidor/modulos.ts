@@ -17,6 +17,7 @@ import * as modulosRevision from "./modulos-revision.rutas.ts";
 import * as pacientesEnlace from "./pacientes-enlace.rutas.ts";
 import * as pagos from "./pagos.rutas.ts";
 import * as paseCheck from "./pase-check.rutas.ts";
+import * as pasePacientes from "./pase-pacientes.rutas.ts";
 import * as pendientes from "./pendientes.rutas.ts";
 import * as perfilProfesional from "./perfil-profesional.rutas.ts";
 import * as precios from "./precios.rutas.ts";
@@ -43,6 +44,7 @@ const modulos = [
   pacientesEnlace,
   pagos,
   paseCheck,
+  pasePacientes,
   pendientes,
   perfilProfesional,
   precios,

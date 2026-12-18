@@ -8,7 +8,7 @@ import { esUuid } from "./contrato.ts";
 export const DURACION_PASE_MS = 10 * 60_000;
 /** Diferencia de reloj que se tolera entre la app, que emite, y pacientes, que comprueba. */
 export const TOLERANCIA_RELOJ_MS = 30_000;
-export const USOS_DE_PASE = ["check"] as const;
+export const USOS_DE_PASE = ["check", "vincular"] as const;
 export type UsoDePase = (typeof USOS_DE_PASE)[number];
 
 const ALGORITMO = "ES256";
@@ -62,7 +62,7 @@ export async function emitirPase(
   clavePrivada: CryptoKey,
   ahora: number,
 ): Promise<string> {
-  if (!esUuid(datos.codigo)) throw new Error("El código del builder no es válido.");
+  if (!esUuid(datos.codigo)) throw new Error("El identificador del pase no es válido.");
   if (!USOS_DE_PASE.includes(datos.uso)) throw new Error("Uso de pase desconocido.");
   const emitido = Math.floor(ahora / 1000);
   return new SignJWT({ uso: datos.uso })
