@@ -1,4 +1,13 @@
-import { type ComponentProps, useCallback, useEffect, useState } from "react";
+import {
+  type ComponentProps,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useState,
+} from "react";
+import { PollarProvider } from "@pollar/react";
+import { hayServidor } from "../cliente/modo";
+import { clientePollar } from "../cliente/sesion";
 import { ContextoDatos, type Datos } from "./datos/contexto";
 import { useDatosLocalesPuente } from "./datos/puente-local";
 import { useDatosServidor } from "./datos/servidor";
@@ -230,14 +239,23 @@ function DAppLocal({ escrowConfigured }: { escrowConfigured: boolean }) {
   return <Cuerpo datos={datos} />;
 }
 
+/** El mismo cliente de la sesión, para que lo siguiente pueda firmar. */
+function ConPollar({ children }: { children: ReactNode }) {
+  const [cliente] = useState(() => clientePollar());
+  if (!cliente) return children;
+  return <PollarProvider client={cliente}>{children}</PollarProvider>;
+}
+
 export default function DApp({
   escrowConfigured,
 }: {
   escrowConfigured: boolean;
 }) {
-  const [servidor] = useState(() => Boolean(import.meta.env.VITE_SUPABASE_URL));
+  const [servidor] = useState(() => hayServidor());
   return servidor ? (
-    <DAppServidor />
+    <ConPollar>
+      <DAppServidor />
+    </ConPollar>
   ) : (
     <DAppLocal escrowConfigured={escrowConfigured} />
   );

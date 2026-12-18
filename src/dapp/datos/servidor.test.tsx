@@ -93,6 +93,7 @@ const auth = vi.hoisted(() => {
 
 vi.mock("../../cliente/sesion.ts", () => ({
   configurada: () => Boolean(import.meta.env.VITE_SUPABASE_URL),
+  clientePollar: () => null,
   entrar: (volverA?: string) => auth.entrar(volverA),
   salir: () => auth.salir(),
   token: () => auth.token(),
@@ -477,6 +478,7 @@ describe("cuenta, perfil, check, catálogo y avisos con servidor", () => {
   });
 
   it("sin la variable, la app funciona como antes y no pide nada a /api", async () => {
+    vi.stubEnv("VITE_SERVIDOR", "");
     vi.stubEnv("VITE_SUPABASE_URL", "");
     const fetch = vi.fn<
       (input?: RequestInfo | URL, init?: RequestInit) => Promise<Response>
@@ -511,6 +513,7 @@ describe("cuenta, perfil, check, catálogo y avisos con servidor", () => {
   });
 
   it("con la variable, los paneles entran con la misma sesión", async () => {
+    vi.stubEnv("VITE_SERVIDOR", "si");
     const app = await crearEntorno({ ahora: AHORA });
     instalar(app);
     const persona = await crearPersona(app.contexto.db, {
