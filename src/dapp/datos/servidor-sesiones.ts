@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Alcance, Moneda, Monto } from "../../dominio/pagos";
 import { ErrorHttp } from "../../cliente/http";
+import { clientePollar } from "../../cliente/sesion";
 import type { Booking, BookingStatus } from "../bookings";
 import type { PayState } from "../screens/Payment";
 import type { ConfirmState } from "../screens/Session";
@@ -39,6 +40,14 @@ const EN_AGENDA = new Set([
   "perdida",
 ]);
 const REPONER_MS = 48 * 3_600_000;
+const CONSULTA_PAGO_MS = 3_000;
+const ESPERA_PAGO_MS = 2 * 60_000;
+
+function esperar(ms: number) {
+  return new Promise<void>((resolver) => {
+    setTimeout(resolver, ms);
+  });
+}
 
 /** Medios del conector simulado, sin saldo: con servidor no hay billetera (P2). */
 const MEDIOS: readonly MedioDePago[] = [
@@ -90,6 +99,8 @@ interface ResultadoApi {
   sesion: { id: string; estado: string } | null;
   elegirOtra: boolean;
   mensaje?: string;
+  /** Transacción que firma el builder cuando el pago en USDC quedó creado. */
+  firmar?: { xdr: string };
 }
 
 interface HorariosApi {
@@ -214,7 +225,7 @@ function zonaDeQuien() {
 }
 
 function monedaDe(valor: string): Moneda | undefined {
-  return valor === "BOB" || valor === "ARS" ? valor : undefined;
+  return valor === "BOB" || valor === "ARS" || valor === "USDC" ? valor : undefined;
 }
 
 function esCorte(error: unknown) {
@@ -569,6 +580,63 @@ export function useOperacionesServidor({
     return "a_medias";
   }
 
+  async function esperarProtegido(pagoId: string, gen: number) {
+    const limite = Date.now() + ESPERA_PAGO_MS;
+    while (Date.now() < limite && gen === generacion.current) {
+      try {
+        const detalle = await pedir<ResultadoApi>(
+          "GET",
+          `/api/pagos/${encodeURIComponent(pagoId)}`,
+        );
+        if (detalle.pago.estado === "protegido") return true;
+      } catch {
+        // La consulta se reintenta hasta el plazo.
+      }
+      const queda = limite - Date.now();
+      if (queda <= 0 || gen !== generacion.current) break;
+      await esperar(Math.min(CONSULTA_PAGO_MS, queda));
+    }
+    return false;
+  }
+
+  async function confirmarUsdc(
+    resultado: ResultadoApi,
+    sesionId: string,
+  ): Promise<ResultadoPago> {
+    const xdr = resultado.firmar?.xdr;
+    if (!xdr) return aplicar(resultado, sesionId);
+    const gen = generacion.current;
+    setEstadoPago({ step: "confirmando", error: null });
+    const pollar = clientePollar();
+    if (!pollar) {
+      setEstadoPago({ step: "no_completado", error: null });
+      return "nada";
+    }
+    try {
+      const firma = await pollar.signAndSubmitTx(xdr);
+      if (gen !== generacion.current) return "nada";
+      if (firma.status === "error") {
+        setEstadoPago({ step: "no_completado", error: null });
+        return "nada";
+      }
+    } catch {
+      if (gen === generacion.current) {
+        setEstadoPago({ step: "no_completado", error: null });
+      }
+      return "nada";
+    }
+    const listo = await esperarProtegido(resultado.pago.id, gen);
+    if (gen !== generacion.current) return "nada";
+    if (!listo) {
+      setEstadoPago({ step: "en_proceso", error: null });
+      return "nada";
+    }
+    setEstadoPago({ step: "listo", error: null });
+    setRecienPagada(resultado.pago.sesionId ?? sesionId);
+    await leerTodo();
+    return "listo";
+  }
+
   async function cobrarUnaVez(
     sesionId: string,
     eleccion: Pick<EleccionPago, "moneda" | "alcance">,
@@ -581,6 +649,7 @@ export function useOperacionesServidor({
         alcance: eleccion.alcance,
         sesionId,
       });
+      if (resultado.firmar?.xdr) return confirmarUsdc(resultado, sesionId);
       const paso = aplicar(resultado, sesionId);
       await leerTodo();
       return paso;

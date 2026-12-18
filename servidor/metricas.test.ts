@@ -90,6 +90,7 @@ describe("Cálculo de las métricas", () => {
       dinero: {
         BOB: { protegido: 0, liberado: 0 },
         ARS: { protegido: 0, liberado: 0 },
+        USDC: { protegido: 0, liberado: 0 },
       },
       faltas: 0,
       modulosAbandonados: 0,
@@ -446,6 +447,7 @@ describe("Cálculo de las métricas", () => {
     expect(cuerpo.dinero).toEqual({
       BOB: { protegido: 10_000, liberado: 8_000 },
       ARS: { protegido: 1_500_000, liberado: 0 },
+      USDC: { protegido: 0, liberado: 0 },
     });
     expect(cuerpo.faltas).toBe(2);
     expect(cuerpo.modulosAbandonados).toBe(2);

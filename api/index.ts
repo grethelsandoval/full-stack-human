@@ -2,16 +2,12 @@ import {
   archivosApagados,
   archivosSimulados,
   correoApagado,
-  pasarelaApagada,
-  pasarelaSimulada,
 } from "../servidor/comun/conectores.ts";
+import { pasarelaDeEntorno } from "../servidor/comun/pasarela-entorno.ts";
 import { dbPostgres, type Db } from "../servidor/comun/db.ts";
 import { ErrorApi } from "../servidor/comun/errores.ts";
-import {
-  identificar,
-  verificadorSupabase,
-  type Verificador,
-} from "../servidor/comun/identidad.ts";
+import { verificadorPollar } from "../servidor/comun/identidad-pollar.ts";
+import { identificar } from "../servidor/comun/identidad.ts";
 import { crearEnrutador } from "../servidor/comun/rutas.ts";
 import { rutas } from "../servidor/modulos.ts";
 
@@ -19,13 +15,10 @@ import { rutas } from "../servidor/modulos.ts";
 let db: Db | undefined;
 // En producción no hay correo ni archivos simulados: parecería que el mensaje
 // salió o que la foto quedó guardada. El correo sigue apagado hasta elegir
-// proveedor (P10). Los pagos simulados solo corren si PAGOS_SIMULADOS=si.
+// proveedor (P10). La pasarela se elige en `pasarelaDeEntorno`.
 const publicado = process.env.VERCEL_ENV === "production";
 const conectores = {
-  pasarela:
-    process.env.PAGOS_SIMULADOS === "si"
-      ? pasarelaSimulada()
-      : pasarelaApagada(),
+  pasarela: pasarelaDeEntorno(),
   correo: correoApagado(),
   archivos:
     !publicado && process.env.ARCHIVOS_SIMULADOS === "si"
@@ -39,20 +32,20 @@ function abrirBase(): Db {
   return (db ??= dbPostgres(url));
 }
 
-// Sin proyecto de Supabase configurado, nadie tiene sesión.
-const urlSupabase = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL;
-const verificador: Verificador | null = urlSupabase
-  ? verificadorSupabase(urlSupabase)
-  : null;
-
-/** Recibe todo `/api/*`. */
+/** Recibe todo `/api/*`. Sin clave de Pollar, nadie tiene sesión. */
 const atender = crearEnrutador(rutas, async (solicitud) => {
   const base = abrirBase();
   const reloj = () => new Date();
+  const clave = process.env.POLLAR_SECRET_KEY;
   return {
     db: base,
     reloj,
-    identidad: await identificar(base, solicitud, verificador, reloj()),
+    identidad: await identificar(
+      base,
+      solicitud,
+      clave ? verificadorPollar(base, clave) : null,
+      reloj(),
+    ),
     ...conectores,
   };
 });

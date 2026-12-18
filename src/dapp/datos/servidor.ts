@@ -8,6 +8,7 @@ import type { PreferenciasCorreo } from "../../dominio/avisos";
 import type { Moneda, Monto } from "../../dominio/pagos";
 import { crearClienteCheck, type CheckGuardado } from "../../cliente/check";
 import { crearHttp } from "../../cliente/http";
+import { hayServidor } from "../../cliente/modo";
 import * as sesion from "../../cliente/sesion";
 import type { Cuenta, Sesion as SesionPanel } from "../../panel/Marco";
 import { crearPedir } from "../../panel/usarDatos";
@@ -396,10 +397,18 @@ export function useDatosServidor(): Datos {
   const ultima = useRef<string | null | undefined>(undefined);
   useEffect(() => {
     return sesion.observar((cuenta) => {
-      // Supabase repite la misma cuenta al renovar el token o al volver a la
-      // pestaña: solo un cambio de cuenta borra lo cargado.
+      // Pollar repite la misma cuenta al renovar el token o al volver a la
+      // pestaña: solo un cambio de cuenta borra lo cargado. El nombre puede
+      // llegar un instante después, cuando el perfil ya está en memoria.
       const id = cuenta?.id ?? null;
-      if (ultima.current === id) return;
+      if (ultima.current === id) {
+        setAuth((actual) =>
+          actual?.correo === cuenta?.correo && actual?.nombre === cuenta?.nombre
+            ? actual
+            : cuenta,
+        );
+        return;
+      }
       ultima.current = id;
       setAuth(cuenta);
       setError(null);
@@ -656,7 +665,7 @@ function useCuentaViva(): Cuenta {
     undefined,
   );
   const [yo, setYo] = useState<Yo | null>(null);
-  const hay = Boolean(import.meta.env.VITE_SUPABASE_URL);
+  const hay = hayServidor();
   const pedir = useMemo(
     () =>
       crearPedir(async (solicitud) => {
@@ -675,7 +684,14 @@ function useCuentaViva(): Cuenta {
     if (!hay) return;
     return sesion.observar((cuenta) => {
       const id = cuenta?.id ?? null;
-      if (ultima.current === id) return;
+      if (ultima.current === id) {
+        setAuth((actual) =>
+          actual?.correo === cuenta?.correo && actual?.nombre === cuenta?.nombre
+            ? actual
+            : cuenta,
+        );
+        return;
+      }
       ultima.current = id;
       setAuth(cuenta);
       setYo(null);
@@ -721,11 +737,11 @@ function useCuentaViva(): Cuenta {
 
 /**
  * La sesión de los paneles. Si el panel ya trae una, se usa esa. Si hay
- * servidor y no trae ninguna, es la misma de Supabase que la app.
+ * servidor y no trae ninguna, es la misma de Pollar que la app.
  */
 export function useCuentaDePanel(forzada?: Cuenta): Cuenta | undefined {
   const viva = useCuentaViva();
   if (forzada) return forzada;
-  if (!import.meta.env.VITE_SUPABASE_URL) return undefined;
+  if (!hayServidor()) return undefined;
   return viva;
 }

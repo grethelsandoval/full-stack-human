@@ -20,7 +20,11 @@ import { crearClienteCheck } from "../src/cliente/check.ts";
 import { CHECK_VERSION } from "../src/dapp/humanStackCheck.ts";
 import { VARIABLE_ORIGEN } from "../pacientes/servidor/check.rutas.ts";
 import { crearEntorno, type Entorno, type Respuesta } from "./entorno.ts";
-import { identificar, rolDe } from "../servidor/comun/identidad.ts";
+import {
+  identificar,
+  rolDe,
+  verificarToken,
+} from "../servidor/comun/identidad.ts";
 import { crearEnrutador } from "../servidor/comun/rutas.ts";
 import type { Db } from "../servidor/comun/db.ts";
 import { rutas } from "../servidor/modulos.ts";
@@ -663,11 +667,16 @@ describe("recorrido completo de las cuatro partes", () => {
       identidad: await identificar(
         mundo.app.contexto.db,
         solicitud,
-        {
-          claves: createLocalJWKSet({ keys: [publica] }),
-          emisor: EMISOR,
-          audiencia: "authenticated",
-        },
+        (token, hora) =>
+          verificarToken(
+            token,
+            {
+              claves: createLocalJWKSet({ keys: [publica] }),
+              emisor: EMISOR,
+              audiencia: "authenticated",
+            },
+            hora,
+          ),
         mundo.app.contexto.reloj(),
       ),
     }));
@@ -831,6 +840,7 @@ describe("recorrido completo de las cuatro partes", () => {
     expect(metricas.dinero).toEqual({
       BOB: { protegido: bob.protegido, liberado: bob.liberado },
       ARS: { protegido: ars.protegido, liberado: ars.liberado },
+      USDC: { protegido: 0, liberado: 0 },
     });
     expect(metricas.certificados).toBe(1);
     expect(metricas.modulosAbandonados).toBe(1);

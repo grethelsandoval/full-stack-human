@@ -1,10 +1,11 @@
 import { lazy, Suspense, useState } from "react";
+import { hayServidor } from "../cliente/modo";
 import DApp from "./DApp";
 
 const DAppLocal = lazy(() => import("./DAppLocal"));
 
 export default function DAppRoot() {
-  const [servidor] = useState(() => Boolean(import.meta.env.VITE_SUPABASE_URL));
+  const [servidor] = useState(() => hayServidor());
   if (servidor) return <DApp escrowConfigured={false} />;
   return (
     <Suspense

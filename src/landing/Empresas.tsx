@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type FormEvent } from "react";
+import { hayServidor as hayServidorPorDefecto } from "../cliente/modo";
 import { enlaces, imagenes } from "../data";
 import { Carita } from "../ui/Carita.tsx";
 import { Figura } from "./Secciones";
@@ -79,7 +80,7 @@ function erroresDe(datos: Pick<DatosEmpresa, "nombre" | "organizacion" | "correo
 
 /** Invitación a empresas. El formulario solo aparece cuando hay servidor. */
 export default function Empresas({
-  hayServidor = Boolean(import.meta.env.VITE_SUPABASE_URL as string | undefined),
+  hayServidor = hayServidorPorDefecto(),
   enviar = enviarAlServidor,
 }: Props) {
   return (

@@ -87,7 +87,7 @@ beforeEach(async () => {
       identidad: await identificar(
         entorno.contexto.db,
         solicitud,
-        verificador,
+        (token, ahora) => verificarToken(token, verificador, ahora),
         entorno.contexto.reloj(),
       ),
     }),
@@ -257,7 +257,7 @@ describe("CP-N-03 · quién no puede entrar", () => {
       identidad: await identificar(
         entorno.contexto.db,
         solicitud,
-        verificador,
+        (token, ahora) => verificarToken(token, verificador, ahora),
         AHORA,
       ),
     }));

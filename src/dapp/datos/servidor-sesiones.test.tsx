@@ -69,6 +69,7 @@ const auth = vi.hoisted(() => {
 
 vi.mock("../../cliente/sesion.ts", () => ({
   configurada: () => Boolean(import.meta.env.VITE_SUPABASE_URL),
+  clientePollar: () => null,
   entrar: () => auth.entrar(),
   salir: () => auth.salir(),
   token: () => auth.token(),
@@ -682,9 +683,10 @@ describe("agenda, pagos, sesiones y reportes con servidor", () => {
 });
 
 describe("el paquete con servidor no trae la billetera ni el escrow", () => {
-  it("el arranque y la rama del servidor no los importan", () => {
+  it("puede importar @pollar y sigue sin useWallet, escrow ni Trustless Work", () => {
     const vistos = new Set<string>();
     const prohibidos: string[] = [];
+    const pollar: string[] = [];
     const dyn = /import\s*\(\s*["'][^"']+["']\s*\)/g;
 
     function seguir(archivo: string) {
@@ -699,8 +701,13 @@ describe("el paquete con servidor no trae la billetera ni el escrow", () => {
       for (const hallazgo of texto.matchAll(re)) {
         if (hallazgo[1]) continue;
         const spec = hallazgo[2];
+        // D6: con servidor se entra con Pollar. La demo (billetera y escrow)
+        // sigue fuera de este paquete.
+        if (spec.startsWith("@pollar/")) {
+          pollar.push(`${absoluto} → ${spec}`);
+          continue;
+        }
         if (
-          spec.startsWith("@pollar/") ||
           spec.startsWith("@trustless-work/") ||
           spec.endsWith("/useWallet") ||
           spec.endsWith("/escrow")
@@ -727,5 +734,6 @@ describe("el paquete con servidor no trae la billetera ni el escrow", () => {
     seguir(resolve("src/dapp/LazyDApp.tsx"));
     seguir(resolve("src/dapp/DApp.tsx"));
     expect(prohibidos).toEqual([]);
+    expect(pollar.length).toBeGreaterThan(0);
   });
 });

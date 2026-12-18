@@ -1,9 +1,61 @@
+import { clientePollar } from "../../cliente/sesion";
 import { moduleProgress } from "../bookings";
 import type { EleccionPago } from "../datos/pagos";
 import { useDatos } from "../datos/contexto";
-import Payment, { Recarga } from "../screens/Payment";
+import Payment, { Recarga, type PayStep } from "../screens/Payment";
 import PaginaAgendar from "./agendar";
 import type { PropsPagina } from "./navegacion";
+
+const CONFIRMANDO = "Confirmando el pago…";
+const EN_PROCESO = "Tu pago sigue en proceso. Te avisaremos cuando se confirme.";
+const NO_COMPLETADO = "No se completó el pago. No se cobró nada.";
+
+function emisorUsdc() {
+  const valor = import.meta.env.VITE_USDC_EMISOR;
+  return typeof valor === "string" ? valor.trim() : "";
+}
+
+/** Una sola creación a la vez, aunque se pulse pagar dos veces. */
+let lineaEnCurso: Promise<boolean> | null = null;
+
+/** Crea la línea de USDC si falta. No escribe nada en pantalla. */
+async function lineaLista(): Promise<boolean> {
+  const pollar = clientePollar();
+  const emisor = emisorUsdc();
+  if (!pollar || emisor === "") return true;
+  try {
+    await pollar.refreshAssets();
+    const activos = pollar.getEnabledAssetsState();
+    if (activos.step !== "loaded") return true;
+    const tiene = activos.data.assets.some(
+      (activo) =>
+        activo.code === "USDC" &&
+        activo.issuer === emisor &&
+        activo.trustlineEstablished === true,
+    );
+    if (tiene) return true;
+    const resultado = await pollar.setTrustline({ code: "USDC", issuer: emisor });
+    return resultado.status === "success" || resultado.status === "pending";
+  } catch {
+    return false;
+  }
+}
+
+function asegurarLinea() {
+  if (!lineaEnCurso) {
+    lineaEnCurso = lineaLista().finally(() => {
+      lineaEnCurso = null;
+    });
+  }
+  return lineaEnCurso;
+}
+
+function avisoDePago(step: PayStep) {
+  if (step === "confirmando") return CONFIRMANDO;
+  if (step === "en_proceso") return EN_PROCESO;
+  if (step === "no_completado") return NO_COMPLETADO;
+  return null;
+}
 
 export default function PaginaPagar({
   route,
@@ -60,6 +112,9 @@ export default function PaginaPagar({
     pagos.estado.step === "rechazado" ||
     pagos.estado.step === "a_medias" ||
     pagos.estado.step === "procesando" ||
+    pagos.estado.step === "confirmando" ||
+    pagos.estado.step === "en_proceso" ||
+    pagos.estado.step === "no_completado" ||
     pagos.credito !== null;
   const bloqueado =
     !modulo ||
@@ -103,6 +158,7 @@ export default function PaginaPagar({
 
   async function confirmar(eleccion: EleccionPago) {
     if (!horario) return;
+    if (eleccion.moneda === "USDC" && !(await asegurarLinea())) return;
     const resultado = await pagos.pagar(moduloElegido, horario, eleccion);
     if (resultado === "listo" || resultado === "horario_perdido")
       await agenda.soltar();
@@ -151,6 +207,7 @@ export default function PaginaPagar({
         if (pagos.recienPagada)
           navigate({ name: "sesion", id: pagos.recienPagada });
       }}
+      aviso={avisoDePago(pagos.estado.step)}
     />
   );
 }

@@ -8,6 +8,9 @@ import {
   type MouseEvent,
   type ReactNode,
 } from "react";
+import { PollarProvider } from "@pollar/react";
+import { hayServidor } from "../cliente/modo";
+import { clientePollar } from "../cliente/sesion";
 import type { Rol } from "../../servidor/comun/tipos.ts";
 import { Boton, BotonEnlace, Cargando } from "../ui";
 import type { Pedir } from "./usarDatos";
@@ -57,12 +60,18 @@ export interface TextosPanel {
 
 export interface PropsPanel {
   cuenta?: Cuenta;
-  /** Hay servidor. Por defecto, si existe `VITE_SUPABASE_URL`. */
+  /** Hay servidor. Por defecto, `VITE_SERVIDOR=si`. */
   configurado?: boolean;
 }
 
-const configuradoPorDefecto = () =>
-  Boolean(import.meta.env.VITE_SUPABASE_URL as string | undefined);
+const configuradoPorDefecto = () => hayServidor();
+
+/** El mismo cliente de la sesión, para que lo siguiente pueda firmar. */
+function ConPollar({ children }: { children: ReactNode }) {
+  const [cliente] = useState(() => clientePollar());
+  if (!cliente) return children;
+  return <PollarProvider client={cliente}>{children}</PollarProvider>;
+}
 
 const quitarBarras = (camino: string) => camino.replace(/^\/+|\/+$/g, "");
 
@@ -158,15 +167,15 @@ export function Marco({
     );
   }
   const { sesion } = cuenta;
+  let cuerpo: ReactNode;
   if (sesion === undefined) {
-    return (
+    cuerpo = (
       <main className="ui-marco panel-aparte">
         <Cargando />
       </main>
     );
-  }
-  if (sesion === null) {
-    return (
+  } else if (sesion === null) {
+    cuerpo = (
       <Aparte nombre={nombre} titulo={textos.ingreso.titulo}>
         <p>{textos.ingreso.texto}</p>
         <Boton variante="principal" onClick={cuenta.ingresar}>
@@ -180,9 +189,8 @@ export function Marco({
         )}
       </Aparte>
     );
-  }
-  if (sesion.rol !== rol) {
-    return (
+  } else if (sesion.rol !== rol) {
+    cuerpo = (
       <Aparte nombre={nombre} titulo={textos.sinAcceso.titulo}>
         <p>
           Entraste con <strong>{sesion.correo}</strong>.{" "}
@@ -198,16 +206,18 @@ export function Marco({
         </div>
       </Aparte>
     );
+  } else {
+    cuerpo = (
+      <Panel
+        base={base}
+        nombre={nombre}
+        secciones={secciones}
+        cuenta={cuenta}
+        sesion={sesion}
+      />
+    );
   }
-  return (
-    <Panel
-      base={base}
-      nombre={nombre}
-      secciones={secciones}
-      cuenta={cuenta}
-      sesion={sesion}
-    />
-  );
+  return <ConPollar>{cuerpo}</ConPollar>;
 }
 
 function Panel({

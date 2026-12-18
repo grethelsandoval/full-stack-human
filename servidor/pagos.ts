@@ -5,6 +5,11 @@
  * Primero se guarda el pago «creado», después se llama a la pasarela y al
  * final se marca «protegido». Si se corta, la misma clave continúa o se
  * resuelve con `consultar`. La hora se guarda 15 minutos (P3).
+ *
+ * En USDC solo se paga una sesión. El pago sigue «creado» mientras la
+ * operación está pendiente y la respuesta lleva la transacción a firmar.
+ * A las 24 h sin fondeo queda «devuelto» y se suelta la reserva, sin mover
+ * dinero.
  */
 import {
   cambiarEstado,
@@ -36,6 +41,10 @@ const EN_CURSO =
   "El pago está en curso. Si se corta, vuelve a intentarlo: es el mismo pago.";
 const VENCIDA =
   "Pasaron los 15 minutos y ese horario ya no está guardado. Elige otro. No se cobró nada.";
+const SIN_MONTO =
+  "No se puede cobrar hasta que administración fije el monto de la profesional.";
+const NO_DISPONIBLE = "Este pago no está disponible para esta sesión.";
+const DIA_MS = 24 * 60 * 60 * 1000;
 
 /** Ya hubo dinero: no se cobra otra vez ni se deshace con un aviso viejo. */
 const CON_DINERO = new Set<EstadoPago>([
@@ -53,7 +62,7 @@ const EN_AGENDA = new Set([
 ]);
 
 const COLUMNAS = `id, persona_id, inscripcion_id, sesion_id, alcance, moneda, monto,
-  pago_profesional_bs, estado, clave, referencia, error, creado_en`;
+  pago_profesional_bs, estado, clave, referencia, error, escrow, creado_en`;
 
 interface Fila {
   id: string;
@@ -68,6 +77,7 @@ interface Fila {
   clave: string;
   referencia: string | null;
   error: string | null;
+  escrow: string | null;
   creado_en: Date;
 }
 
@@ -79,6 +89,7 @@ interface SesionCobro {
   estado: string;
   inicia_en: Date;
   retenida_hasta: Date | null;
+  profesional_id: string;
   inscripcion_estado: string;
   sesiones: number;
   modulo: string;
@@ -108,6 +119,8 @@ export interface ResultadoPago {
   sesion: { id: string; estado: string } | null;
   elegirOtra: boolean;
   mensaje?: string;
+  /** Solo en la respuesta de quien paga, mientras la operación está pendiente. */
+  firmar?: { xdr: string; red: "testnet" };
 }
 
 /** El pago se rechazó y la respuesta lleva su id para poder abrirlo después. */
@@ -156,8 +169,15 @@ function leerPedido(datos: unknown): Pedido {
   if (typeof cuerpo.clave !== "string" || !CLAVE.test(cuerpo.clave)) {
     throw noValido("El intento de pago no es válido.");
   }
-  if (cuerpo.moneda !== "BOB" && cuerpo.moneda !== "ARS") {
+  if (
+    cuerpo.moneda !== "BOB" &&
+    cuerpo.moneda !== "ARS" &&
+    cuerpo.moneda !== "USDC"
+  ) {
     throw noValido("Elige bolivianos o pesos argentinos.");
+  }
+  if (cuerpo.moneda === "USDC" && cuerpo.alcance === "completo") {
+    throw noValido("Elige pagar por sesión.");
   }
   if (typeof cuerpo.sesionId !== "string" || !UUID.test(cuerpo.sesionId)) {
     throw noEncontrado();
@@ -218,7 +238,7 @@ async function exigirPropio(fila: Fila | null, personaId: string) {
 
 const SELECT_SESION = `
   select s.id, s.inscripcion_id, s.persona_id, s.numero, s.estado, s.inicia_en,
-         s.retenida_hasta, i.estado as inscripcion_estado,
+         s.retenida_hasta, s.profesional_id, i.estado as inscripcion_estado,
          v.sesiones, v.nombre as modulo
   from sesiones s
   join inscripciones i on i.id = s.inscripcion_id
@@ -387,6 +407,11 @@ export async function listarPagos(ctx: Quien) {
 export async function verPago(ctx: Quien, id: string) {
   if (!UUID.test(id)) throw noEncontrado();
   const fila = await exigirPropio(await porId(ctx.db, id), ctx.identidad.id);
+  // Un rechazo ya guardado se muestra tal cual. Si sigue creado y sin aviso,
+  // se vuelve a preguntar a la pasarela, igual que al repetir la clave.
+  if (fila.estado === "creado" && fila.error === null) {
+    return sincronizar(ctx, fila, fila.sesion_id ?? "");
+  }
   return armar(ctx.db, fila);
 }
 
@@ -480,15 +505,12 @@ async function guardarCreado(
         [pedido.moneda],
       );
       if (!precio) throw noValido("Esa moneda no está disponible.");
-      const [ajuste] = await tx.consultar<{ pago_profesional_bs: number | null }>(
-        "select pago_profesional_bs from ajustes where id = true",
-      );
-      if (!ajuste || ajuste.pago_profesional_bs === null) {
-        throw new ErrorApi(
-          "sin_monto_profesional",
-          409,
-          "No se puede cobrar hasta que administración fije el monto de la profesional.",
-        );
+      const pagoProfesional =
+        pedido.moneda === "USDC"
+          ? 0
+          : await montoDeLaProfesional(tx);
+      if (pedido.moneda === "USDC") {
+        await exigirListoParaUsdc(tx, ctx.identidad.id, actual.profesional_id);
       }
 
       const monto = total({
@@ -509,7 +531,7 @@ async function guardarCreado(
           pedido.alcance,
           pedido.moneda,
           monto,
-          ajuste.pago_profesional_bs,
+          pagoProfesional,
           pedido.clave,
           ctx.reloj(),
         ],
@@ -526,6 +548,160 @@ async function guardarCreado(
   }
 }
 
+function sinMontoProfesional() {
+  return new ErrorApi("sin_monto_profesional", 409, SIN_MONTO);
+}
+
+function noDisponible() {
+  return new ErrorApi("pago_no_disponible", 409, NO_DISPONIBLE);
+}
+
+function textoPresente(valor: string | null | undefined) {
+  return typeof valor === "string" && valor.trim() !== "" ? valor : null;
+}
+
+/** `null` si falta o está fuera de 0 inclusive a 100 exclusivo. */
+function porcentaje(valor: string | number | null | undefined) {
+  if (valor === null || valor === undefined) return null;
+  const n = typeof valor === "number" ? valor : Number(valor);
+  if (!Number.isFinite(n) || n < 0 || n >= 100) return null;
+  return n;
+}
+
+async function montoDeLaProfesional(db: Db) {
+  const [ajuste] = await db.consultar<{ pago_profesional_bs: number | null }>(
+    "select pago_profesional_bs from ajustes where id = true",
+  );
+  if (!ajuste || ajuste.pago_profesional_bs === null) throw sinMontoProfesional();
+  return ajuste.pago_profesional_bs;
+}
+
+async function billeteraDe(db: Db, personaId: string) {
+  const [fila] = await db.consultar<{ billetera: string | null }>(
+    "select billetera from cuentas_pollar where persona_id = $1",
+    [personaId],
+  );
+  return textoPresente(fila?.billetera);
+}
+
+async function billeteraDeProfesional(db: Db, profesionalId: string) {
+  const [fila] = await db.consultar<{ billetera: string | null }>(
+    `select c.billetera
+     from profesionales p
+     join cuentas_pollar c on c.persona_id = p.persona_id
+     where p.id = $1`,
+    [profesionalId],
+  );
+  return textoPresente(fila?.billetera);
+}
+
+/** Comisión y las dos billeteras. Sin comisión, el mismo aviso que sin monto. */
+async function exigirListoParaUsdc(
+  db: Db,
+  personaId: string,
+  profesionalId: string,
+) {
+  const [ajuste] = await db.consultar<{ comision_usdc_pct: string | number | null }>(
+    "select comision_usdc_pct from ajustes where id = true",
+  );
+  if (porcentaje(ajuste?.comision_usdc_pct) === null) throw sinMontoProfesional();
+  const pagador = await billeteraDe(db, personaId);
+  const destino = await billeteraDeProfesional(db, profesionalId);
+  if (!pagador || !destino) throw noDisponible();
+}
+
+async function importeDe(ctx: Quien, pago: Fila) {
+  const base = { clave: pago.clave, monto: pago.monto, moneda: pago.moneda };
+  if (pago.moneda !== "USDC") return base;
+  const [fila] = await ctx.db.consultar<{
+    pagador: string | null;
+    destino: string | null;
+    comision: string | number | null;
+  }>(
+    `select b.billetera as pagador, d.billetera as destino,
+            a.comision_usdc_pct as comision
+     from pagos p
+     left join cuentas_pollar b on b.persona_id = p.persona_id
+     left join sesiones s on s.id = p.sesion_id
+     left join profesionales pr on pr.id = s.profesional_id
+     left join cuentas_pollar d on d.persona_id = pr.persona_id
+     left join ajustes a on a.id = true
+     where p.id = $1`,
+    [pago.id],
+  );
+  const comisionPct = porcentaje(fila?.comision);
+  if (comisionPct === null) throw sinMontoProfesional();
+  const pagador = textoPresente(fila?.pagador);
+  const destino = textoPresente(fila?.destino);
+  if (!pagador || !destino) throw noDisponible();
+  return { ...base, pagador, destino, comisionPct };
+}
+
+async function guardarEscrow(db: Db, pagoId: string, contratoId: string) {
+  await db.consultar(
+    `update pagos set escrow = coalesce(escrow, $2) where id = $1`,
+    [pagoId, contratoId],
+  );
+}
+
+function enMilis(valor: Date | string) {
+  const fecha = valor instanceof Date ? valor : new Date(valor);
+  return fecha.getTime();
+}
+
+/**
+ * Pagos USDC que siguen creados. El fondeado pasa a protegido. Con 24 h o
+ * más y sin fondeo queda devuelto: no hubo movimiento, así que no se llama
+ * a la pasarela. `devuelto` es el estado que suelta la sesión en el índice
+ * único. No pasa por `cambiarEstado`, que solo deja devolver un pago que
+ * ya retuvo dinero.
+ */
+export async function revisarPagosUsdc(ctx: Contexto) {
+  const filas = await ctx.db.consultar<Fila>(
+    `select ${COLUMNAS} from pagos
+     where moneda = 'USDC' and estado = 'creado'
+     order by creado_en`,
+  );
+  const corte = ctx.reloj().getTime() - DIA_MS;
+  for (const pago of filas) {
+    let operacion: Operacion | null;
+    try {
+      operacion = await ctx.pasarela.consultar(pago.clave);
+    } catch {
+      continue;
+    }
+    if (operacion?.estado === "hecha") {
+      await guardarEscrow(ctx.db, pago.id, operacion.id);
+      await proteger(ctx, pago, operacion.id, pago.sesion_id ?? "");
+      continue;
+    }
+    if (enMilis(pago.creado_en) > corte) continue;
+    await vencerSinFondeo(ctx, pago);
+  }
+}
+
+async function vencerSinFondeo(ctx: Contexto, pago: Fila) {
+  await ctx.db.transaccion(async (tx) => {
+    const [actual] = await tx.consultar<{
+      estado: EstadoPago;
+      sesion_id: string | null;
+    }>("select estado, sesion_id from pagos where id = $1 for update", [pago.id]);
+    if (actual?.estado !== "creado") return;
+    await tx.consultar(
+      `update pagos set estado = 'devuelto'
+       where id = $1 and estado = 'creado'`,
+      [pago.id],
+    );
+    if (actual.sesion_id) {
+      await tx.consultar(
+        `update sesiones set estado = 'cancelada'
+         where id = $1 and estado = 'retenida'`,
+        [actual.sesion_id],
+      );
+    }
+  });
+}
+
 async function sincronizar(ctx: Quien, pago: Fila, sesionId: string) {
   const fresco = (await porId(ctx.db, pago.id)) ?? pago;
   if (fresco.estado !== "creado") return armar(ctx.db, fresco);
@@ -539,12 +715,18 @@ async function cobrarOConsultar(ctx: Quien, pago: Fila): Promise<Operacion | nul
   try {
     const previa = await ctx.pasarela.consultar(pago.clave);
     if (previa) return previa;
-    return await ctx.pasarela.cobrar({
-      clave: pago.clave,
-      monto: pago.monto,
-      moneda: pago.moneda,
-    });
   } catch {
+    try {
+      return await ctx.pasarela.consultar(pago.clave);
+    } catch {
+      return null;
+    }
+  }
+  const importe = await importeDe(ctx, pago);
+  try {
+    return await ctx.pasarela.cobrar(importe);
+  } catch (error) {
+    if (error instanceof ErrorApi) throw error;
     try {
       return await ctx.pasarela.consultar(pago.clave);
     } catch {
@@ -559,6 +741,7 @@ async function aplicarOperacion(
   operacion: Operacion,
   sesionId: string,
 ) {
+  if (pago.moneda === "USDC") await guardarEscrow(ctx.db, pago.id, operacion.id);
   if (operacion.estado === "pendiente") {
     await ctx.db.consultar(
       `update pagos set referencia = coalesce(referencia, $2)
@@ -566,7 +749,11 @@ async function aplicarOperacion(
       [pago.id, operacion.id],
     );
     const fresco = (await porId(ctx.db, pago.id)) ?? pago;
-    return conMensaje(await armar(ctx.db, fresco), EN_CURSO);
+    const resultado = await conMensaje(await armar(ctx.db, fresco), EN_CURSO);
+    if (operacion.firmar && fresco.persona_id === ctx.identidad.id) {
+      return { ...resultado, firmar: operacion.firmar };
+    }
+    return resultado;
   }
   if (operacion.estado === "rechazada") {
     await rechazar(ctx, pago, sesionId);
@@ -676,7 +863,7 @@ async function avisarReservada(tx: Db, ctx: Contexto, sesionId: string) {
 }
 
 async function proteger(
-  ctx: Quien,
+  ctx: Contexto,
   pago: Fila,
   referencia: string | null,
   sesionId: string,

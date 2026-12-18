@@ -60,6 +60,7 @@ const SIMBOLO: Record<MontoPagado["moneda"], string> = {
   BOB: "Bs",
   ARS: "ARS",
   USD: "US$",
+  USDC: "USDC",
 };
 
 const numero = new Intl.NumberFormat("es-BO", {

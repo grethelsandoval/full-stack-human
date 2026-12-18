@@ -1,0 +1,353 @@
+{
+  "slug": "pollar-usdc",
+  "automerge": true,
+  "tareas": [
+    {
+      "clave": "base-usdc",
+      "titulo": "Base: USDC como moneda, contratos de escrow y cuentas de Pollar",
+      "riesgo": "alto",
+      "dependencias": [],
+      "definicion": "El esquema, los tipos y los contratos que usan las demás tareas existen, con versiones simuladas, y la app sigue compilando y pasando sus pruebas.",
+      "descripcion": "Lee antes `.claude/builds/pollar-usdc.md`.\n\nTarea base: pequeña y estable. No cambia el comportamiento de nada que ya funcione.\n\n- **Migración** `supabase/app/migrations/0011_pollar_usdc.sql`:\n  - tabla `cuentas_pollar (pollar_id text primary key, persona_id uuid not null unique references personas (id), billetera text, actualizada_en timestamptz not null)`;\n  - `USDC` en los `check` de moneda de `precios`, `pagos` y `liberaciones` (junto a `BOB` y `ARS`);\n  - en `pagos`: `escrow text` (id del contrato, nulo hasta desplegarlo);\n  - en `ajustes`: `comision_usdc_pct numeric check (comision_usdc_pct >= 0 and comision_usdc_pct < 100)`, nula hasta que administración la fije.\n  Comprueba que se aplica sobre `0001`…`0010` en la base de pruebas.\n- **Dominio** `src/dominio/pagos.ts`: `USDC` en `MONEDAS` con la etiqueta «USDC»; `formatear` da «3,00 USDC». Corrige lo que deje de compilar: `src/admin/paginas/precios.tsx`, `src/dapp/screens/Payment.tsx` y `src/dapp/screens/Payments.tsx`, sin mostrar USDC todavía en esas pantallas.\n- **Pasarela** `servidor/comun/conectores.ts`: `Importe` suma campos opcionales `pagador?: string` (billetera del builder), `destino?: string` (billetera de la profesional) y `comisionPct?: number`. `Operacion` suma `firmar?: { xdr: string; red: \"testnet\" }`: la transacción que debe firmar el navegador cuando la operación queda `pendiente`. La pasarela simulada acepta y guarda esos campos.\n- **Escrow** `servidor/comun/escrow.ts`: interfaz `Escrow` con `desplegar`, `prepararFondeo`, `consultar`, `liberar`, `disputar` y `resolver`, y `escrowSimulado()` en memoria para las pruebas, con fallos programables como la pasarela simulada.\n- **Red** `servidor/comun/red-stellar.ts`: interfaz `RedStellar` con `existe(cuenta)`, `tieneLinea(cuenta, activo)`, `financiarConFriendbot(cuenta)` y `enviar({ desde, hacia, monto, activo })`, y `redSimulada()`.\n- **Entorno** `servidor/comun/pasarela-entorno.ts`: mueve aquí, sin cambiar nada, la elección de pasarela que hoy está en `api/index.ts`, y que `api/index.ts` la importe. Las tareas de pago cambiarán solo este archivo.\n- **Tipos** `servidor/comun/tablas.ts`: fila de `cuentas_pollar` y columnas nuevas.\n- **Dependencia** `@stellar/stellar-sdk` en `package.json` (con `package-lock.json`), para firmar en el servidor.\n- **Variables** nuevas en `.env.example`, sin valores, con la tabla del plan.",
+      "archivos": [
+        "supabase/app/migrations/0011_pollar_usdc.sql",
+        "src/dominio/pagos.ts",
+        "src/dominio/pagos-usdc.test.ts",
+        "src/admin/paginas/precios.tsx",
+        "src/dapp/screens/Payment.tsx",
+        "src/dapp/screens/Payments.tsx",
+        "servidor/comun/conectores.ts",
+        "servidor/comun/escrow.ts",
+        "servidor/comun/escrow.test.ts",
+        "servidor/comun/red-stellar.ts",
+        "servidor/comun/pasarela-entorno.ts",
+        "servidor/comun/base-usdc.test.ts",
+        "servidor/comun/tablas.ts",
+        "api/index.ts",
+        "package.json",
+        "package-lock.json",
+        ".env.example"
+      ],
+      "referencias": [],
+      "pruebas": [
+        {
+          "archivo": "src/dominio/pagos-usdc.test.ts",
+          "espera": "`formatear({ centavos: 300, moneda: \"USDC\" })` da «3,00 USDC»; una moneda desconocida sigue lanzando; BOB y ARS no cambian."
+        },
+        {
+          "archivo": "servidor/comun/base-usdc.test.ts",
+          "espera": "La migración 0011 se aplica después de las anteriores. Un pago en USDC se guarda; una moneda `EUR` se rechaza. `cuentas_pollar` no admite dos filas con el mismo `persona_id`. `comision_usdc_pct` rechaza 100 y negativos. La pasarela simulada devuelve `firmar` cuando se le programa una operación pendiente."
+        },
+        {
+          "archivo": "servidor/comun/escrow.test.ts",
+          "espera": "El escrow simulado: desplegar dos veces con la misma clave devuelve el mismo contrato; fondear, liberar y resolver cambian su estado; liberar sin fondos falla; un fallo programado lanza sin cambiar el estado."
+        }
+      ]
+    },
+    {
+      "clave": "pollar-servidor",
+      "titulo": "Ingreso con Pollar: el servidor comprueba quién entra",
+      "riesgo": "alto",
+      "dependencias": [
+        "base-usdc"
+      ],
+      "definicion": "Con un token válido de Pollar el servidor reconoce a la persona, su rol y su billetera; con uno vencido, ajeno o de otro proveedor responde 401.",
+      "descripcion": "Lee antes `.claude/builds/pollar-usdc.md`.\n\n- `servidor/comun/identidad-pollar.ts`: verificador que llama a `POST https://server.api.pollar.xyz/v3/tokens/verify` con la cabecera `x-pollar-api-key: POLLAR_SECRET_KEY` y el cuerpo `{ \"token\": \"…\" }`. Respuesta buena: `SERVER_TOKEN_VERIFIED` con `{ userId, applicationId, expiresAt, network, wallet, profile, authProvider }`. Documentación: https://docs.pollar.xyz/docs/sdk-reference/server-api\n- Solo vale `authProvider` de Google con correo en el perfil. El correo se guarda en minúsculas. `network` distinto de `testnet` no vale en este build.\n- `SDK_AUTH_TOKEN_EXPIRED`, `SDK_AUTH_INVALID_TOKEN` y `SDK_TOKEN_WRONG_APPLICATION` dan 401. Sin respuesta de Pollar o con 5xx: 503 «No pudimos comprobar tu sesión…», como hoy.\n- **Caché:** guarda la cuenta comprobada por la huella SHA-256 del token, hasta `expiresAt` y como mucho 5 minutos. Nunca guarda el token en claro ni lo escribe en registros.\n- **Cuenta:** la primera vez crea la fila de `cuentas_pollar` con un `persona_id` nuevo (uuid) y la billetera. Las siguientes actualiza la billetera si cambió. Dos primeras entradas a la vez crean una sola persona.\n- `servidor/comun/identidad.ts`: `identificar` recibe un verificador genérico `(token, ahora) => Promise<Cuenta | null>`. `verificarToken` y `verificadorSupabase` se quedan como están: los usa el sitio de pacientes.\n- `Cuenta` suma `billetera?: string`. `rolDe` no cambia: los roles siguen por correo.\n- `api/index.ts`: usa Pollar si existe `POLLAR_SECRET_KEY`; si no, nadie tiene sesión. Deja de usar Supabase para la app.",
+      "archivos": [
+        "servidor/comun/identidad-pollar.ts",
+        "servidor/comun/identidad-pollar.test.ts",
+        "servidor/comun/identidad.ts",
+        "api/index.ts"
+      ],
+      "referencias": [],
+      "pruebas": [
+        {
+          "caso": "CP-A-01",
+          "archivo": "servidor/comun/identidad-pollar.test.ts",
+          "espera": "Con `fetch` simulado: token válido de Google → persona nueva con su billetera y rol builder; el correo de una profesional activa → rol profesional; el de administración → administración. Token vencido, inválido o de otra aplicación → 401. Proveedor GitHub o correo vacío → 401. Red `public` → 401. Pollar caído → 503. El mismo token dos veces dentro de 5 minutos llama a Pollar una sola vez. Dos primeras entradas a la vez crean una sola persona. El token no aparece en ningún registro."
+        }
+      ]
+    },
+    {
+      "clave": "pollar-navegador",
+      "titulo": "Ingreso con Pollar en la app",
+      "riesgo": "alto",
+      "dependencias": [],
+      "definicion": "Con `VITE_SERVIDOR=si`, builders, profesionales y administración entran con Google por Pollar y la app manda ese token al servidor; sin la variable sigue la demo de hoy.",
+      "descripcion": "Lee antes `.claude/builds/pollar-usdc.md`.\n\n- `src/cliente/modo.ts`: `hayServidor()` es `import.meta.env.VITE_SERVIDOR === \"si\"`. Reemplaza con ella cada uso de `VITE_SUPABASE_URL` como señal de servidor en `src/dapp/DAppRoot.tsx`, `src/dapp/DApp.tsx`, `src/panel/Marco.tsx`, `src/landing/Empresas.tsx` y `src/dapp/datos/servidor.ts`.\n- `src/cliente/sesion.ts` mantiene su API (`configurada`, `entrar`, `salir`, `token`, `cuenta`, `observar`), ahora sobre Pollar (`@pollar/core` / `@pollar/react`, clave `VITE_POLLAR_PUBLISHABLE_KEY`): `entrar` = `login({ provider: \"google\" })`; `token` = el token de acceso del SDK, para `Authorization: Bearer`; `cuenta` = id, correo y nombre del perfil. La app deja de cargar `@supabase/supabase-js`. Documentación: https://docs.pollar.xyz/docs/sdk-reference/pollar-react y https://docs.pollar.xyz/docs/sdk-reference/pollar-core\n- El `PollarProvider` envuelve el modo servidor de la app y los paneles de profesional y administración, para que las tareas siguientes puedan firmar con su billetera.\n- Textos: «Entrar con Google», como hoy. Ninguna palabra de billetera ni de cripto.\n- Regla que cambia (aprobada, D6): `src/dapp/datos/servidor-sesiones.test.tsx` prohíbe hoy `@pollar/*` en el paquete con servidor. Ahora se permite `@pollar/*`; siguen prohibidos `@trustless-work/*`, `useWallet` y `escrow` del modo demo.",
+      "archivos": [
+        "src/cliente/modo.ts",
+        "src/cliente/modo.test.ts",
+        "src/cliente/sesion.ts",
+        "src/cliente/sesion.test.ts",
+        "src/dapp/DAppRoot.tsx",
+        "src/dapp/DApp.tsx",
+        "src/panel/Marco.tsx",
+        "src/landing/Empresas.tsx",
+        "src/dapp/datos/servidor.ts",
+        "src/dapp/datos/servidor-sesiones.test.tsx"
+      ],
+      "referencias": [
+        {
+          "nombre": "Tablero A",
+          "detalle": "`docs/prototipos/tableros/A-Cuenta-e-ingreso.dc.html`. El ingreso no cambia de aspecto: mismo botón «Entrar con Google», mismos estados de carga y error."
+        }
+      ],
+      "pruebas": [
+        {
+          "archivo": "src/cliente/modo.test.ts",
+          "espera": "`hayServidor()` es verdadero solo con `VITE_SERVIDOR=si`; con `no`, vacío o ausente es falso."
+        },
+        {
+          "caso": "CP-A-01",
+          "archivo": "src/cliente/sesion.test.ts",
+          "espera": "Con Pollar simulado: `entrar` pide Google; `token` devuelve el token del SDK o `null` sin sesión; `cuenta` da id, correo en minúsculas y nombre; `observar` avisa al entrar y al salir; `salir` no falla sin sesión. Ningún import de `@supabase/supabase-js`."
+        },
+        {
+          "archivo": "src/dapp/datos/servidor-sesiones.test.tsx",
+          "espera": "El paquete con servidor puede importar `@pollar/*` y sigue sin importar `@trustless-work/*`, `useWallet` ni `escrow`."
+        }
+      ]
+    },
+    {
+      "clave": "fondos-prueba",
+      "titulo": "Fondos de prueba en testnet",
+      "riesgo": "normal",
+      "dependencias": [
+        "base-usdc"
+      ],
+      "definicion": "En testnet, el builder pulsa un botón y recibe USDC de prueba en su cuenta, preparada si hacía falta.",
+      "descripcion": "Lee antes `.claude/builds/pollar-usdc.md`.\n\n- `servidor/comun/red-horizon.ts`: implementación real de `RedStellar` con `@stellar/stellar-sdk` y Horizon testnet (`https://horizon-testnet.stellar.org`); Friendbot en `https://friendbot.stellar.org`.\n- `POST /api/fondos-prueba` (rol builder), en `servidor/fondos-prueba.ts` y `servidor/fondos-prueba.rutas.ts`, registrada en `servidor/modulos.ts`:\n  - Solo si `STELLAR_RED=testnet` y existen `FSH_USDC_EMISOR` y `FSH_USDC_EMISOR_CLAVE`. Si no, 404.\n  - Usa la billetera de `cuentas_pollar` de quien pide. Sin billetera: 409.\n  - Si la cuenta no existe en la red, la financia con Friendbot.\n  - Sin línea de confianza al activo: 409 `sin_linea` (la crea el navegador).\n  - Envía **1.000 USDC** de prueba desde el emisor. Como mucho una vez por minuto por persona; antes, 429 con los segundos que faltan.\n  - Nunca devuelve ni registra claves.\n- `src/dapp/paginas/fondos-prueba.tsx`: componente `FondosDePrueba` para la pantalla de pago. Si falta la línea, la crea con `setTrustline({ code: \"USDC\", issuer: VITE_USDC_EMISOR })` de Pollar y vuelve a pedir. Texto del botón: «Cargar saldo de prueba»; al terminar: «Listo: sumamos 1.000 USDC de prueba.». Solo se muestra con `VITE_STELLAR_RED=testnet`.",
+      "archivos": [
+        "servidor/comun/red-horizon.ts",
+        "servidor/fondos-prueba.ts",
+        "servidor/fondos-prueba.rutas.ts",
+        "servidor/fondos-prueba.test.ts",
+        "servidor/modulos.ts",
+        "src/dapp/paginas/fondos-prueba.tsx",
+        "src/dapp/paginas/fondos-prueba.test.tsx"
+      ],
+      "referencias": [
+        {
+          "nombre": "Tablero G",
+          "detalle": "`docs/prototipos/tableros/G-Pago-protegido.dc.html`. El botón es secundario (`Boton variante=\"secundario\"`), debajo del total, con texto de ayuda «Solo para probar: no es dinero real.». Estados: cargando («Cargando saldo…»), hecho, espera (con los segundos que faltan) y error con reintento."
+        }
+      ],
+      "pruebas": [
+        {
+          "archivo": "servidor/fondos-prueba.test.ts",
+          "espera": "Con la red simulada: cuenta inexistente → Friendbot y luego 1.000 enviados; cuenta con línea → 1.000 enviados; sin línea → 409 `sin_linea` y nada enviado; segundo pedido en menos de 60 s → 429; a los 60 s exactos vuelve a aceptar; red `public` o sin emisor → 404; sin billetera → 409. Ninguna respuesta contiene la clave del emisor."
+        },
+        {
+          "archivo": "src/dapp/paginas/fondos-prueba.test.tsx",
+          "espera": "Con `sin_linea`, crea la línea con Pollar y repite el pedido una vez. Muestra el éxito, la espera con segundos y el error con reintento. Fuera de testnet no se muestra."
+        }
+      ]
+    },
+    {
+      "clave": "escrow-trustless",
+      "titulo": "Escrow de Trustless Work y pasarela USDC",
+      "riesgo": "alto",
+      "dependencias": [
+        "base-usdc"
+      ],
+      "definicion": "Un pago en USDC despliega un escrow con la profesional como receptora, devuelve la transacción de fondeo para el builder y libera o devuelve con la firma de la plataforma.",
+      "descripcion": "Lee antes `.claude/builds/pollar-usdc.md`.\n\n- `servidor/comun/escrow-trustless.ts`: `Escrow` real sobre la API REST de Trustless Work en testnet (`https://dev.api.trustlesswork.com`, clave `TRUSTLESS_WORK_API_KEY`; confirma el nombre de la cabecera en https://docs.trustlesswork.com). Tipo **single-release**. Roles (decidido el 19/12, porque quien abre la disputa no puede resolverla): `approver`, `serviceProvider`, `releaseSigner` y `platformAddress` = cuenta de la plataforma (`FSH_STELLAR_CLAVE_PLATAFORMA`); `disputeResolver` = una segunda cuenta de la plataforma, el resolutor (`FSH_STELLAR_CLAVE_RESOLUTOR`); `receiver` = billetera de la profesional. Devolver = la plataforma abre la disputa y el resolutor la resuelve con todo al pagador; las dos firmas se hacen en el servidor. Suma `FSH_STELLAR_CLAVE_RESOLUTOR` a `.env.example`, sin valor. Activo: `USDC` con emisor `FSH_USDC_EMISOR`. Las transacciones que firma la plataforma se firman en el servidor con `FSH_STELLAR_CLAVE_PLATAFORMA` y se envían con `/helper/send-transaction`. Respeta el límite de 50 pedidos por minuto.\n- `servidor/comun/pasarela-usdc.ts`: `Pasarela` para `moneda = \"USDC\"` sobre un `Escrow`:\n  - `cobrar`: exige `pagador`, `destino` y `comisionPct`; si el destino no tiene línea de confianza al activo, operación `rechazada`. Despliega el escrow (idempotente por `clave`) con `platformFee = comisionPct` y devuelve `pendiente` con `firmar` = fondeo que firma el pagador.\n  - `consultar`: `hecha` cuando el escrow tiene el monto completo; `pendiente` antes.\n  - `liberar`: aprobar y liberar. `devolver`: disputa y resolución con todo al pagador.\n- `servidor/comun/pasarela-entorno.ts`: una pasarela compuesta: `USDC` va a `pasarela-usdc` solo si están las variables de testnet; `BOB` y `ARS` siguen como hoy.\n- Nada de esto expone claves en respuestas, errores ni registros.",
+      "archivos": [
+        "servidor/comun/escrow-trustless.ts",
+        "servidor/comun/escrow-trustless.test.ts",
+        "servidor/comun/pasarela-usdc.ts",
+        "servidor/comun/pasarela-usdc.test.ts",
+        "servidor/comun/pasarela-entorno.ts",
+        ".env.example"
+      ],
+      "referencias": [],
+      "pruebas": [
+        {
+          "archivo": "servidor/comun/pasarela-usdc.test.ts",
+          "espera": "Sobre `escrowSimulado`: cobrar dos veces con la misma clave despliega un solo escrow; queda `pendiente` con `firmar`; tras fondear, `consultar` da `hecha`; fondeo parcial sigue `pendiente`; destino sin línea → `rechazada` sin desplegar; liberar envía al destino; devolver deja todo al pagador; un fallo de red lanza y repetir no despliega otro escrow."
+        },
+        {
+          "archivo": "servidor/comun/escrow-trustless.test.ts",
+          "espera": "Con `fetch` simulado: el despliegue manda roles, monto, `platformFee` y activo correctos; las firmas de plataforma se hacen en el servidor y la clave nunca aparece en el cuerpo enviado ni en errores; un 429 se reintenta sin duplicar."
+        }
+      ]
+    },
+    {
+      "clave": "pagos-usdc-servidor",
+      "titulo": "Pagar una sesión en USDC",
+      "riesgo": "alto",
+      "dependencias": [
+        "base-usdc"
+      ],
+      "definicion": "Un builder paga una sesión en USDC: el pago queda creado con la transacción a firmar, pasa a protegido al verse el escrow fondeado y se libera a la profesional con las reglas de siempre.",
+      "descripcion": "Lee antes `.claude/builds/pollar-usdc.md`.\n\n- `servidor/pagos.ts`:\n  - `USDC` solo con alcance `sesion` (el módulo completo en USDC queda fuera: la profesional de cada sesión no se conoce al pagar). Con `completo`: 422 «Elige pagar por sesión.».\n  - Exige la billetera del builder y la de la profesional de esa sesión (`cuentas_pollar` vía `profesionales.persona_id`). Sin alguna: 409 «Este pago no está disponible para esta sesión.».\n  - Exige `ajustes.comision_usdc_pct`; sin ella, el mismo 409 que hoy cuando falta el monto de la profesional.\n  - Llama a la pasarela con `pagador`, `destino` y `comisionPct`. Guarda `pagos.escrow`. `pago_profesional_bs = 0`.\n  - Con operación `pendiente`, la respuesta incluye `firmar` (solo para quien paga).\n- `servidor/pagos.rutas.ts`: `GET /api/pagos/:id` vuelve a consultar la pasarela si el pago sigue `creado`, como `sincronizar`.\n- `servidor/trabajos.ts`: un trabajo consulta los pagos USDC `creado` de menos de 24 h y los pasa a `protegido`; los de más de 24 h sin fondeo quedan `devuelto` sin movimiento y liberan la reserva de la sesión.\n- `servidor/precios.ts`: acepta `USDC` y la comisión (`comision_usdc_pct`, de 0 a menos de 100) en lo que administración guarda y lee. `GET /api/precios` muestra USDC al builder solo si está activa.\n- Liberaciones, devoluciones y casos usan la pasarela como hoy: no cambian sus reglas.",
+      "archivos": [
+        "servidor/pagos.ts",
+        "servidor/pagos.rutas.ts",
+        "servidor/pagos-usdc.test.ts",
+        "servidor/trabajos.ts",
+        "servidor/precios.ts",
+        "servidor/precios-usdc.test.ts"
+      ],
+      "referencias": [],
+      "pruebas": [
+        {
+          "archivo": "servidor/pagos-usdc.test.ts",
+          "espera": "Con la pasarela simulada: pago por sesión en USDC → `creado` con `firmar`; al resolverse la operación → `protegido`; repetir la clave no crea otro; `completo` en USDC → 422; profesional sin billetera → 409; sin comisión → 409; `pago_profesional_bs` = 0; el trabajo pasa a `protegido` los fondeados y a `devuelto` los de más de 24 h, una sola vez aunque corra dos veces; otra persona no ve `firmar`. La sesión confirmada libera por la pasarela con su clave."
+        },
+        {
+          "archivo": "servidor/precios-usdc.test.ts",
+          "espera": "Administración guarda el precio USDC y la comisión; 100 o negativo → 422; el builder ve USDC solo activa; BOB y ARS no cambian."
+        }
+      ]
+    },
+    {
+      "clave": "pagos-usdc-pantalla",
+      "titulo": "Pantalla de pago: pagar en USDC",
+      "riesgo": "alto",
+      "dependencias": [
+        "pollar-navegador",
+        "fondos-prueba",
+        "pagos-usdc-servidor"
+      ],
+      "definicion": "En la pantalla de pago el builder elige USDC, firma con su cuenta y ve el pago protegido, sin palabras de cripto fuera de «USDC».",
+      "descripcion": "Lee antes `.claude/builds/pollar-usdc.md`.\n\n- `src/dapp/datos/servidor-sesiones.ts`: el pedido de pago admite `USDC`; si la respuesta trae `firmar`, la firma y envía con `signAndSubmitTx(xdr)` de Pollar y luego consulta `GET /api/pagos/:id` cada 3 s, hasta 2 minutos, hasta ver `protegido`.\n- `src/dapp/paginas/pagar.tsx`:\n  - USDC aparece como otra moneda solo si `GET /api/precios` la trae, y solo para pagar por sesión.\n  - Antes de pagar crea la línea de confianza si falta (`setTrustline`), sin decirlo.\n  - Muestra `FondosDePrueba` de `src/dapp/paginas/fondos-prueba.tsx` en testnet.\n  - Estados: «Confirmando el pago…» mientras se espera; protegido como hoy; si pasan 2 minutos: «Tu pago sigue en proceso. Te avisaremos cuando se confirme.»; si se rechaza la firma: «No se completó el pago. No se cobró nada.».\n- Regla D6: «USDC» es la única palabra nueva. Ningún «billetera», «blockchain», «Stellar», «cripto», «token» ni «firma» en pantalla.",
+      "archivos": [
+        "src/dapp/datos/servidor-sesiones.ts",
+        "src/dapp/paginas/pagar.tsx",
+        "src/dapp/paginas/pagar-usdc.test.tsx"
+      ],
+      "referencias": [
+        {
+          "nombre": "Tablero G",
+          "detalle": "`docs/prototipos/tableros/G-Pago-protegido.dc.html`. La moneda se elige con los mismos controles que Bs y ARS; el monto se muestra «3,00 USDC». Tras pagar, la misma confirmación de pago protegido que hoy."
+        }
+      ],
+      "pruebas": [
+        {
+          "caso": "CP-G-01",
+          "archivo": "src/dapp/paginas/pagar-usdc.test.tsx",
+          "espera": "Con Pollar y la API simulados: elegir USDC y pagar firma una vez y muestra «Confirmando el pago…» y luego protegido; firma rechazada → «No se completó el pago. No se cobró nada.»; a los 2 minutos sin confirmar → aviso de en proceso; USDC no aparece para módulo completo ni si la API no lo trae; sin línea, la crea antes de pagar; el texto de la pantalla no contiene billetera, blockchain, Stellar, cripto, token ni firma."
+        }
+      ]
+    },
+    {
+      "clave": "admin-usdc",
+      "titulo": "Administración: precio y comisión en USDC, y métricas",
+      "riesgo": "alto",
+      "dependencias": [
+        "pagos-usdc-servidor"
+      ],
+      "definicion": "Administración fija el precio por sesión en USDC y la comisión de FSH, y ve los montos en USDC en las métricas.",
+      "descripcion": "Lee antes `.claude/builds/pollar-usdc.md`.\n\n- `src/admin/paginas/precios.tsx`: una fila USDC como Bs y ARS (monto por sesión, activa o no) y el campo «Comisión de FSH en USDC (%)», de 0 a menos de 100, con su explicación: «La profesional recibe el resto del pago de cada sesión en USDC.».\n- `servidor/metricas.ts` y `src/admin/paginas/metricas.tsx`: USDC como una moneda más en protegido y liberado; nunca se suma con Bs ni ARS.",
+      "archivos": [
+        "src/admin/paginas/precios.tsx",
+        "src/admin/paginas/precios-usdc.test.tsx",
+        "servidor/metricas.ts",
+        "servidor/metricas-usdc.test.ts",
+        "src/admin/paginas/metricas.tsx"
+      ],
+      "referencias": [
+        {
+          "nombre": "Tablero N2",
+          "detalle": "`docs/prototipos/tableros/N2-Admin-precios-y-modulos.dc.html`. Misma tabla de monedas; la comisión va debajo, con el texto de ayuda."
+        },
+        {
+          "nombre": "Tablero N3",
+          "detalle": "`docs/prototipos/tableros/N3-Admin-metricas-y-pendientes.dc.html`. Una columna por moneda."
+        }
+      ],
+      "pruebas": [
+        {
+          "archivo": "src/admin/paginas/precios-usdc.test.tsx",
+          "espera": "Guarda precio USDC y comisión; 100 o negativo muestra error y no guarda; Bs y ARS siguen igual."
+        },
+        {
+          "archivo": "servidor/metricas-usdc.test.ts",
+          "espera": "Un pago USDC protegido y otro liberado aparecen en su columna; los totales de Bs y ARS no cambian."
+        }
+      ]
+    },
+    {
+      "clave": "profesional-usdc",
+      "titulo": "Profesional: lista para cobrar en USDC",
+      "riesgo": "normal",
+      "dependencias": [
+        "pollar-navegador"
+      ],
+      "definicion": "Al entrar, una profesional activa queda lista para recibir USDC sin ver ningún paso técnico.",
+      "descripcion": "Lee antes `.claude/builds/pollar-usdc.md`.\n\n- `src/profesional/Profesional.tsx`: tras entrar una profesional `activa`, si su cuenta no tiene línea de confianza al activo USDC (`VITE_USDC_EMISOR`), la crea con `setTrustline` de Pollar en segundo plano, una vez por sesión del navegador. Si falla, no muestra nada y reintenta en la próxima entrada: sus sesiones simplemente no ofrecen USDC hasta entonces.\n- No se muestra ninguna palabra nueva.",
+      "archivos": [
+        "src/profesional/Profesional.tsx",
+        "src/profesional/usdc.test.tsx"
+      ],
+      "referencias": [
+        {
+          "nombre": "Tablero M",
+          "detalle": "`docs/prototipos/tableros/M-Profesional-cuenta.dc.html`. Sin cambios visibles."
+        }
+      ],
+      "pruebas": [
+        {
+          "archivo": "src/profesional/usdc.test.tsx",
+          "espera": "Con Pollar simulado: profesional activa sin línea → la crea una vez; con línea → no hace nada; invitada o de baja → no hace nada; un fallo no muestra nada en pantalla."
+        }
+      ]
+    },
+    {
+      "clave": "docs-usdc",
+      "titulo": "Guía de puesta en marcha: Pollar y USDC de prueba",
+      "riesgo": "normal",
+      "dependencias": [
+        "base-usdc"
+      ],
+      "definicion": "La guía explica cómo dejar andando el ingreso con Pollar y los pagos USDC en testnet, usando el script que genera las variables.",
+      "descripcion": "Lee antes `.claude/builds/pollar-usdc.md`.\n\n- `docs/puesta-en-marcha.md`: la app ya no usa Google Cloud ni Supabase Auth (pacientes sí). Pasos nuevos: claves de Pollar de testnet, clave de Trustless Work de testnet, cuentas de la plataforma y del emisor, variables de la tabla del plan y `VITE_SERVIDOR=si` como último paso.\n- `scripts/generar-entorno.mjs` **ya existe**: genera `app.env` y `pacientes.env` con todas las claves que se pueden crear, incluidas las cuentas de testnet de la plataforma y del emisor (con `--friendbot` las financia), y deja vacías las que se copian de Supabase, Pollar y Trustless Work. No crees otro script de cuentas. La guía lo usa como paso de secretos, en lugar de los comandos `openssl` a mano.\n- `scripts/generar-entorno.test.ts`: pruebas de ese script, sin cambiar lo que hace.\n- `scripts/comprobar-entorno.mjs`: suma las variables nuevas a la lista de la app.\n- `AGENTS.md`: la regla «sin palabras de cripto» admite «USDC» solo en el flujo de pago (D6).",
+      "archivos": [
+        "docs/puesta-en-marcha.md",
+        "scripts/generar-entorno.test.ts",
+        "scripts/comprobar-entorno.mjs",
+        "AGENTS.md"
+      ],
+      "referencias": [],
+      "pruebas": [
+        {
+          "archivo": "scripts/generar-entorno.test.ts",
+          "espera": "Ejecutando el script en una carpeta temporal: crea los dos archivos con permisos 600; las claves de firma son iguales en los dos y las de trabajos distintas; la clave pública del pase verifica una firma hecha con la privada; las direcciones de testnet tienen formato StrKey válido; la salida en pantalla no contiene ningún valor secreto de los archivos; se niega dentro del repositorio, con una URL sin https y si los archivos ya existen sin --forzar. Sin red: no usa --friendbot."
+        }
+      ]
+    },
+    {
+      "clave": "cierre-usdc",
+      "titulo": "Cierre: casos y comprobación final de Pollar y USDC",
+      "riesgo": "normal",
+      "dependencias": [
+        "pollar-servidor",
+        "pollar-navegador",
+        "fondos-prueba",
+        "escrow-trustless",
+        "pagos-usdc-servidor",
+        "pagos-usdc-pantalla",
+        "admin-usdc",
+        "profesional-usdc",
+        "docs-usdc"
+      ],
+      "definicion": "Los casos de qa/casos describen el ingreso con Pollar y el pago en USDC, y todas las comprobaciones pasan.",
+      "descripcion": "Lee antes `.claude/builds/pollar-usdc.md`.\n\n- `qa/casos/A-acceso.md`: el ingreso es con Google por Pollar en la app; pacientes sigue con Supabase y TOTP.\n- `qa/casos/G-pagos.md`: casos nuevos de pago por sesión en USDC (camino normal, firma rechazada, sin confirmar en 24 h, profesional sin cuenta lista) y de fondos de prueba. Marca los cubiertos por las pruebas de este build.\n- `qa/casos/README.md`: tablas y estados.\n- `npm test`, `npm run lint` y `npm run build` pasan.",
+      "archivos": [
+        "qa/casos/A-acceso.md",
+        "qa/casos/G-pagos.md",
+        "qa/casos/README.md",
+        "qa/casos/cierre-usdc.test.ts"
+      ],
+      "referencias": [],
+      "pruebas": [
+        {
+          "archivo": "qa/casos/cierre-usdc.test.ts",
+          "espera": "Cada caso nuevo de G-pagos.md con estado «cubierto» nombra un archivo de prueba que existe."
+        }
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import { useDatos } from "../../panel/usarDatos";
 import { Cargando, ErrorConReintento, Filtros } from "../../ui";
 import "./metricas.css";
 
-type Moneda = "BOB" | "ARS";
+type Moneda = "BOB" | "ARS" | "USDC";
 type Rango = "todo" | "mes" | "siete" | "personalizado";
 
 interface Dinero {
@@ -70,6 +70,7 @@ const TARJETAS: {
 const MONEDAS: { moneda: Moneda; titulo: string }[] = [
   { moneda: "BOB", titulo: "Bolivianos (Bs)" },
   { moneda: "ARS", titulo: "Pesos argentinos (ARS)" },
+  { moneda: "USDC", titulo: "USDC" },
 ];
 
 function diaEnBolivia(fecha: Date) {

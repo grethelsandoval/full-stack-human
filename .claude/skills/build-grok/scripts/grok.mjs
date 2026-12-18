@@ -12,7 +12,9 @@ import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const SLUG = 'plataforma'
+// El build que siguen los trabajadores: `FSH_BUILD=<slug>`. Por defecto, el primero.
+const SLUG = process.env.FSH_BUILD ?? 'plataforma'
+if (!/^[a-z0-9-]+$/.test(SLUG)) throw new Error(`FSH_BUILD no válido: ${SLUG}`)
 const REPO = 'raptor0929/full-stack-human'
 const BASE = `build/${SLUG}`
 const BUILD = '.claude/skills/build/scripts/build.mjs'
@@ -406,7 +408,7 @@ class Trabajador {
 
 const CIERRE = 'Termina con un resumen breve en español (qué cambió y qué decisiones técnicas tomaste) y, en la última línea, `RESULTADO: LISTO`, o `RESULTADO: BLOQUEO: qué falta, opciones y cuál recomiendas` si falta una regla de producto.'
 
-const encargoInicial = (t) => `Construyes una tarea del build \`${SLUG}\` sin nadie delante: no preguntes nada. Lee primero \`AGENTS.md\` y \`.claude/builds/plataforma.md\`; no leas \`plataforma.json\`: lo tuyo está en el issue de abajo.
+const encargoInicial = (t) => `Construyes una tarea del build \`${SLUG}\` sin nadie delante: no preguntes nada. Lee primero \`AGENTS.md\` y \`.claude/builds/${SLUG}.md\`; no leas \`${SLUG}.json\`: lo tuyo está en el issue de abajo.
 
 La rama \`${t.rama}\` ya está lista y unida a \`${BASE}\`. Puede tener trabajo de un agente que se detuvo: míralo con \`git diff origin/${BASE}...HEAD\`, aprovéchalo y completa solo lo que falte.
 

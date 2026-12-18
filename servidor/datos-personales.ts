@@ -299,6 +299,10 @@ export async function borrarCuenta(
          )`,
       [anonima, persona.nombre],
     );
+    // La fila de Pollar apunta a esta persona. Sin soltarla, el borrado falla.
+    await tx.consultar("delete from cuentas_pollar where persona_id = $1", [
+      persona.id,
+    ]);
     // Avisos, preferencias, estado de pruebas y «avísame» se van con la cuenta.
     await tx.consultar("delete from personas where id = $1", [persona.id]);
 
