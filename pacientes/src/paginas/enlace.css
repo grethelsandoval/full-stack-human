@@ -1,0 +1,67 @@
+/* Dialog that shows a one-time test link. The token wraps instead of widening the page. */
+
+.pa-enlace {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pa-enlace-motivo {
+  margin: 0;
+  color: var(--ui-texto-2);
+}
+
+.pa-enlace-campo {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pa-enlace-campo label {
+  font-weight: 600;
+}
+
+.pa-enlace-campo input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--ui-borde-control);
+  border-radius: 12px;
+  background: var(--ui-tarjeta-suave);
+  color: var(--ui-texto);
+  font: inherit;
+}
+
+.pa-enlace-campo input:focus-visible {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 3px;
+}
+
+.pa-enlace-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.pa-enlace-vista {
+  min-width: 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--ui-fondo);
+}
+
+.pa-enlace-vista h2 {
+  font-family: var(--fsh-font-display);
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+@media (max-width: 599px) {
+  .pa-enlace-acciones .ui-boton {
+    flex: 1 1 140px;
+  }
+}
