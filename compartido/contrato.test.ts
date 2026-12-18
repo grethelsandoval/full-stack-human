@@ -33,6 +33,7 @@ describe("contrato entre los dos sitios", () => {
       { tipo: "estado_prueba", codigo, prueba: "check", estado: "pendiente", fecha },
       { tipo: "acceso", profesional, codigo, accion: "abrir", fecha },
       { tipo: "nombres", profesional, codigos: [codigo] },
+      { tipo: "lista_accesos", profesional, desde: "", hasta: "", pagina: 1 },
     ];
     for (const mensaje of aPacientes) {
       expect(validarMensaje("a_pacientes", mensaje)).toEqual({ ok: true, mensaje });
@@ -77,5 +78,36 @@ describe("contrato entre los dos sitios", () => {
     expect(validarMensaje("a_app", { tipo: "nombres", profesional, codigos: muchos.slice(0, 500) }).ok).toBe(true);
     expect(validarMensaje("a_app", { tipo: "nombres", profesional, codigos: muchos }).ok).toBe(false);
     expect(validarMensaje("a_app", { tipo: "nombres", profesional, codigos: [codigo, codigo] }).ok).toBe(false);
+  });
+
+  it("lista_accesos pide una página del registro y no admite contenido", () => {
+    const pedido = {
+      tipo: "lista_accesos",
+      profesional,
+      desde: fecha,
+      hasta: fecha,
+      pagina: 1,
+    };
+    expect(validarMensaje("a_app", pedido)).toEqual({ ok: true, mensaje: pedido });
+    expect(validarMensaje("a_app", { ...pedido, desde: "", hasta: "" }).ok).toBe(true);
+    expect(validarMensaje("a_pacientes", pedido)).toEqual({
+      ok: false,
+      motivo: "tipo_desconocido",
+    });
+    expect(validarMensaje("a_app", { ...pedido, contenido: "una nota" })).toEqual({
+      ok: false,
+      motivo: "campo_de_mas",
+    });
+    for (const campo of ["nota", "notas", "respuestas", "informe", "puntaje"]) {
+      expect(validarMensaje("a_app", { ...pedido, [campo]: "algo" }).ok).toBe(false);
+    }
+    expect(validarMensaje("a_app", { ...pedido, pagina: 0 }).ok).toBe(false);
+    expect(validarMensaje("a_app", { ...pedido, pagina: 1.5 }).ok).toBe(false);
+    expect(validarMensaje("a_app", { ...pedido, pagina: "1" }).ok).toBe(false);
+    expect(validarMensaje("a_app", { ...pedido, desde: "2026-12-17" }).ok).toBe(false);
+    expect(validarMensaje("a_app", { ...pedido, hasta: "ayer" }).ok).toBe(false);
+    expect(
+      validarMensaje("a_app", { tipo: "lista_accesos", profesional, pagina: 1 }).ok,
+    ).toBe(false);
   });
 });

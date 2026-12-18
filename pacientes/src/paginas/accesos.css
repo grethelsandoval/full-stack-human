@@ -1,0 +1,66 @@
+/* Registro de accesos. Cabe en 375 px: la tabla se apila y no se desplaza de lado. */
+
+.pa-accesos {
+  min-width: 0;
+}
+
+.pa-accesos-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: end;
+}
+
+.pa-accesos-filtros .ui-campo {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.pa-accesos-tabla {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+.pa-accesos-tabla th {
+  padding: 0 12px 4px;
+  color: var(--ui-texto-2);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.pa-accesos-tabla td {
+  padding: 14px 12px;
+  background: var(--ui-tarjeta-suave);
+  border-top: 1px solid var(--ui-borde);
+  border-bottom: 1px solid var(--ui-borde);
+  overflow-wrap: anywhere;
+}
+
+.pa-accesos-tabla td:first-child {
+  border-left: 1px solid var(--ui-borde);
+  border-radius: 16px 0 0 16px;
+}
+
+.pa-accesos-tabla td:last-child {
+  border-right: 1px solid var(--ui-borde);
+  border-radius: 0 16px 16px 0;
+}
+
+.pa-accesos-paginas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+@media (max-width: 480px) {
+  .pa-accesos-tabla th,
+  .pa-accesos-tabla td {
+    padding-right: 8px;
+    padding-left: 8px;
+    font-size: 14px;
+  }
+}

@@ -22,7 +22,8 @@ export type MensajeAPacientes =
 export type MensajeAApp =
   | { tipo: "estado_prueba"; codigo: string; prueba: Prueba; estado: EstadoPrueba; fecha: string }
   | { tipo: "acceso"; profesional: string; codigo: string; accion: AccionAcceso; fecha: string }
-  | { tipo: "nombres"; profesional: string; codigos: string[] };
+  | { tipo: "nombres"; profesional: string; codigos: string[] }
+  | { tipo: "lista_accesos"; profesional: string; desde: string; hasta: string; pagina: number };
 
 export type Mensaje<D extends Direccion> = D extends "a_pacientes" ? MensajeAPacientes : MensajeAApp;
 
@@ -59,6 +60,13 @@ const listaDeCodigos: Regla = (v) =>
   v.every(esUuid) &&
   new Set(v).size === v.length;
 
+/** Fecha UTC o vacío: el extremo vacío no limita el registro. */
+const fechaOVacia: Regla = (v) => v === "" || esFechaUtc(v);
+
+/** Página del registro, empezando en 1. El tope evita un salto absurdo. */
+const pagina: Regla = (v) =>
+  typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= 10_000;
+
 const FORMAS: Record<Direccion, Record<string, Record<string, Regla>>> = {
   a_pacientes: {
     profesional_activa: { profesional: esUuid },
@@ -80,6 +88,12 @@ const FORMAS: Record<Direccion, Record<string, Record<string, Regla>>> = {
       fecha: esFechaUtc,
     },
     nombres: { profesional: esUuid, codigos: listaDeCodigos },
+    lista_accesos: {
+      profesional: esUuid,
+      desde: fechaOVacia,
+      hasta: fechaOVacia,
+      pagina,
+    },
   },
 };
 

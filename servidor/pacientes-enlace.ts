@@ -356,7 +356,8 @@ export async function recibirDePacientes(
   await db.transaccion(async (tx) => {
     if (!(await esNuevo(tx, id, ahora))) return;
     if (mensaje.tipo === "estado_prueba") await guardarEstado(tx, mensaje);
-    else await guardarAcceso(tx, mensaje);
+    else if (mensaje.tipo === "acceso") await guardarAcceso(tx, mensaje);
+    else throw noValido();
   });
   return undefined;
 }
