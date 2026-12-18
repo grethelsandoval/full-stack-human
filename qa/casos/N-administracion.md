@@ -8,7 +8,7 @@ Qué significa cada estado: [README](README.md).
 - Motivo: Falta el panel de administración
 - Prioridad: alta
 - Sección del recorrido: Administración 6. Por resolver
-- Relacionado: RN-07, RN-08
+- Relacionado: RN-07, RN-08, CP-N-31, CP-N-32
 - Origen: plan de QA (doc. 13)
 
 **Dado** una disputa abierta,
@@ -86,12 +86,12 @@ Qué significa cada estado: [README](README.md).
 - Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
 - Prioridad: alta
 - Sección del recorrido: Administración 2. Psicólogas
-- Relacionado: CP-N-06
-- Origen: propuesto para completar el panel, 17/12/2026
+- Relacionado: CP-N-06, CP-N-29, CP-N-30
+- Origen: propuesto para completar el panel, 17/12/2026. Cambió el 18/12/2026 por la baja programada (D-68)
 
 **Dado** una psicóloga con sesiones pagadas que aún no ocurren,
-**cuando** el administrador intenta darla de baja,
-**entonces** la app le muestra cuáles son y no la da de baja hasta resolverlas.
+**cuando** el administrador la da de baja y lo confirma,
+**entonces** queda en «Baja programada»: la app muestra cuáles son esas sesiones, ella las sigue dando, no recibe reservas nuevas y su módulo deja de aparecer en el catálogo.
 
 ## CP-N-08 · Fijar el precio por moneda
 
@@ -360,3 +360,211 @@ Qué significa cada estado: [README](README.md).
 **Dado** un administrador,
 **cuando** cambia el monto en bolivianos que recibe la psicóloga por sesión y lo confirma,
 **entonces** se aplica a las sesiones que se paguen desde ese momento. Las ya pagadas conservan el monto anterior.
+
+## CP-N-28 · Ficha de una psicóloga
+
+- Estado: por escribir
+- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Prioridad: media
+- Sección del recorrido: Administración 2. Psicólogas
+- Relacionado: CP-N-07, CP-N-26
+- Origen: pantalla aprobada el 18/12/2026 (prototipo N4)
+
+**Dado** una psicóloga registrada,
+**cuando** el administrador abre su ficha desde la lista de psicólogas,
+**entonces** ve sus módulos y su estado, las sesiones pagadas que faltan, los alumnos que acompaña y sus cobros en bolivianos. No ve pruebas, puntajes ni notas.
+
+## CP-N-29 · Cancelar la baja programada
+
+- Estado: por escribir
+- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Prioridad: media
+- Sección del recorrido: Administración 2. Psicólogas
+- Relacionado: CP-N-07
+- Origen: decisión del 18/12/2026 (D-68)
+
+**Dado** una psicóloga en «Baja programada»,
+**cuando** el administrador cancela la baja,
+**entonces** vuelve a estar activa, recibe reservas nuevas y su módulo vuelve al catálogo. Queda en el historial de cambios.
+
+## CP-N-30 · La baja se completa sola
+
+- Estado: por escribir
+- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Prioridad: alta
+- Sección del recorrido: Administración 2. Psicólogas
+- Relacionado: CP-N-07, CP-N-06, CP-Q-04
+- Origen: decisión del 18/12/2026 (D-68)
+
+**Dado** una psicóloga en «Baja programada»,
+**cuando** termina su última sesión pagada pendiente,
+**entonces** la baja se completa sola: ya no puede entrar a su panel ni al sitio de pacientes, y se conserva su historial.
+
+## CP-N-31 · Pedir la versión de la psicóloga
+
+- Estado: por escribir
+- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Prioridad: alta
+- Sección del recorrido: Administración 6. Por resolver
+- Relacionado: CP-N-01, CP-I-01
+- Origen: decisión del 18/12/2026 (D-69)
+
+**Dado** un alumno que reporta un problema con una sesión,
+**cuando** se abre el reporte,
+**entonces** la psicóloga recibe un aviso para dar su versión y tiene 48 h. Mientras tanto, el administrador ve el reporte, pero no puede decidir.
+
+## CP-N-32 · La psicóloga no responde
+
+- Estado: por escribir
+- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Prioridad: alta
+- Sección del recorrido: Administración 6. Por resolver
+- Relacionado: CP-N-01, CP-N-31
+- Origen: decisión del 18/12/2026 (D-69)
+
+**Dado** un reporte en el que la psicóloga no respondió en 48 h,
+**cuando** el administrador lo abre,
+**entonces** puede decidir con lo que hay: devolver el pago, liberarlo o reprogramar la sesión, sin dividir el pago.
+
+## CP-N-33 · Decidir sin motivo
+
+- Estado: por escribir
+- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Prioridad: media
+- Sección del recorrido: Administración 6. Por resolver
+- Relacionado: CP-N-01
+- Origen: pantalla aprobada el 18/12/2026 (prototipo N5)
+
+**Dado** un reporte listo para decidir,
+**cuando** el administrador confirma sin elegir una decisión o sin escribir el motivo,
+**entonces** la app no guarda nada y le pide las dos cosas.
+
+## CP-N-34 · El plazo se detiene durante la revisión
+
+- Estado: por escribir
+- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Prioridad: alta
+- Sección del recorrido: Administración 6. Por resolver
+- Relacionado: CP-H-02, CP-N-01
+- Origen: decisión del 18/12/2026 (D-69)
+
+**Dado** una sesión reportada antes de que se libere su pago,
+**cuando** pasan 48 h mientras se revisa,
+**entonces** el pago sigue protegido hasta que el administrador decide.
+
+## CP-N-35 · Buscar a un alumno
+
+- Estado: por escribir
+- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Prioridad: media
+- Sección del recorrido: Administración 8. Alumnos
+- Relacionado: CP-N-36
+- Origen: decisión del 18/12/2026 (D-70)
+
+**Dado** un administrador,
+**cuando** busca a un alumno por nombre o correo,
+**entonces** ve los alumnos que coinciden. Con menos de 3 letras, la app le pide escribir más; si no hay nadie, se lo dice.
+
+## CP-N-36 · Ficha del alumno solo para mirar
+
+- Estado: por escribir
+- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Prioridad: alta
+- Sección del recorrido: Administración 8. Alumnos
+- Relacionado: CP-N-22, CP-N-35
+- Origen: decisión del 18/12/2026 (D-70)
+
+**Dado** la ficha de un alumno,
+**cuando** el administrador la abre,
+**entonces** ve sus sesiones, pagos por moneda, faltas y certificados, sin ningún botón para cambiarlos. No ve respuestas del check, pruebas, puntajes, notas, profesión ni edad. La terapia aparece como «Sesión de acompañamiento emocional».
+
+## CP-N-37 · Alumno con cuenta eliminada
+
+- Estado: por escribir
+- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Prioridad: media
+- Sección del recorrido: Administración 8. Alumnos
+- Relacionado: CP-K-01
+- Origen: pantalla aprobada el 18/12/2026 (prototipo N6)
+
+**Dado** un alumno que eliminó su cuenta,
+**cuando** el administrador busca sus datos,
+**entonces** ve «Cuenta eliminada» y sus pagos sin nombre. No ve sus datos personales.
+
+## CP-N-38 · Dar y quitar el acceso al sitio de pacientes
+
+- Estado: por escribir
+- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Prioridad: alta
+- Sección del recorrido: Administración 9. Accesos y equipo
+- Relacionado: CP-Q-01, CP-Q-04, CP-N-25
+- Origen: decisión del 18/12/2026 (D-72)
+
+**Dado** cualquier administrador,
+**cuando** da o quita el acceso de una psicóloga al sitio de pacientes y lo confirma,
+**entonces** el cambio vale de inmediato y queda en el historial. La lista muestra quién tiene acceso y su último ingreso, nunca el contenido de las carpetas.
+
+## CP-N-39 · Acceso a una psicóloga de baja
+
+- Estado: por escribir
+- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Prioridad: media
+- Sección del recorrido: Administración 9. Accesos y equipo
+- Relacionado: CP-N-06, CP-N-38
+- Origen: decisión del 18/12/2026 (D-72)
+
+**Dado** una psicóloga de baja,
+**cuando** el administrador intenta darle acceso al sitio de pacientes,
+**entonces** la app no lo permite y explica que primero tiene que volver a estar activa.
+
+## CP-N-40 · Solo la persona principal maneja el equipo
+
+- Estado: por escribir
+- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Prioridad: alta
+- Sección del recorrido: Administración 9. Accesos y equipo
+- Relacionado: CP-N-02, CP-N-41
+- Origen: decisión del 18/12/2026 (D-71)
+
+**Dado** un administrador que no es la persona principal,
+**cuando** abre el equipo de administración,
+**entonces** no puede agregar ni quitar administradores ni ceder el rol. Sí puede dar y quitar accesos al sitio de pacientes.
+
+## CP-N-41 · Ceder el rol principal
+
+- Estado: por escribir
+- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Prioridad: alta
+- Sección del recorrido: Administración 9. Accesos y equipo
+- Relacionado: CP-N-40, CP-N-42
+- Origen: decisión del 18/12/2026 (D-71)
+
+**Dado** la persona principal,
+**cuando** cede el rol a otro administrador,
+**entonces** sigue siendo la principal hasta que la otra persona acepta. Siempre hay una sola persona principal, y la primera es quien se registró primero.
+
+## CP-N-42 · La principal no se quita a sí misma
+
+- Estado: por escribir
+- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Prioridad: media
+- Sección del recorrido: Administración 9. Accesos y equipo
+- Relacionado: CP-N-41
+- Origen: decisión del 18/12/2026 (D-71)
+
+**Dado** la persona principal,
+**cuando** intenta quitarse del equipo,
+**entonces** la app no lo permite y le pide ceder antes el rol principal.
+
+## CP-N-43 · Agregar un administrador con otro rol
+
+- Estado: por escribir
+- Motivo: El caso está definido. Su test se escribe al empezar esa pantalla
+- Prioridad: media
+- Sección del recorrido: Administración 9. Accesos y equipo
+- Relacionado: CP-N-05, CP-N-40
+- Origen: decisión del 18/12/2026 (D-71)
+
+**Dado** un correo que ya es de una psicóloga o de un alumno,
+**cuando** la persona principal intenta agregarlo como administrador,
+**entonces** la app no lo agrega y explica que cada correo tiene un solo rol.
