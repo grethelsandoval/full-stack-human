@@ -156,3 +156,56 @@ describe.each(["pglite", "postgres"] as const)("base %s", (version) => {
     ]);
   });
 });
+
+/** Cuenta las consultas de un envío: simples (`Q`) o cerradas con `Sync` (`S`). */
+function consultasEn(datos: Buffer): number {
+  let total = 0;
+  for (let i = 0; i + 5 <= datos.length; i += 1 + datos.readInt32BE(i + 1)) {
+    const tipo = String.fromCharCode(datos[i]);
+    if (tipo === "Q" || tipo === "S") total += 1;
+  }
+  return total;
+}
+
+// El repartidor de Supabase (modo transacción) se queda sin responder si una
+// conexión recibe otra consulta antes de contestar la anterior.
+it("una conexión no envía otra consulta hasta recibir la respuesta anterior", async () => {
+  const pglite = await PGlite.create();
+  let maximo = 0;
+  const servidor = createServer((conexion) => {
+    let turno = Promise.resolve();
+    let sinResponder = 0;
+    let saludo = true;
+    conexion.on("data", (datos: Buffer) => {
+      // El primer envío es el saludo y no lleva tipo de mensaje.
+      const consultas = saludo ? 0 : consultasEn(datos);
+      saludo = false;
+      sinResponder += consultas;
+      maximo = Math.max(maximo, sinResponder);
+      turno = turno.then(async () => {
+        const respuesta = await pglite.execProtocolRaw(new Uint8Array(datos));
+        sinResponder -= consultas;
+        if (conexion.writable) conexion.write(respuesta);
+      });
+    });
+    conexion.on("error", () => {});
+  });
+  await new Promise<void>((listo) => servidor.listen(0, "127.0.0.1", listo));
+  const { port } = servidor.address() as AddressInfo;
+  const db = dbPostgres(`postgres://postgres@127.0.0.1:${port}/postgres`, 1);
+  try {
+    // Con la conexión ya abierta, como en un sitio en uso.
+    await db.consultar("select 1");
+    const filas = await Promise.all(
+      [1, 2, 3, 4, 5, 6].map((n) =>
+        db.consultar<{ n: number }>(`select ${n} as n`),
+      ),
+    );
+    expect(filas.map(([fila]) => fila.n)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(maximo).toBe(1);
+  } finally {
+    await db.cerrar();
+    await new Promise((listo) => servidor.close(listo));
+    await pglite.close();
+  }
+});

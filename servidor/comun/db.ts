@@ -49,6 +49,9 @@ export function dbPostgres(
     // El repartidor de conexiones de Supabase no admite consultas preparadas.
     prepare: false,
     max: conexiones,
+    // Tampoco admite varias consultas seguidas por una conexión: se queda sin
+    // responder. Las que no caben esperan su turno.
+    max_pipeline: 1,
     idle_timeout: 20,
     connect_timeout: 10,
     onnotice: () => {},
