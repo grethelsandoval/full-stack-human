@@ -65,6 +65,7 @@ interface FilaLiberacion {
   pago_id: string;
   monto: number;
   liberada_en: Date | string;
+  motivo: string;
 }
 
 const iso = (fecha: Date | string) =>
@@ -146,7 +147,7 @@ export async function verMetricas(
        where estado <> 'creado'`,
     ),
     db.consultar<FilaLiberacion>(
-      `select pago_id, monto, liberada_en from liberaciones
+      `select pago_id, monto, liberada_en, motivo from liberaciones
        where estado = 'liberada' and liberada_en is not null`,
     ),
     db.consultar<{ falta_en: Date | string }>(
@@ -156,7 +157,16 @@ export async function verMetricas(
   ]);
 
   const porPago = new Map<string, Payment["releases"]>();
+  const devueltoPorPago = new Map<string, number>();
   for (const fila of liberaciones) {
+    // A refund is not money released to the professional.
+    if (fila.motivo.startsWith("devolver:")) {
+      devueltoPorPago.set(
+        fila.pago_id,
+        (devueltoPorPago.get(fila.pago_id) ?? 0) + fila.monto,
+      );
+      continue;
+    }
     const lista = porPago.get(fila.pago_id) ?? [];
     lista.push({ at: iso(fila.liberada_en), amount: fila.monto });
     porPago.set(fila.pago_id, lista);
@@ -167,13 +177,15 @@ export async function verMetricas(
     if (!esMoneda(pago.moneda)) continue;
     const releases = porPago.get(pago.id) ?? [];
     const liberado = releases.reduce((suma, item) => suma + item.amount, 0);
+    const devueltoEnFilas = devueltoPorPago.get(pago.id) ?? 0;
+    const devueltoPorEstado =
+      pago.estado === "devuelto" ? Math.max(0, pago.monto - liberado) : 0;
     payments.push({
       paidAt: iso(pago.creado_en),
       currency: pago.moneda,
       amount: pago.monto,
       releases,
-      refunded:
-        pago.estado === "devuelto" ? Math.max(0, pago.monto - liberado) : 0,
+      refunded: Math.max(devueltoEnFilas, devueltoPorEstado),
     });
   }
 
