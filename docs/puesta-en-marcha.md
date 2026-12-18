@@ -18,6 +18,60 @@ Los precios cambian. Antes de crear algo de pago, confirma el plan y el costo en
 
 El botón de Google de pacientes no tiene una línea de precio propia en esta guía. Si Google pide una cuenta de facturación, la decisión está en esa página. Pollar y Trustless Work, en este build, se usan en testnet: confirma el plan en las páginas de la tabla.
 
+## Ruta rápida, desde otra computadora
+
+Tres scripts hacen la parte repetitiva. Lo que pide una cuenta (crear las bases, Google, Pollar, Trustless Work y el segundo paso) sigue siendo a mano: pasos 1 y 3 a 6.
+
+**Lo que necesitas en esa computadora:** Git, Node 24 y npm 11.10 o superior (`node -v`, `npm -v`).
+
+```sh
+git clone https://github.com/grethelsandoval/full-stack-human.git
+cd full-stack-human
+npm ci
+```
+
+**Antes de los comandos:**
+
+1. Crea las dos bases de Supabase (paso 1) y haz los pasos 3 a 6: Google y segundo paso en pacientes, Pollar y Trustless Work en la app.
+2. Elige los nombres de los dos proyectos de Vercel, por ejemplo `fsh-app` y `fsh-pacientes`. Su dirección será normalmente `https://` + nombre + `.vercel.app`. Si Vercel asigna otra, corrígela después en los archivos y repite el paso 4 de abajo.
+3. Crea un token de Vercel en <https://vercel.com/account/tokens>. No lo pegues en un archivo ni en un chat.
+
+**Los comandos, en orden:**
+
+```sh
+# 1. Genera las claves. Escribe ~/fsh-entorno/app.env y ~/fsh-entorno/pacientes.env
+node scripts/generar-entorno.mjs --app-url=https://fsh-app.vercel.app --pacientes-url=https://fsh-pacientes.vercel.app --friendbot
+
+# 2. Abre los dos archivos y rellena lo que quedó vacío (el script lo lista):
+#    DATABASE_URL de cada base, las claves de Pollar y Trustless Work, y en pacientes VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY.
+
+# 3. Migraciones y primera persona de administración. Primero mira qué haría:
+node scripts/aplicar-migraciones.mjs --admin=administracion@ejemplo.com --simular
+node scripts/aplicar-migraciones.mjs --admin=administracion@ejemplo.com
+
+# 4. Proyectos de Vercel, variables y primera publicación (sin encender el servidor):
+VERCEL_TOKEN=el-token node scripts/configurar-vercel.mjs --app=fsh-app --pacientes=fsh-pacientes --simular
+VERCEL_TOKEN=el-token node scripts/configurar-vercel.mjs --app=fsh-app --pacientes=fsh-pacientes --desplegar
+
+# 5. Tareas cada minuto, cuando los dos sitios ya responden en su dirección:
+node scripts/aplicar-migraciones.mjs --cron
+
+# 6. Haz la comprobación del paso 11. Luego enciende el modo servidor:
+VERCEL_TOKEN=el-token node scripts/configurar-vercel.mjs --app=fsh-app --pacientes=fsh-pacientes --sitio=app --encender-servidor --desplegar
+```
+
+`administracion@ejemplo.com` y `el-token` son ejemplos: usa el correo de Google de quien administra y tu token. Para no dejar el token en el historial de la Terminal, escribe primero `read -s VERCEL_TOKEN && export VERCEL_TOKEN` y pégalo ahí.
+
+Qué hace cada uno:
+
+- **`generar-entorno.mjs`**: paso 9. Crea todas las claves que se pueden generar y deja vacías las que se copian.
+- **`aplicar-migraciones.mjs`**: pasos 7, 8 y 10. Aplica en orden las migraciones que falten en cada base, cada una en su transacción, y anota cuáles corrió en un esquema privado (`fsh_privado`), así repetirlo no hace nada. Con `--admin` agrega a administración; con `--cron` activa `pg_cron` y `pg_net`, guarda los dos secretos en Vault y programa el minuto. Si ya corriste migraciones a mano en el SQL Editor, se detiene: pásale `--ya-aplicadas=NNNN` con el número de la última que corriste.
+- **`configurar-vercel.mjs`**: pasos 2, 9 y 12. Crea cada proyecto si no existe, enlazado al repositorio, y fija la carpeta raíz (`pacientes` en el de pacientes), Vite, Node 24 y los archivos fuera de la raíz. Sube las variables a Production: las claves como *sensitive*, que Vercel no vuelve a mostrar. Con `--desplegar` publica la rama `main` y espera a que termine. Si los proyectos son de un equipo de Vercel, añade `--equipo=` y el nombre corto del equipo; para otro repositorio, `--repo=dueño/nombre`.
+
+Los tres leen `~/fsh-entorno` (o la carpeta que les pases primero), no imprimen valores y aceptan `--sitio=app` o `--sitio=pacientes` para trabajar con uno solo. Para crear un proyecto nuevo enlazado al repositorio, la app de GitHub de Vercel tiene que tener acceso a ese repositorio. Si no lo tiene, crea el proyecto a mano (paso 2) con el mismo nombre y repite el paso 4: el script lo encuentra y solo lo ajusta.
+
+Las secciones siguientes explican cada paso a mano, por si prefieres no usar los scripts o algo falla.
+
 ## 1. Los dos proyectos de Supabase
 
 Crea dos proyectos, en organizaciones distintas. Al crear el segundo, elige una organización nueva, no la del primero. Así una clave o una copia de seguridad no vive en el mismo lugar que la otra.
@@ -77,7 +131,7 @@ Solo en el proyecto de Supabase de **pacientes**. La app no lo usa.
 
 ## 7. Migraciones
 
-En cada proyecto de Supabase abre el **SQL Editor**. Pega el archivo, ejecútalo, y sigue con el siguiente. El orden importa. Si uno avisa que algo ya existe, no sigas con el próximo hasta saber por qué.
+Con el script: `node scripts/aplicar-migraciones.mjs` (ver la ruta rápida). A mano: en cada proyecto de Supabase abre el **SQL Editor**. Pega el archivo, ejecútalo, y sigue con el siguiente. El orden importa. Si uno avisa que algo ya existe, no sigas con el próximo hasta saber por qué.
 
 En la base de la **app**, en este orden:
 
@@ -85,6 +139,7 @@ En la base de la **app**, en este orden:
 2. `supabase/app/migrations/0002_aviso_certificado_anulado.sql`
 3. `supabase/app/migrations/0003_mensajes_recibidos.sql`
 4. `supabase/app/migrations/0010_empresas.sql`
+5. `supabase/app/migrations/0011_pollar_usdc.sql`
 
 En la base de **pacientes**:
 
@@ -98,7 +153,7 @@ Estas migraciones solo avanzan. No hay un archivo para deshacerlas.
 
 Solo en la base de la **app**. Un correo tiene un solo rol: administración o profesional, no los dos.
 
-En el SQL Editor, cambia el ejemplo por el correo de Google de quien va a administrar, todo en minúsculas, y ejecútalo:
+Con el script: `node scripts/aplicar-migraciones.mjs --sitio=app --admin=` y el correo. A mano: en el SQL Editor, cambia el ejemplo por el correo de Google de quien va a administrar, todo en minúsculas, y ejecútalo:
 
 ```sql
 insert into administradores (correo, agregado_en)
@@ -133,8 +188,8 @@ Qué hace ese comando:
 - Rellena el par del pase (la privada en la app, la pública en pacientes), las dos claves de firma y las de los trabajos de cada minuto.
 - Las dos claves de firma son distintas entre sí. Cada una tiene el mismo valor en los dos sitios: no las cruces.
 - `FSH_CLAVE_TRABAJOS` es otra clave, distinta en cada sitio.
-- Crea las dos cuentas de testnet: la de la plataforma y la del emisor del USDC de prueba. No hace falta otro script para esas cuentas.
-- Con `--friendbot` pide fondos de prueba para las dos. Solo envía las direcciones públicas, no las claves. Pásalo en esta primera ejecución.
+- Crea las tres cuentas de testnet: la de la plataforma, la que resuelve disputas (el resolutor) y la del emisor del USDC de prueba. No hace falta otro script para esas cuentas.
+- Con `--friendbot` pide fondos de prueba para las tres. Solo envía las direcciones públicas, no las claves. Pásalo en esta primera ejecución.
 - Si no lo pasas, no pide fondos. Para conseguirlos después, usa las direcciones públicas que imprimió en <https://lab.stellar.org>. No vuelvas a generar el archivo solo para financiar: un archivo nuevo trae claves nuevas.
 - Si `app.env` o `pacientes.env` ya existen, el comando se detiene y no los pisa. Otra carpeta, o `--forzar` si de verdad quieres claves nuevas y vas a tirar las anteriores.
 - Deja vacías las que se copian: en la app, `DATABASE_URL`, las dos de Pollar y `TRUSTLESS_WORK_API_KEY`; en pacientes, `DATABASE_URL`, `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`.
@@ -146,7 +201,7 @@ Si todavía no tienes las direcciones de Vercel, omite `--app-url` y `--paciente
 
 `URL_PACIENTES` es la dirección pública del sitio de pacientes (con `https`, sin barra al final). La app la usa para el pase de vinculación de la profesional: desde su panel pide un pase de un solo uso y el navegador abre esa dirección. La misma dirección va en `FSH_URL_PACIENTES` (el servidor de la app envía mensajes) y en `VITE_URL_PACIENTES` (el navegador). El comando, si le pasaste `--pacientes-url`, ya dejó las tres iguales.
 
-Cuando los archivos estén rellenos, pégalos en Vercel (**Settings → Environment Variables**). Después borra la carpeta o guárdala en tu gestor de contraseñas. No la subas al repositorio ni la pegues en un chat.
+Cuando los archivos estén rellenos, súbelos con `scripts/configurar-vercel.mjs` (ver la ruta rápida) o pégalos a mano en Vercel (**Settings → Environment Variables**). Después borra la carpeta o guárdala en tu gestor de contraseñas. No la subas al repositorio ni la pegues en un chat.
 
 ### App
 
@@ -168,7 +223,8 @@ La app no lleva `VITE_SUPABASE_URL` ni `VITE_SUPABASE_ANON_KEY`.
 | `TRUSTLESS_WORK_API_KEY` | Clave de Trustless Work de testnet | Solo el servidor |
 | `STELLAR_RED` | `testnet`. Otro valor apaga USDC en este build | Solo el servidor |
 | `VITE_STELLAR_RED` | El mismo `testnet` | El navegador |
-| `FSH_STELLAR_CLAVE_PLATAFORMA` | Clave secreta de la cuenta de la plataforma | Solo el servidor |
+| `FSH_STELLAR_CLAVE_PLATAFORMA` | Clave secreta de la cuenta de la plataforma: crea, aprueba y libera los pagos, y abre las disputas | Solo el servidor |
+| `FSH_STELLAR_CLAVE_RESOLUTOR` | Clave secreta de la segunda cuenta de la plataforma, la que resuelve disputas (devuelve al builder). No puede ser la misma que la abre | Solo el servidor |
 | `FSH_USDC_EMISOR` | Dirección pública del emisor del USDC de prueba | Solo el servidor |
 | `VITE_USDC_EMISOR` | La misma dirección pública | El navegador |
 | `FSH_USDC_EMISOR_CLAVE` | Clave secreta de ese emisor. Solo testnet | Solo el servidor |
@@ -197,7 +253,7 @@ Los nombres, sin valores, están en `.env.example` y en `pacientes/.env.example`
 
 Cada sitio tiene una dirección `POST /api/trabajos`. La llama Supabase cada minuto, con la clave de ese sitio. Si un trabajo falla, los demás siguen. Dos llamadas a la vez no duplican avisos ni liberaciones.
 
-Cuando el sitio ya tiene su dirección pública y `FSH_CLAVE_TRABAJOS` está en Vercel:
+Cuando el sitio ya tiene su dirección pública y `FSH_CLAVE_TRABAJOS` está en Vercel, `node scripts/aplicar-migraciones.mjs --cron` hace los tres pasos de abajo en las dos bases. A mano:
 
 1. En el Supabase de ese sitio, **Database → Extensions**, activa `pg_cron` y `pg_net`.
 2. Crea dos secretos en Vault (la pantalla Vault del proyecto, o el SQL Editor). Sustituye los textos y no guardes este SQL con los valores reales:
@@ -229,7 +285,7 @@ Publica los dos proyectos en Vercel (Production). `VITE_SERVIDOR` sigue vacía: 
 
 ## 12. Último paso: encender el modo servidor
 
-Cuando lo anterior ya está, en el proyecto de Vercel de la **app** pon `VITE_SERVIDOR` en `si` y vuelve a publicar.
+Cuando lo anterior ya está, en el proyecto de Vercel de la **app** pon `VITE_SERVIDOR` en `si` y vuelve a publicar. Con el script: `configurar-vercel.mjs --sitio=app --encender-servidor --desplegar`.
 
 Solo el valor `si` enciende el modo servidor. Vacía, ausente o con otro valor, la app sigue en la demo de hoy. No escribas `si` en el repositorio.
 
