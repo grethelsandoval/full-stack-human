@@ -168,11 +168,13 @@ class Trabajador {
   // El repositorio es público. Nombra el archivo, nunca el valor.
   async revisarSecretos() {
     const archivos = (await this.git('diff', '--cached', '--name-only', '--diff-filter=d')).split('\n').filter(Boolean)
-    const malos = archivos.filter((a) => {
-      if (/(^|\/)\.env(?!\.example$|\.sample$)/.test(a) || /\.(pem|key|p12|pfx|jks|keystore)$/.test(a)) return true
-      const texto = readFileSync(join(this.dir, a), 'utf8')
-      return /-----BEGIN [A-Z ]*PRIVATE KEY|\b(sk_live_|ghp_|github_pat_|whsec_)\w{16}|\bS[A-Z2-7]{55}\b/.test(texto)
-    })
+    const malos = []
+    for (const a of archivos) {
+      if (/(^|\/)\.env(?!\.example$|\.sample$)/.test(a) || /\.(pem|key|p12|pfx|jks|keystore)$/.test(a)) { malos.push(a); continue }
+      // Solo las líneas que añade este cambio: lo que ya está en el repositorio no es nuevo.
+      const texto = (await this.git('diff', '--cached', '-U0', '--', a)).split('\n').filter((l) => l.startsWith('+')).join('\n')
+      if (/-----BEGIN [A-Z ]*PRIVATE KEY|\b(sk_live_|ghp_|github_pat_|whsec_)\w{16}|\bS[A-Z2-7]{55}\b/.test(texto)) malos.push(a)
+    }
     if (malos.length) {
       await this.git('reset', '-q')
       throw new Error(`Parece haber un secreto en: ${malos.join(', ')}. No se sube nada; revísalo a mano en ${this.dir}.`)
