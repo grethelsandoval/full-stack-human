@@ -110,7 +110,7 @@ export default function Profile({
     .filter(
       (booking) =>
         booking.status === "funded" &&
-        sessionEnd(booking).getTime() > now.getTime(),
+        sessionEnd(booking, findModule(booking.moduleId)).getTime() > now.getTime(),
     )
     .sort((a, b) => a.sessionAt.localeCompare(b.sessionAt))[0];
   const nextModule = next ? findModule(next.moduleId) : undefined;

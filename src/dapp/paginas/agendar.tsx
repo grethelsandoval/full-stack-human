@@ -73,7 +73,9 @@ function sesionesPropias(
     .filter((r) => ACTIVAS.has(r.status) && !excepto(r))
     .map((r) => ({
       iniciaEn: sessionStart(r),
-      minutos: (sessionEnd(r).getTime() - sessionStart(r).getTime()) / 60_000,
+      minutos:
+        (sessionEnd(r, modulos(r.moduleId)).getTime() - sessionStart(r).getTime()) /
+        60_000,
       modulo: modulos(r.moduleId)?.skill ?? "Otro módulo",
     }));
 }
@@ -88,7 +90,7 @@ function Agendar({ route, navigate, now }: PropsPagina<"agendar">) {
   const modulo = catalogo.buscar(route.id);
   if (!modulo) return <ModuloNoEncontrado onVolver={aInicio} />;
 
-  const avance = moduleProgress(sesiones.reservas, modulo.id);
+  const avance = moduleProgress(sesiones.reservas, modulo.id, modulo);
   // Un «próximamente» no se agenda, salvo para quien ya lo empezó (D-37).
   const cerrado = modulo.upcoming && avance.sessions.length === 0;
   if (

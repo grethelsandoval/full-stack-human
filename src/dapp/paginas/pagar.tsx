@@ -13,7 +13,7 @@ export default function PaginaPagar({
   const { agenda, catalogo, pagos, sesiones } = useDatos();
   const { id } = route;
   const modulo = catalogo.buscar(id);
-  const avance = modulo ? moduleProgress(sesiones.reservas, id) : null;
+  const avance = modulo ? moduleProgress(sesiones.reservas, id, modulo) : null;
   const creada =
     avance?.active?.status === "created" ? avance.active : null;
   const horario =

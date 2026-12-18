@@ -24,7 +24,7 @@ export function ModuleCard({
   onSelect: (module: TrainingModule) => void;
 }) {
   const info = LAYERS[module.layer];
-  const progress = moduleProgress(bookings, module.id);
+  const progress = moduleProgress(bookings, module.id, module);
   const status = progress.completed
     ? "Completado"
     : progress.sessions.length > 0

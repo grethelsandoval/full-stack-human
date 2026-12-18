@@ -18,15 +18,22 @@ type Envio = "listo" | "guardando" | "sin-conexion" | { error: string };
  */
 export default function NameStep({
   initial,
+  profesionInicial = "",
+  edadInicial = null,
   onSave,
 }: {
   initial: string;
+  /** Si ya las escribió, no se piden en blanco al aceptar términos nuevos. */
+  profesionInicial?: string;
+  edadInicial?: number | null;
   onSave: (datos: PrimerAcceso) => Promise<void> | void;
 }) {
   const [nombre, setNombre] = useState(initial);
   const [nombreTocado, setNombreTocado] = useState(false);
-  const [profesion, setProfesion] = useState("");
-  const [edadTexto, setEdadTexto] = useState("");
+  const [profesion, setProfesion] = useState(profesionInicial);
+  const [edadTexto, setEdadTexto] = useState(
+    edadInicial == null ? "" : String(edadInicial),
+  );
   const [acepta, setAcepta] = useState(false);
   const [envio, setEnvio] = useState<Envio>("listo");
   const idNota = useId();

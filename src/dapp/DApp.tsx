@@ -1,5 +1,6 @@
 import { type ComponentProps, useCallback, useEffect, useState } from "react";
-import { ContextoDatos, useDatosLocales } from "./datos/contexto";
+import { ContextoDatos, useDatosLocales, type Datos } from "./datos/contexto";
+import { useDatosServidor } from "./datos/servidor";
 import PaginaAgendar from "./paginas/agendar";
 import PaginaAvisos from "./paginas/avisos";
 import PaginaAyuda from "./paginas/ayuda";
@@ -117,15 +118,33 @@ function Pagina({ route, ...comun }: PropsPagina) {
   }
 }
 
-export default function DApp({
-  escrowConfigured,
-}: {
-  escrowConfigured: boolean;
-}) {
-  const datos = useDatosLocales(escrowConfigured);
+function Cuerpo({ datos }: { datos: Datos }) {
   const [route, navigate] = useHashRoute();
   const now = useNow();
   const { check, cuenta } = datos;
+
+  if (datos.cargando) {
+    return (
+      <div className="fa-app">
+        <p className="ui-cargando" role="status">
+          Cargando…
+        </p>
+      </div>
+    );
+  }
+
+  if (datos.error) {
+    return (
+      <div className="fa-app">
+        <p role="alert">{datos.error}</p>
+        {datos.reintentar && (
+          <button type="button" onClick={datos.reintentar}>
+            Reintentar
+          </button>
+        )}
+      </div>
+    );
+  }
 
   // Los términos y la privacidad se leen también antes de entrar.
   if (
@@ -156,6 +175,8 @@ export default function DApp({
       <div className="fa-app">
         <NameStep
           initial={cuenta.nombreSugerido}
+          profesionInicial={datos.perfil.sobreTi.profesion}
+          edadInicial={datos.perfil.sobreTi.edad}
           onSave={async (primerAcceso) => {
             await cuenta.completarPrimerAcceso(primerAcceso);
             navigate({ name: check.resultado ? "inicio" : "check" });
@@ -172,8 +193,7 @@ export default function DApp({
 
   return (
     <ContextoDatos value={datos}>
-      <div className="fa-app">
-        <Pagina route={effective} navigate={navigate} now={now} />
+      <div className="fa-app" key={check.cuenta}>
         {tab && (
           <TabBar
             active={tab}
@@ -182,7 +202,30 @@ export default function DApp({
             inicial={cuenta.nombre.trim().charAt(0).toUpperCase() || undefined}
           />
         )}
+        <Pagina route={effective} navigate={navigate} now={now} />
       </div>
     </ContextoDatos>
+  );
+}
+
+/** Con servidor, al iniciar: no vuelve al modo local si una petición falla. */
+function DAppServidor() {
+  return <Cuerpo datos={useDatosServidor()} />;
+}
+
+function DAppLocal({ escrowConfigured }: { escrowConfigured: boolean }) {
+  return <Cuerpo datos={useDatosLocales(escrowConfigured)} />;
+}
+
+export default function DApp({
+  escrowConfigured,
+}: {
+  escrowConfigured: boolean;
+}) {
+  const [servidor] = useState(() => Boolean(import.meta.env.VITE_SUPABASE_URL));
+  return servidor ? (
+    <DAppServidor />
+  ) : (
+    <DAppLocal escrowConfigured={escrowConfigured} />
   );
 }

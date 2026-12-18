@@ -49,7 +49,7 @@ export default function PaginaSesion({
     return (
       <Released
         booking={reserva}
-        progress={moduleProgress(sesiones.reservas, modulo.id)}
+        progress={moduleProgress(sesiones.reservas, modulo.id, modulo)}
         onNext={() => aAgendar(modulo)}
         onHome={aInicio}
         onClaim={() => navigate({ name: "reclamar", id: modulo.id })}

@@ -354,7 +354,7 @@ export default function Home({
   const enCursoAhora = modules
     .map((module) => ({
       module,
-      progress: moduleProgress(bookings, module.id),
+      progress: moduleProgress(bookings, module.id, module),
     }))
     .filter(({ progress }) => progress.sessions.length > 0);
   const abierta = enCursoAhora
@@ -676,7 +676,7 @@ export function MiModulo({
   onCertificate: () => void;
   onCatalog: () => void;
 }) {
-  const progress = moduleProgress(bookings, module.id);
+  const progress = moduleProgress(bookings, module.id, module);
   const { total } = progress;
   const capa = LAYERS[module.layer];
   // La última reserva de cada número: una sesión repuesta reemplaza a la anterior.

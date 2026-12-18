@@ -1,4 +1,5 @@
 import { lazy } from "react";
+import { useCuentaDePanel } from "../dapp/datos/servidor";
 import { Marco, type PropsPanel, type Seccion } from "../panel/Marco";
 
 const SECCIONES: readonly Seccion[] = [
@@ -48,9 +49,11 @@ const SECCIONES: readonly Seccion[] = [
 
 /** Panel de administración, en `/admin`. */
 export default function Admin(props: PropsPanel) {
+  const cuenta = useCuentaDePanel(props.cuenta);
   return (
     <Marco
       {...props}
+      cuenta={cuenta}
       rol="administracion"
       base="/admin"
       nombre="Administración"

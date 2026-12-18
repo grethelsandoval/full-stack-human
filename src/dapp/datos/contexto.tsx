@@ -31,6 +31,14 @@ export interface Datos {
   certificados: DatosCertificados;
   perfil: DatosPerfil;
   avisos: DatosAvisos;
+  /**
+   * Versión de servidor: verdadero mientras llega la primera lectura de esta
+   * cuenta. El modo local no lo usa.
+   */
+  cargando?: boolean;
+  /** La lectura del servidor falló. No se vuelve al modo local. */
+  error?: string | null;
+  reintentar?: () => void;
 }
 
 export const ContextoDatos = createContext<Datos | null>(null);

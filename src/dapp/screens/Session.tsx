@@ -330,7 +330,7 @@ export function Ticket({
         body: (
           <>
             Ya puedes entrar. El botón queda abierto hasta las{" "}
-            {formatTime(sessionEnd(booking), tz)} y funciona desde tu celular o
+            {formatTime(sessionEnd(booking, module), tz)} y funciona desde tu celular o
             tu computador.
           </>
         ),
@@ -379,7 +379,7 @@ export function Ticket({
     case "iniciada":
       panel = {
         title:
-          now.getTime() > sessionEnd(booking).getTime()
+          now.getTime() > sessionEnd(booking, module).getTime()
             ? "Recordatorio: confirma tu sesión."
             : undefined,
         body: (
@@ -542,7 +542,7 @@ export function Ticket({
           <dl className="fa-ticket-bot">
             <Kv k="Fecha">{formatDay(start, tz)}</Kv>
             <Kv k="Hora">
-              {formatTime(start, tz)} – {formatTime(sessionEnd(booking), tz)}{" "}
+              {formatTime(start, tz)} – {formatTime(sessionEnd(booking, module), tz)}{" "}
               <span className="fa-xs fa-muted">{offsetLabel(start, tz)}</span>
             </Kv>
             <Kv k="Con">

@@ -83,7 +83,7 @@ function ModuleSessions({
   onOpenBooking: (booking: Booking) => void;
   onSchedule: (module: TrainingModule) => void;
 }) {
-  const progress = moduleProgress(bookings, module.id);
+  const progress = moduleProgress(bookings, module.id, module);
   const current = latestBySession(progress.sessions);
   const rows = current.filter(
     (booking) => filter === "todas" || stateOf(booking) === filter,
@@ -167,10 +167,10 @@ export default function Sessions({
 }) {
   const [filter, setFilter] = useState<Filter>("todas");
   const modules = available.filter(
-    (module) => moduleProgress(bookings, module.id).sessions.length > 0,
+    (module) => moduleProgress(bookings, module.id, module).sessions.length > 0,
   );
   const current = modules.flatMap((module) =>
-    latestBySession(moduleProgress(bookings, module.id).sessions),
+    latestBySession(moduleProgress(bookings, module.id, module).sessions),
   );
   const count = (state: State) =>
     current.filter((booking) => stateOf(booking) === state).length;

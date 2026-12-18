@@ -108,7 +108,12 @@ export function leerPrimerAcceso(cuerpo: unknown): DatosPrimerAcceso {
   return { ...perfil, versionTerminos: version };
 }
 
-/** Guarda el primer acceso una sola vez. */
+/**
+ * Guarda el primer acceso. La misma versión no se vuelve a guardar: si salió
+ * una versión nueva de los términos, solo se anota la aceptación y se
+ * conservan el nombre, la profesión y la edad. Una versión anterior a la
+ * guardada no se acepta.
+ */
 export async function primerAcceso(
   contexto: ConIdentidad,
   datos: DatosPrimerAcceso,
@@ -129,11 +134,21 @@ export async function primerAcceso(
        (id, correo, nombre, profesion, edad, terminos_version, terminos_en)
      values ($1, $2, $3, $4, $5, $6, $7)
      on conflict (id) do update set
-       correo = excluded.correo, nombre = excluded.nombre,
-       profesion = excluded.profesion, edad = excluded.edad,
+       correo = excluded.correo,
+       nombre = case when personas.terminos_en is null
+         then excluded.nombre else personas.nombre end,
+       profesion = case when personas.terminos_en is null
+         then excluded.profesion else personas.profesion end,
+       edad = case when personas.terminos_en is null
+         then excluded.edad else personas.edad end,
        terminos_version = excluded.terminos_version,
        terminos_en = excluded.terminos_en
-     where personas.terminos_en is null and personas.borrada_en is null
+     where personas.borrada_en is null
+       and (
+         personas.terminos_en is null
+         or personas.terminos_version is null
+         or personas.terminos_version < excluded.terminos_version
+       )
      returning id`,
     [
       identidad.id,

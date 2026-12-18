@@ -149,6 +149,7 @@ export interface ModuleProgress {
 export function moduleProgress(
   bookings: Booking[],
   moduleId: string,
+  modulo?: { sessions: number } | null,
 ): ModuleProgress {
   const sessions = bookings
     .filter((booking) => booking.moduleId === moduleId)
@@ -158,7 +159,7 @@ export function moduleProgress(
     (b) => b.status === "released" && !isAbsence(b),
   );
   const released = releasedSessions.length;
-  const total = findModule(moduleId)?.sessions ?? SESSIONS_PER_MODULE;
+  const total = modulo?.sessions ?? findModule(moduleId)?.sessions ?? SESSIONS_PER_MODULE;
   const active =
     sessions.find((b) =>
       ["created", "funded", "approved"].includes(b.status),
@@ -188,9 +189,14 @@ export function sessionStart(booking: Booking) {
   return new Date(booking.sessionAt);
 }
 
-export function sessionEnd(booking: Booking) {
+export function sessionEnd(
+  booking: Booking,
+  modulo?: { sessionMinutes: number } | null,
+) {
   const minutes =
-    findModule(booking.moduleId)?.sessionMinutes ?? SESSION_MINUTES;
+    modulo?.sessionMinutes ??
+    findModule(booking.moduleId)?.sessionMinutes ??
+    SESSION_MINUTES;
   return new Date(sessionStart(booking).getTime() + minutes * 60_000);
 }
 

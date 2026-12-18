@@ -184,8 +184,24 @@ export const timeSlots = [
   { label: "20:00", hour: 20, minute: 0 },
 ];
 
+/**
+ * Módulos que trajo el servidor. `moduleProgress` y `sessionEnd` los consultan
+ * antes que el catálogo del código: si no, uno desconocido usaría 5 sesiones
+ * y 45 minutos.
+ */
+let delServidor: readonly TrainingModule[] = [];
+
+export function fijarCatalogoServidor(modulos: readonly TrainingModule[] | null) {
+  delServidor = modulos ?? [];
+}
+
 export function findModule(id: string | null | undefined) {
-  return catalog.find((module) => module.id === id) ?? null;
+  if (!id) return null;
+  return (
+    delServidor.find((module) => module.id === id) ??
+    catalog.find((module) => module.id === id) ??
+    null
+  );
 }
 
 export function modulesInLayer(layer: Layer) {

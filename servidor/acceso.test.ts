@@ -413,6 +413,32 @@ describe("primer acceso del builder", () => {
     expect(otraVez.estado).toBe(409);
   });
 
+  it("aceptar términos nuevos conserva el nombre, la profesión y la edad", async () => {
+    const token = await firmar();
+    await pedir("POST", "/api/yo/primer-acceso", token, datos);
+    const nueva = await pedir("POST", "/api/yo/primer-acceso", token, {
+      nombre: "Builder Ejemplo",
+      profesion: null,
+      edad: null,
+      versionTerminos: "2027-01-01",
+    });
+    expect(nueva).toEqual({
+      estado: 200,
+      cuerpo: expect.objectContaining({
+        nombre: "Builder Ejemplo",
+        profesion: "Diseñadora",
+        edad: 30,
+        terminosVersion: "2027-01-01",
+      }),
+    });
+
+    const vieja = await pedir("POST", "/api/yo/primer-acceso", token, datos);
+    expect(vieja.estado).toBe(409);
+    expect(
+      (await pedir("GET", "/api/yo", token)).cuerpo.terminosVersion,
+    ).toBe("2027-01-01");
+  });
+
   it.each([
     [{ nombre: "J" }],
     [{ nombre: "12" }],

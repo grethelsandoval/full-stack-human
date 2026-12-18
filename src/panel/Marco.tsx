@@ -19,7 +19,7 @@ export interface Sesion {
   rol: Rol;
 }
 
-/** La cuenta con la que se entra. La real se conecta en otra tarea. */
+/** La cuenta con la que se entra. La de Supabase la arma cada panel. */
 export interface Cuenta {
   /** `undefined` mientras se comprueba; `null` si nadie entró. */
   sesion: Sesion | null | undefined;

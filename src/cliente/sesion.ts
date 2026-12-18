@@ -50,3 +50,63 @@ export async function token(): Promise<string | null> {
   const { data } = await supabase.auth.getSession();
   return data.session?.access_token ?? null;
 }
+
+/** Quién tiene la sesión de Supabase en este navegador. */
+export interface CuentaAuth {
+  id: string;
+  correo: string;
+  /** El que entrega Google, para proponerlo en el primer acceso. */
+  nombre: string;
+}
+
+function cuentaDe(
+  session: {
+    user: {
+      id: string;
+      email?: string;
+      user_metadata?: { full_name?: unknown; name?: unknown };
+    };
+  } | null,
+): CuentaAuth | null {
+  if (!session) return null;
+  const { user } = session;
+  const meta = user.user_metadata;
+  const sugerido = meta?.full_name ?? meta?.name;
+  return {
+    id: user.id,
+    correo: user.email ?? "",
+    nombre: typeof sugerido === "string" ? sugerido : "",
+  };
+}
+
+/** La cuenta de ahora, o `null` si nadie entró o no hay servidor. */
+export async function cuenta(): Promise<CuentaAuth | null> {
+  const supabase = await obtener();
+  if (!supabase) return null;
+  const { data } = await supabase.auth.getSession();
+  return cuentaDe(data.session);
+}
+
+/**
+ * Avisa al entrar, al salir y al cambiar de cuenta. La primera vez avisa con
+ * la cuenta de ahora. Sin servidor, avisa `null` y no escucha nada.
+ */
+export function observar(aviso: (cuenta: CuentaAuth | null) => void): () => void {
+  let cancelado = false;
+  let quitar = () => {};
+  void obtener().then((supabase) => {
+    if (cancelado || !supabase) {
+      if (!cancelado) aviso(null);
+      return;
+    }
+    const { data } = supabase.auth.onAuthStateChange((_evento, session) => {
+      aviso(cuentaDe(session));
+    });
+    quitar = () => data.subscription.unsubscribe();
+    if (cancelado) quitar();
+  });
+  return () => {
+    cancelado = true;
+    quitar();
+  };
+}

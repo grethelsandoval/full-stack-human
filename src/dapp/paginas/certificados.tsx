@@ -17,7 +17,8 @@ export default function PaginaCertificados({
   const { aInicio, aModulo, aModulos } = useDestinos(navigate);
   const { emitidos } = certificados;
   const avanceDe = (id: string) => {
-    const { released, total } = moduleProgress(sesiones.reservas, id);
+    const modulo = catalogo.buscar(id);
+    const { released, total } = moduleProgress(sesiones.reservas, id, modulo);
     return { hechas: Math.min(released, total), total };
   };
   const emitidoDe = (id: string) =>

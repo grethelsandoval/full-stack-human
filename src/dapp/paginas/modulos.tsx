@@ -50,7 +50,7 @@ export function FichaModulo({
   return (
     <ModuleDetail
       module={modulo}
-      progress={moduleProgress(sesiones.reservas, modulo.id)}
+      progress={moduleProgress(sesiones.reservas, modulo.id, modulo)}
       prices={catalogo.precios}
       requested={catalogo.pedidos.includes(modulo.id)}
       onNotify={() => void catalogo.avisame(modulo.id)}
