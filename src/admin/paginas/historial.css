@@ -1,0 +1,68 @@
+/* Historial de solo lectura. Colores: --ui-* en src/brand/tokens.css. */
+
+.ad-historial {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 880px;
+  min-width: 0;
+}
+
+.ad-historial h2,
+.ad-historial h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ad-historial h2 {
+  font-size: 1.25rem;
+}
+
+.ad-historial-cabecera p {
+  margin: 4px 0 0;
+  color: var(--ui-texto-2);
+}
+
+.ad-historial-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ad-historial-cambio {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--ui-borde);
+  border-radius: 20px;
+  background: var(--ui-tarjeta);
+  color: var(--ui-texto);
+}
+
+.ad-historial-cambio p,
+.ad-historial-cambio time {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ad-historial-paginas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ad-historial-paginas p {
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .ad-historial-cambio {
+    padding: 16px;
+  }
+}

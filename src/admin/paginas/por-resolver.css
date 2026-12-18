@@ -1,0 +1,114 @@
+/* Por resolver. Colores: --ui-* en src/brand/tokens.css. */
+
+.ad-pendientes {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 880px;
+  min-width: 0;
+}
+
+.ad-pendientes-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ad-pendientes h2,
+.ad-pendientes h3 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ad-pendientes h2 {
+  font-size: 1.25rem;
+}
+
+.ad-pendientes-cabecera p,
+.ad-pendientes-certificado > p {
+  margin: 4px 0 0;
+  color: var(--ui-texto-2);
+}
+
+.ad-pendientes-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ad-pendiente {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--ui-borde);
+  border-radius: 20px;
+  background: var(--ui-tarjeta);
+  color: var(--ui-texto);
+}
+
+.ad-pendiente p,
+.ad-pendiente dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ad-pendientes-certificado {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--ui-borde);
+}
+
+.ad-pendientes-buscar,
+.ad-pendientes-anular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ad-pendientes-buscar .ui-campo,
+.ad-pendientes-anular .ui-campo {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.ad-pendientes input,
+.ad-pendientes textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ad-pendientes input:focus-visible,
+.ad-pendientes textarea:focus-visible {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 3px;
+}
+
+.ad-pendiente dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.ad-pendiente dt {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .ad-pendiente {
+    padding: 16px;
+  }
+}
