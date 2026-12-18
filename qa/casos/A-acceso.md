@@ -1,5 +1,7 @@
 # A · Acceso
 
+El ingreso a la app (builder, profesional y administración) es con Google por Pollar. El sitio de pacientes no cambia: sigue con Supabase Auth y el segundo paso TOTP.
+
 Qué significa cada estado: [README](README.md).
 
 ## CP-A-01 · Crear cuenta con Google
@@ -11,9 +13,9 @@ Qué significa cada estado: [README](README.md).
 - Relacionado: CC-1, R-A-01
 - Origen: plan de QA (doc. 13)
 
-**Dado** una persona sin cuenta,
-**cuando** entra con Google,
-**entonces** se crea su cuenta y llega al panel o al check.
+**Dado** una persona sin cuenta en la app,
+**cuando** entra con Google por Pollar,
+**entonces** se crea su cuenta y llega al panel o al check. El sitio de pacientes no usa este ingreso: sigue con Supabase Auth y TOTP.
 
 ## CP-A-02 · Cerrar sesión
 

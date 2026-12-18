@@ -154,3 +154,73 @@ Qué significa cada estado: [README](README.md).
 **Dado** un alumno que pagó el módulo completo,
 **cuando** completa una sesión, o pasan 48 h sin que responda,
 **entonces** se libera solo la parte de esa sesión y el resto sigue retenido.
+
+## CP-G-12 · Pagar una sesión en USDC
+
+- Estado: cubierto
+- Resultado hoy: pasa
+- Prueba: `servidor/pagos-usdc.test.ts`, `src/dapp/paginas/pagar-usdc.test.tsx`
+- Prioridad: alta
+- Sección del recorrido: 5. Pagar la sesión
+- Relacionado: CP-G-03, CP-G-08
+- Origen: build pollar-usdc, 18/12/2026
+
+**Dado** una sesión agendada y USDC entre las monedas de esa sesión,
+**cuando** el alumno la paga y el pago se confirma,
+**entonces** queda protegido y se cobra una sola vez. El módulo completo no se paga en USDC.
+
+## CP-G-13 · Firma rechazada
+
+- Estado: cubierto
+- Resultado hoy: pasa
+- Prueba: `src/dapp/paginas/pagar-usdc.test.tsx`
+- Prioridad: alta
+- Sección del recorrido: 5. Pagar la sesión
+- Relacionado: CP-G-02, CP-G-12
+- Origen: build pollar-usdc, 18/12/2026
+
+**Dado** un pago de sesión en USDC,
+**cuando** se rechaza la firma,
+**entonces** no se cobra nada y ve «No se completó el pago. No se cobró nada.».
+
+## CP-G-14 · Sin confirmar en 24 h
+
+- Estado: cubierto
+- Resultado hoy: pasa
+- Prueba: `servidor/pagos-usdc.test.ts`
+- Prioridad: alta
+- Sección del recorrido: 5. Pagar la sesión
+- Relacionado: CP-G-12
+- Origen: build pollar-usdc, 18/12/2026
+
+**Dado** pagos de sesión en USDC, uno ya confirmado, uno sin confirmar desde hace más de 24 h y uno reciente,
+**cuando** corre la revisión,
+**entonces** el confirmado queda protegido, el de más de 24 h se devuelve y su sesión queda cancelada, y el reciente sigue creado. Repetir la revisión no lo hace dos veces.
+
+## CP-G-15 · Profesional sin cuenta lista
+
+- Estado: cubierto
+- Resultado hoy: pasa
+- Prueba: `servidor/pagos-usdc.test.ts`
+- Prioridad: alta
+- Sección del recorrido: 5. Pagar la sesión
+- Relacionado: CP-G-12
+- Origen: build pollar-usdc, 18/12/2026
+
+**Dado** una sesión cuya profesional no tiene la cuenta lista para cobrar,
+**cuando** el alumno intenta pagar en USDC,
+**entonces** no se cobra y se le dice que este pago no está disponible para esta sesión.
+
+## CP-G-16 · Fondos de prueba
+
+- Estado: cubierto
+- Resultado hoy: pasa
+- Prueba: `servidor/fondos-prueba.test.ts`, `src/dapp/paginas/fondos-prueba.test.tsx`
+- Prioridad: alta
+- Sección del recorrido: 5. Pagar la sesión
+- Relacionado: CP-G-05, CP-G-12
+- Origen: build pollar-usdc, 18/12/2026
+
+**Dado** la red de prueba,
+**cuando** el alumno carga saldo de prueba,
+**entonces** suma 1.000 USDC de prueba y tiene que esperar 60 segundos para volver a cargar. Fuera de esa red no se ofrece.
