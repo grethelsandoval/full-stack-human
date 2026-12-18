@@ -6,11 +6,8 @@ import {
 import { pasarelaDeEntorno } from "../servidor/comun/pasarela-entorno.ts";
 import { dbPostgres, type Db } from "../servidor/comun/db.ts";
 import { ErrorApi } from "../servidor/comun/errores.ts";
-import {
-  identificar,
-  verificadorSupabase,
-  type Verificador,
-} from "../servidor/comun/identidad.ts";
+import { verificadorPollar } from "../servidor/comun/identidad-pollar.ts";
+import { identificar } from "../servidor/comun/identidad.ts";
 import { crearEnrutador } from "../servidor/comun/rutas.ts";
 import { rutas } from "../servidor/modulos.ts";
 
@@ -35,20 +32,20 @@ function abrirBase(): Db {
   return (db ??= dbPostgres(url));
 }
 
-// Sin proyecto de Supabase configurado, nadie tiene sesión.
-const urlSupabase = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL;
-const verificador: Verificador | null = urlSupabase
-  ? verificadorSupabase(urlSupabase)
-  : null;
-
-/** Recibe todo `/api/*`. */
+/** Recibe todo `/api/*`. Sin clave de Pollar, nadie tiene sesión. */
 const atender = crearEnrutador(rutas, async (solicitud) => {
   const base = abrirBase();
   const reloj = () => new Date();
+  const clave = process.env.POLLAR_SECRET_KEY;
   return {
     db: base,
     reloj,
-    identidad: await identificar(base, solicitud, verificador, reloj()),
+    identidad: await identificar(
+      base,
+      solicitud,
+      clave ? verificadorPollar(base, clave) : null,
+      reloj(),
+    ),
     ...conectores,
   };
 });

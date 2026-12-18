@@ -1,6 +1,6 @@
 /**
- * Quién pide. El token de Supabase Auth solo dice quién es la persona; el rol
- * se lee de la base en cada petición, para que una baja valga al instante.
+ * Quién pide. El token solo dice quién es la persona; el rol se lee de la
+ * base en cada petición, para que una baja valga al instante.
  */
 import {
   createRemoteJWKSet,
@@ -34,10 +34,27 @@ export function verificadorSupabase(url: string): Verificador {
   };
 }
 
-/** La cuenta que entra: id de Supabase Auth y correo en minúsculas. */
+/** Quién entra: id de la persona y correo en minúsculas. */
 export interface Cuenta {
   id: string;
   correo: string;
+  /** Dirección que entregó Pollar, si ya tiene una. */
+  billetera?: string;
+}
+
+/** Comprueba un token y dice la cuenta, o `null` si no vale. */
+export type VerificarCuenta = (
+  token: string,
+  ahora: Date,
+) => Promise<Cuenta | null>;
+
+/** Pollar o las claves públicas no contestan: la sesión no se cierra. */
+export function sesionNoComprobable() {
+  return new ErrorApi(
+    "no_disponible",
+    503,
+    "No pudimos comprobar tu sesión. Inténtalo otra vez en un momento.",
+  );
 }
 
 interface Metadatos {
@@ -90,11 +107,7 @@ export async function verificarToken(
     if (esDelToken(error)) return null;
     // Sin acceso a las claves públicas: no es culpa de la persona y su
     // sesión no se cierra. Se puede reintentar.
-    throw new ErrorApi(
-      "no_disponible",
-      503,
-      "No pudimos comprobar tu sesión. Inténtalo otra vez en un momento.",
-    );
+    throw sesionNoComprobable();
   }
   const correo = datos.email;
   const app = datos.app_metadata as Metadatos | undefined;
@@ -168,17 +181,18 @@ async function vincular(db: Db, cuenta: Cuenta, profesionalId: string) {
 }
 
 /**
- * Quién pide, para el contexto de cada petición. Sin token, con uno no válido
- * o sin verificador configurado: nadie.
+ * Quién pide, para el contexto de cada petición. Sin token, con uno que no
+ * vale o sin verificador: nadie. La app pasa el de Pollar; el sitio de
+ * pacientes sigue llamando a `verificarToken` por su cuenta.
  */
 export async function identificar(
   db: Db,
   solicitud: Request,
-  verificador: Verificador | null,
+  verificador: VerificarCuenta | null,
   ahora: Date,
 ): Promise<Identidad | null> {
   const token = tokenDe(solicitud);
   if (!token || !verificador) return null;
-  const cuenta = await verificarToken(token, verificador, ahora);
+  const cuenta = await verificador(token, ahora);
   return cuenta && rolDe(db, cuenta);
 }
