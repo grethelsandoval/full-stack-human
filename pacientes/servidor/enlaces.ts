@@ -64,6 +64,8 @@ const MENSAJE_LICENCIA =
 const MENSAJE_RESPUESTAS =
   "Revisa tus respuestas: falta alguna o no corresponde a la pregunta.";
 const MENSAJE_CONFIRMA = "Confirma que eres tú para continuar.";
+const MENSAJE_COMPLETAS =
+  "Este builder ya completó las pruebas. No hace falta otro enlace.";
 
 const AVISOS = {
   vencido: {
@@ -74,7 +76,7 @@ const AVISOS = {
   usado: {
     titulo: "Ya respondiste con este enlace",
     mensaje:
-      "Se usa una sola vez y no muestra tus respuestas. Si necesitas responder de nuevo, pide otro enlace a tu profesional.",
+      "Se usa una sola vez y no muestra tus respuestas. Tu profesional te dará la devolución en las sesiones.",
   },
   no_valido: {
     titulo: "Este enlace no es válido",
@@ -221,6 +223,20 @@ function instrumentosParaCrear(): readonly Instrumento[] {
   return lista;
 }
 
+/**
+ * The configured tests this builder has not completed. Each test is answered
+ * once: a link only asks for the ones still missing.
+ */
+async function pendientes(db: Db, codigo: string): Promise<readonly Instrumento[]> {
+  const lista = instrumentosParaCrear();
+  const hechas = await db.consultar<{ prueba: string }>(
+    `select prueba from pruebas where codigo = $1 and estado = 'completado'`,
+    [codigo],
+  );
+  const completas = new Set(hechas.map((fila) => fila.prueba));
+  return lista.filter((item) => !completas.has(item.id));
+}
+
 function leerCodigo(cuerpo: unknown): string {
   if (!esObjeto(cuerpo) || Object.keys(cuerpo).join(",") !== "codigo") {
     throw noValido();
@@ -258,6 +274,9 @@ export async function crearEnlace(
       [codigo, quien.profesionalId],
     );
     if (asignada.length !== 1) throw noEncontrado();
+    if ((await pendientes(tx, codigo)).length === 0) {
+      throw conflicto(MENSAJE_COMPLETAS);
+    }
     await tx.consultar(
       `update enlaces set anulado_en = $2
         where codigo = $1 and anulado_en is null and usado_en is null`,
@@ -316,8 +335,12 @@ async function buscar(
   return fila ?? null;
 }
 
-function vista(fila: FilaEnlace | null, ahora: Date) {
-  const estado = clasificarEnlace(
+function vista(
+  fila: FilaEnlace | null,
+  ahora: Date,
+  faltan: readonly Instrumento[],
+) {
+  let estado = clasificarEnlace(
     fila
       ? {
           venceEn: fila.vence_en,
@@ -327,11 +350,13 @@ function vista(fila: FilaEnlace | null, ahora: Date) {
       : null,
     ahora,
   );
+  // Nada que responder: las pruebas se completaron con otro enlace.
+  if (estado === "bienvenida" && faltan.length === 0) estado = "usado";
   if (estado === "bienvenida" && fila) {
     return {
       estado,
       venceEn: fila.vence_en.toISOString(),
-      instrumentos: copiarInstrumentos(instrumentosConfigurados()),
+      instrumentos: copiarInstrumentos(faltan),
     };
   }
   const aviso = AVISOS[estado === "bienvenida" ? "no_valido" : estado];
@@ -342,7 +367,8 @@ function vista(fila: FilaEnlace | null, ahora: Date) {
 export async function abrirEnlace(contexto: Contexto, cabeceras: Headers) {
   const ahora = contexto.reloj();
   const fila = await buscar(contexto.db, secretoDe(cabeceras), false);
-  return vista(fila, ahora);
+  const faltan = fila ? await pendientes(contexto.db, fila.codigo) : [];
+  return vista(fila, ahora, faltan);
 }
 
 function leerRespuestas(
@@ -394,8 +420,7 @@ export async function responderEnlace(
   cabeceras: Headers,
   cuerpo: unknown,
 ): Promise<{ estado: "terminado" }> {
-  const instrumentos = instrumentosParaCrear();
-  const respuestas = leerRespuestas(cuerpo, instrumentos);
+  instrumentosParaCrear();
   const ahora = contexto.reloj();
   const secreto = secretoDe(cabeceras);
 
@@ -414,6 +439,9 @@ export async function responderEnlace(
     if (!fila || estado !== "bienvenida") {
       throw conflicto(AVISOS[estado === "bienvenida" ? "no_valido" : estado].mensaje);
     }
+    const instrumentos = await pendientes(tx, fila.codigo);
+    if (instrumentos.length === 0) throw conflicto(AVISOS.usado.mensaje);
+    const respuestas = leerRespuestas(cuerpo, instrumentos);
 
     for (const instrumento of instrumentos) {
       if (!esIdPrueba(instrumento.id)) {

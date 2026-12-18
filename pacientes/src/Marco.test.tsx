@@ -20,7 +20,11 @@ describe("resolverRuta", () => {
     ["/carpeta/FSH-0001", { nombre: "carpeta", codigo: "FSH-0001" }],
     ["/accesos", { nombre: "accesos" }],
     ["/accesos/", { nombre: "accesos" }],
-    ["/pruebas/abc", { nombre: "pruebas", enlace: "abc" }],
+    // El enlace va en el fragmento: el navegador no lo envía al servidor.
+    ["/pruebas#abc", { nombre: "pruebas", enlace: "abc" }],
+    ["/pruebas", { nombre: "pruebas", enlace: "" }],
+    ["/pruebas/abc", { nombre: "no-encontrada" }],
+    ["/accesos#abc", { nombre: "accesos" }],
     ["/carpeta", { nombre: "no-encontrada" }],
     ["/carpeta/a/b", { nombre: "no-encontrada" }],
     ["/carpeta/%E0%A4%A", { nombre: "no-encontrada" }],
@@ -86,7 +90,7 @@ describe("Marco del sitio de pacientes", () => {
   );
 
   it("la página de pruebas se abre sin cuenta y sin la barra de la profesional", () => {
-    mostrar("/pruebas/un-enlace", "sin-sesion");
+    mostrar("/pruebas#un-enlace", "sin-sesion");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Pruebas",
     );

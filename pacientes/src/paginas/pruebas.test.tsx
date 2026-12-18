@@ -121,7 +121,7 @@ describe("pruebas por enlace", () => {
       {
         estado: "usado" as const,
         mensaje:
-          "Se usa una sola vez y no muestra tus respuestas. Si necesitas responder de nuevo, pide otro enlace a tu profesional.",
+          "Se usa una sola vez y no muestra tus respuestas. Tu profesional te dará la devolución en las sesiones.",
       },
       "Ya respondiste con este enlace",
     ],
@@ -209,7 +209,7 @@ describe("crear enlace de pruebas", () => {
     });
     expect(crear).toHaveBeenCalledWith(CODIGO);
     expect(within(dialogo).getByLabelText("Enlace personal")).toHaveValue(
-      `${window.location.origin}/pruebas/${secreto}`,
+      `${window.location.origin}/pruebas#${secreto}`,
     );
     expect(within(dialogo).getByText(/24 horas/)).toBeInTheDocument();
     expect(within(dialogo).getByText(/una sola vez/)).toBeInTheDocument();
@@ -218,7 +218,7 @@ describe("crear enlace de pruebas", () => {
       within(dialogo).getByRole("button", { name: "Copiar enlace" }),
     );
     expect(writeText).toHaveBeenCalledWith(
-      `${window.location.origin}/pruebas/${secreto}`,
+      `${window.location.origin}/pruebas#${secreto}`,
     );
     expect(within(dialogo).getByRole("status")).toHaveTextContent(
       "Enlace copiado",

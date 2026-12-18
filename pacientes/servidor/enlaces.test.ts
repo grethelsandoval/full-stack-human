@@ -58,7 +58,9 @@ const QUIEN = profesional(
 const MENSAJE_VENCE =
   "Pide uno nuevo a tu profesional. Puedes hacerlo en el chat de tu sesión.";
 const MENSAJE_USADO =
-  "Se usa una sola vez y no muestra tus respuestas. Si necesitas responder de nuevo, pide otro enlace a tu profesional.";
+  "Se usa una sola vez y no muestra tus respuestas. Tu profesional te dará la devolución en las sesiones.";
+const MENSAJE_COMPLETAS =
+  "Este builder ya completó las pruebas. No hace falta otro enlace.";
 const MENSAJE_INVALIDO =
   "Pide uno nuevo a tu profesional. Puedes hacerlo en el chat de tu sesión.";
 
@@ -399,6 +401,60 @@ describe("enlace de pruebas", () => {
     expect(JSON.stringify(accesos)).not.toContain(secreto);
     expect(JSON.stringify(accesos)).not.toContain(nuevo);
     expect(accesos[0].datos.accion).toBe("crear_enlace");
+  });
+
+  it("con las pruebas completas no crea otro enlace", async () => {
+    const primero = await crear();
+    const enviado = await responder(primero.cuerpo.secreto as string);
+    expect(enviado.estado).toBe(200);
+
+    const otro = await crear("prueba-crear-otra-vez");
+    expect(otro.estado).toBe(409);
+    expect(otro.cuerpo.error.mensaje).toBe(MENSAJE_COMPLETAS);
+    expect(otro.cuerpo.secreto).toBeUndefined();
+    const enlaces = await entorno.contexto.db.consultar<{ n: number }>(
+      `select count(*)::int as n from enlaces`,
+    );
+    expect(enlaces[0].n).toBe(1);
+  });
+
+  it("si una prueba ya está completa, el enlace pide solo la que falta", async () => {
+    await entorno.contexto.db.consultar(
+      `insert into pruebas (codigo, prueba, estado, respuestas, completada_en)
+       values ($1, 'bessi', 'completado', $2, $3)`,
+      [SEMILLAS.codigo, { b1: "no" }, new Date(INICIO)],
+    );
+    const alta = await crear();
+    expect(alta.estado).toBe(200);
+    const secreto = alta.cuerpo.secreto as string;
+
+    const abierto = await abrir(secreto);
+    expect(abierto.cuerpo.estado).toBe("bienvenida");
+    expect(
+      (abierto.cuerpo.instrumentos as { id: string }[]).map((item) => item.id),
+    ).toEqual(["bigfive"]);
+
+    const conDeMas = await responder(secreto, RESPUESTAS, "prueba-responder-de-mas");
+    expect(conDeMas.estado).toBe(422);
+    const enviado = await responder(
+      secreto,
+      { bigfive: { f1: "b" } },
+      "prueba-responder-falta",
+    );
+    expect(enviado.estado).toBe(200);
+
+    const pruebas = await entorno.contexto.db.consultar<{
+      prueba: string;
+      respuestas: Record<string, string>;
+    }>(`select prueba, respuestas from pruebas order by prueba`);
+    expect(pruebas).toEqual([
+      { prueba: "bessi", respuestas: { b1: "no" } },
+      { prueba: "bigfive", respuestas: { f1: "b" } },
+    ]);
+    const avisos = await entorno.contexto.db.consultar<{
+      datos: { prueba: string };
+    }>(`select datos from mensajes_salida where tipo = 'estado_prueba'`);
+    expect(avisos.map((fila) => fila.datos.prueba)).toEqual(["big_five"]);
   });
 
   it("sin instrumentos no crea el enlace, y un cuerpo de más tampoco", async () => {

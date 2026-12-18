@@ -139,13 +139,19 @@ export function Marco({
 
 /** El sitio con la dirección del navegador: cambia de página sin recargar. */
 export function Sitio({ urlApp }: { urlApp?: string }) {
-  const [camino, setCamino] = useState(() => window.location.pathname);
+  // Con el fragmento: ahí viaja el enlace de pruebas.
+  const leer = () => window.location.pathname + window.location.hash;
+  const [camino, setCamino] = useState(leer);
   const sesion = useSesion();
 
   useEffect(() => {
-    const alVolver = () => setCamino(window.location.pathname);
+    const alVolver = () => setCamino(leer());
     window.addEventListener("popstate", alVolver);
-    return () => window.removeEventListener("popstate", alVolver);
+    window.addEventListener("hashchange", alVolver);
+    return () => {
+      window.removeEventListener("popstate", alVolver);
+      window.removeEventListener("hashchange", alVolver);
+    };
   }, []);
 
   const navegar = useCallback((destino: string) => {

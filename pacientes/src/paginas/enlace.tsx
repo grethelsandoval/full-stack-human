@@ -82,7 +82,8 @@ export function EnlacePruebas({
     setVista(false);
   }
 
-  const url = secreto ? `${window.location.origin}/pruebas/${secreto}` : "";
+  // En el fragmento: no llega al servidor ni a sus registros.
+  const url = secreto ? `${window.location.origin}/pruebas#${secreto}` : "";
 
   async function copiar() {
     try {

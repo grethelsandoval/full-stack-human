@@ -78,7 +78,9 @@ Sitio privado para las psicólogas, con su propia base de datos. Qué significa 
 
 **Dado** un enlace de prueba vencido o ya respondido,
 **cuando** alguien lo abre,
-**entonces** no muestra preguntas ni respuestas e indica pedir uno nuevo a la psicóloga.
+**entonces** no muestra preguntas ni respuestas. Si venció, indica pedir uno nuevo a la psicóloga; si ya se respondió, indica que la psicóloga dará la devolución en las sesiones.
+
+Cada prueba se responde una sola vez (aprobado el 17/12/2026). Con las dos pruebas completas no se crea otro enlace. Si falta una, el enlace pide solo esa.
 
 ## CP-Q-07 · Ver los resultados
 
