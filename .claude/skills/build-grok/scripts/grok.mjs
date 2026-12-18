@@ -235,11 +235,20 @@ class Trabajador {
     }
   }
 
+  // Solo las pruebas que toca la tarea. La suite completa la corre
+  // `build.mjs integrar`, de una en una: varias a la vez saturan el equipo.
   async comprobar() {
-    for (const orden of [['test'], ['run', 'lint'], ['run', 'build']]) {
-      const r = await correr('npm', orden, { cwd: this.dir, env: ENTORNO, parable: true })
+    const cambiados = (await this.git('diff', '--name-only', '--diff-filter=d', `origin/${BASE}...HEAD`)).split('\n')
+    const pruebas = cambiados.filter((a) => /\.test\.tsx?$/.test(a) && existsSync(join(this.dir, a)))
+    const ordenes = [
+      ...(pruebas.length ? [['npx', ['vitest', 'run', ...pruebas]]] : []),
+      ['npm', ['run', 'lint']],
+      ['npm', ['run', 'build']],
+    ]
+    for (const [programa, args] of ordenes) {
+      const r = await correr(programa, args, { cwd: this.dir, env: ENTORNO, parable: true })
       if (hayQueParar()) throw new Parada()
-      if (!r.ok) return `Falla «npm ${orden.join(' ')}»:\n\n${`${r.salida}\n${r.error}`.slice(-3000)}`
+      if (!r.ok) return `Falla «${programa} ${args.slice(0, 2).join(' ')}»:\n\n${`${r.salida}\n${r.error}`.slice(-3000)}`
     }
     return ''
   }
@@ -406,7 +415,7 @@ Reglas:
 - Toca solo los archivos del issue. Si necesitas otro, que sea un cambio mínimo y explícalo.
 - No cambies lo que espera una prueba ni desactives comprobaciones. No inventes reglas de producto: si falta una, es un bloqueo.
 - No toques \`qa/casos/README.md\`: lo actualiza la tarea de cierre y provoca conflictos entre tareas.
-- Mientras trabajas ejecuta solo tus pruebas, por ejemplo \`npx vitest run ruta\`. La suite completa, una vez al final.
+- Mientras trabajas ejecuta solo tus pruebas, por ejemplo \`npx vitest run ruta\`. No ejecutes la suite completa: la corre el script al integrar.
 - Deja pasando \`npm test\`, \`npm run lint\` y \`npm run build\`.
 - No ejecutes \`git commit\`, \`git push\`, \`git checkout\` ni \`gh\`: otro programa guarda y sube tu trabajo.
 - El repositorio es público. No leas archivos \`.env\`, claves ni credenciales, no uses servicios reales y no escribas datos de personas.

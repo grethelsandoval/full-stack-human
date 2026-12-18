@@ -30,6 +30,7 @@ No programes las tareas tú: el script lanza a Grok y hace lo demás (reservar, 
 
 - Una sesión nueva de Grok por tarea, sin subagentes, skills ni MCP.
 - Las comprobaciones, los commits y los PR los hace el script, sin modelo.
+- Antes de integrar corren solo las pruebas que toca la tarea, el lint y la compilación. La suite completa corre una vez, al integrar, y las integraciones van de una en una.
 - No hay revisor. `build.mjs integrar` repite `npm test`, `npm run lint` y `npm run build`, y solo integra si pasan.
 - Tres intentos de corrección como máximo; después la tarea queda a la espera del usuario.
 - Tres trabajadores: más agentes multiplican los conflictos y las comprobaciones repetidas.
