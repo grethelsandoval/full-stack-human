@@ -84,6 +84,7 @@ describe("Cálculo de las métricas", () => {
       hasta: null,
       profesionales: 0,
       sesiones: 0,
+      registrados: 0,
       checkCompleto: 0,
       inscritos: 0,
       tomandoModulos: 0,
@@ -172,6 +173,32 @@ describe("Cálculo de las métricas", () => {
 
     const { cuerpo } = await ver();
     expect(cuerpo.sesiones).toBe(2);
+  });
+
+  it("CP-N-44: cuenta a los builders registrados, sin el equipo ni las cuentas borradas", async () => {
+    await crearPersona(db);
+    const { profesional, inscripcion } = await escenario();
+    const sesion = await sesionDe(inscripcion, profesional, 1, PRIMERO);
+    await crearPago(db, sesion, { estado: "protegido" });
+    await crearPersona(db, { borrada_en: new Date(PRIMERO) });
+    await crearPersona(db, { correo: "equipo@ejemplo.com" });
+    await db.consultar(
+      "insert into administradores (correo, agregado_en) values ($1, $2)",
+      ["equipo@ejemplo.com", new Date(PRIMERO)],
+    );
+    const vinculada = await crearPersona(db);
+    await crearProfesional(db, { persona_id: vinculada.id });
+    await crearPersona(db, { correo: "invitada@ejemplo.com" });
+    await crearProfesional(db, {
+      correo: "invitada@ejemplo.com",
+      estado: "invitada",
+      activa_en: null,
+    });
+
+    expect((await ver()).cuerpo.registrados).toBe(2);
+    expect(
+      (await ver("?desde=2026-01-01&hasta=2026-01-02")).cuerpo.registrados,
+    ).toBe(2);
   });
 
   it("CP-N-17: cuenta a quienes terminaron el check", async () => {

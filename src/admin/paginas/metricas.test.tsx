@@ -23,6 +23,7 @@ const ADMIN: Identidad = {
 const TARJETAS = [
   "Profesionales activas",
   "Sesiones dadas",
+  "Builders registrados",
   "Terminaron el check",
   "Builders inscritos",
   "Tomando un módulo",

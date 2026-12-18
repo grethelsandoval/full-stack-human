@@ -16,6 +16,7 @@ interface Dinero {
 interface Cifras {
   profesionales: number;
   sesiones: number;
+  registrados: number;
   checkCompleto: number;
   inscritos: number;
   tomandoModulos: number;
@@ -46,6 +47,11 @@ const TARJETAS: {
     clave: "sesiones",
     titulo: "Sesiones dadas",
     detalle: "Iniciadas y pagadas. Sin faltas ni no iniciadas",
+  },
+  {
+    clave: "registrados",
+    titulo: "Builders registrados",
+    detalle: "Entraron a la app. Sin contar al equipo",
   },
   {
     clave: "checkCompleto",

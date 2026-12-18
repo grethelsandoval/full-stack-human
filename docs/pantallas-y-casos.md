@@ -60,7 +60,7 @@ CP-P-01 (sin palabras de cripto, «sesiones individuales» y el precio en la mon
 | --------------------------------------------- | -------------------------- |
 | CP-N-02 a N-07                                | N · Acceso y profesionales |
 | CP-N-08 a N-14, N-27                          | N · Precios y módulos      |
-| CP-N-01, N-15 a N-25, O-01                    | N · Métricas y pendientes  |
+| CP-N-01, N-15 a N-25, N-44, O-01              | N · Métricas y pendientes  |
 | CP-Q-01 a Q-04, Q-07, Q-09 a Q-11, Q-14, Q-17 | Q · Sitio de pacientes     |
 | CP-Q-05 a Q-08                                | Q · Pruebas por enlace     |
 

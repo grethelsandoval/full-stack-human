@@ -379,3 +379,17 @@ Qué significa cada estado: [README](README.md).
 **Dado** un administrador,
 **cuando** cambia el monto en bolivianos que recibe la psicóloga por sesión y lo confirma,
 **entonces** se aplica a las sesiones que se paguen desde ese momento. Las ya pagadas conservan el monto anterior.
+
+## CP-N-44 · Cuántos builders se registraron
+
+- Estado: automático
+- Resultado hoy: pasa. Cuenta las cuentas de builder vigentes
+- Prueba: `servidor/metricas.test.ts`
+- Prioridad: alta
+- Sección del recorrido: Administración 5. Métricas
+- Relacionado: CP-N-17, CP-N-18
+- Origen: pedido del equipo, 18/12/2026
+
+**Dado** builders con y sin pagos o check, cuentas de administración, profesionales y una cuenta borrada,
+**cuando** el administrador abre las métricas,
+**entonces** cuenta una vez a cada builder que entró a la app, aunque no haya pagado ni terminado el check. No cuenta al equipo ni las cuentas borradas. Es un total: las fechas no lo cambian.

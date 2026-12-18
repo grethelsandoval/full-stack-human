@@ -55,7 +55,7 @@ Usa la misma base de datos que la app del alumno y el panel de la psicóloga.
 | Administración 2. Psicólogas        | CP-N-04, CP-N-05, CP-N-06, CP-N-07                                  | —        | —            | —          |
 | Administración 3. Precios y monedas | CP-N-08, CP-N-09, CP-N-10, CP-N-11, CP-N-12, CP-N-27                | —        | —            | —          |
 | Administración 4. Módulos           | CP-N-13, CP-N-14                                                    | —        | —            | —          |
-| Administración 5. Métricas          | CP-N-15, CP-N-16, CP-N-17, CP-N-18, CP-N-19, CP-N-20, CP-N-21, CP-N-22 | —     | —            | —          |
+| Administración 5. Métricas          | CP-N-15, CP-N-16, CP-N-17, CP-N-18, CP-N-19, CP-N-20, CP-N-21, CP-N-22, CP-N-44 | —     | —            | —          |
 | Administración 6. Por resolver      | CP-N-01, CP-N-23, CP-N-24                                           | —        | —            | —          |
 | Administración 7. Historial y datos | CP-N-25, CP-N-26                                                    | —        | —            | —          |
 

@@ -25,6 +25,8 @@ export interface Cifras {
   hasta: string | null;
   profesionales: number;
   sesiones: number;
+  /** Builders con cuenta, hayan pagado o no. Sin el equipo ni las borradas. */
+  registrados: number;
   checkCompleto: number;
   inscritos: number;
   tomandoModulos: number;
@@ -112,6 +114,7 @@ export async function verMetricas(
     liberaciones,
     faltas,
     certificados,
+    [{ registrados }],
   ] = await Promise.all([
     db.consultar<{ estado: Platform["psychologists"][number]["status"] }>(
       "select estado from profesionales",
@@ -155,6 +158,18 @@ export async function verMetricas(
       "select falta_en from sesiones where falta_en is not null",
     ),
     db.consultar<{ id: string }>("select id from certificados"),
+    db.consultar<{ registrados: number }>(
+      `select count(*) as registrados
+       from personas x
+       where x.borrada_en is null
+         and not exists (
+           select 1 from administradores a where a.correo = x.correo
+         )
+         and not exists (
+           select 1 from profesionales p
+           where p.persona_id = x.id or p.correo = x.correo
+         )`,
+    ),
   ]);
 
   const porPago = new Map<string, Payment["releases"]>();
@@ -243,6 +258,7 @@ export async function verMetricas(
     hasta: rango.to ?? null,
     profesionales: cuentas.psychologists,
     sesiones: cuentas.sessionsGiven,
+    registrados,
     checkCompleto: cuentas.onboarded,
     inscritos: cuentas.enrolled,
     tomandoModulos: cuentas.takingModules,
