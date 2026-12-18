@@ -6,8 +6,7 @@ Proyecto: app de FSH (React, TypeScript, Vite). Se trabaja con TDD: primero el c
 
 1. Lee `qa/casos/README.md`: tiene las reglas aprobadas, el estado de cada caso y qué falta para pasar a verde.
 2. Abre el caso que vas a programar en `qa/casos/`. Si el caso y la app no coinciden, vale el caso.
-3. Mira la pantalla aprobada: `docs/pantallas-y-casos.md` dice qué tablero y qué archivos corresponden a cada caso. La guía completa está en `docs/README.md`.
-4. Los casos en estado «bloqueado» dependen de una función o una decisión que falta. No inventes la regla: pregunta. `docs/pendientes.md` reúne lo que falta definir.
+3. Los casos en estado «bloqueado» dependen de una función o una decisión que falta. No inventes la regla: pregunta.
 
 El `README.md` principal describe la app actual. Donde contradiga a `qa/casos/` (precio en USDC, 5 sesiones por módulo, sesión simulada), valen los casos.
 
