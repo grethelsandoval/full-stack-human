@@ -1,0 +1,153 @@
+/* Métricas de administración. El número va primero a la vista; en el DOM,
+   el título queda antes para quien escucha la página. */
+
+.ad-metricas {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1080px;
+  min-width: 0;
+}
+
+.ad-metricas-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.ad-metricas-cabecera h2,
+.ad-metricas-dinero h3 {
+  margin: 0;
+  font-family: var(--fsh-font-display);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.15;
+}
+
+.ad-metricas-nota {
+  margin: 0;
+  color: var(--ui-texto-2);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.ad-metricas-fechas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ad-metricas-fecha {
+  display: flex;
+  flex: 1 1 160px;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  max-width: 220px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ad-metricas-fecha input {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  background: var(--ui-tarjeta);
+  color: var(--ui-texto);
+  border: 1px solid var(--ui-borde-control);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.ad-metricas-fecha input:focus-visible {
+  outline: 3px solid var(--ui-foco);
+  outline-offset: 2px;
+}
+
+.ad-metricas-kpis,
+.ad-metricas-monedas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ad-metricas-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  height: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--ui-borde);
+  border-radius: 20px;
+  background: var(--ui-tarjeta);
+  color: var(--ui-texto);
+}
+
+.ad-metricas-tarjeta h3 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.ad-metricas-cifra {
+  order: -1;
+  margin: 0;
+  font-family: var(--fsh-font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ad-metricas-detalle {
+  margin: 0;
+  color: var(--ui-texto-2);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.ad-metricas-dinero {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ad-metricas-moneda dl {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+
+.ad-metricas-moneda div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.ad-metricas-moneda dt {
+  color: var(--ui-texto-2);
+  font-weight: 600;
+}
+
+.ad-metricas-moneda dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 400px) {
+  .ad-metricas-fecha {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}

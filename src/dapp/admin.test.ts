@@ -29,7 +29,7 @@ const payment = (overrides: Partial<Payment> = {}): Payment => ({
   paidAt: "2026-10-06T15:00:00.000Z",
   currency: "BOB",
   amount: 10000,
-  released: 0,
+  releases: [],
   refunded: 0,
   ...overrides,
 });
@@ -49,6 +49,19 @@ describe("CP-N-20: filtrar por fechas", () => {
     expect(inRange(NEXT_DAY, "2026-10-06", null)).toBe(true);
     expect(inRange(NEXT_DAY, null, "2026-10-06")).toBe(false);
     expect(inRange(DAY_BEFORE, null, "2026-10-06")).toBe(true);
+  });
+
+  it("una fecha mal escrita es un error", () => {
+    expect(() => inRange("no-es-fecha", null, null)).toThrow(/no es válida/);
+    expect(() => inRange(FIRST_SECOND, "2026-13-01", null)).toThrow(
+      /no es válida/,
+    );
+    expect(() => inRange(FIRST_SECOND, null, "2026-02-31")).toThrow(
+      /no es válida/,
+    );
+    expect(() => inRange(FIRST_SECOND, "06-10-2026", null)).toThrow(
+      /no es válida/,
+    );
   });
 
   it("las sesiones dadas cuentan el día en que se iniciaron; lo demás no cambia", () => {
@@ -86,6 +99,26 @@ describe("CP-N-20: filtrar por fechas", () => {
       activity(data, { from: "2026-10-07", to: "2026-10-07" }).money.BOB.held,
     ).toBe(300);
   });
+
+  it("lo liberado cuenta el día en que se liberó; lo protegido, el del pago", () => {
+    const data: Activity = {
+      ...EMPTY,
+      payments: [
+        payment({
+          paidAt: "2026-10-15T16:00:00.000Z",
+          amount: 10000,
+          releases: [{ at: "2026-11-15T16:00:00.000Z", amount: 4000 }],
+        }),
+      ],
+    };
+    expect(
+      activity(data, { from: "2026-10-01", to: "2026-10-31" }).money.BOB,
+    ).toEqual({ held: 6000, released: 0 });
+    expect(
+      activity(data, { from: "2026-11-01", to: "2026-11-30" }).money.BOB,
+    ).toEqual({ held: 0, released: 4000 });
+    expect(activity(data).money.BOB).toEqual({ held: 6000, released: 4000 });
+  });
 });
 
 describe("CP-N-21: dinero, faltas y módulos", () => {
@@ -101,11 +134,13 @@ describe("CP-N-21: dinero, faltas y módulos", () => {
   });
 
   it("reparte cada pago entre protegido y liberado, sin lo devuelto", () => {
+    const elMismoDia = "2026-10-06T15:00:00.000Z";
+    const soltar = (amount: number) => [{ at: elMismoDia, amount }];
     const payments = [
-      payment({ amount: 50000, released: 20000 }), // módulo: 2 de 5 sesiones
-      payment({ released: 10000 }),
+      payment({ amount: 50000, releases: soltar(20000) }), // módulo: 2 de 5
+      payment({ releases: soltar(10000) }),
       payment({ refunded: 10000 }),
-      payment({ amount: 7000, released: 2000, refunded: 1000 }),
+      payment({ amount: 7000, releases: soltar(2000), refunded: 1000 }),
       payment({ paidAt: null }), // no llegó a pagar
     ];
     expect(activity({ ...EMPTY, payments }).money.BOB).toEqual({
